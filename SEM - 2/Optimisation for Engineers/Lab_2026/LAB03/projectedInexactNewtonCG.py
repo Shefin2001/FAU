@@ -74,7 +74,7 @@ def projectedInexactNewtonCG(f, P, x0: np.array, eps=1.0e-3, verbose=0):
             x_j = x_j + t_j * d_j  # step 3b.iv: advancing the inner CG iterate (building a new array, so x_j is not aliasing xp)
             r_old = r_j.copy()  # step 3b.v: keeping the old residual r_old for the beta update
             r_j = r_old + t_j * d_A  # step 3b.v: updating the CG residual r_j
-            beta_j = (np.linalg.norm(r_j) ** 2) / (np.linalg.norm(r_old) ** 2)  # step 3b.vi: computing the Fletcher-Reeves update factor beta_j
+            beta_j = (np.linalg.norm(r_j) ** 2) / (np.linalg.norm(r_old) ** 2)  # step 3b.vi: computing the CG update factor beta_j = ||r_j||^2 / ||r_old||^2
             d_j = -r_j + beta_j * d_j  # step 3b.vi: building the new conjugate search direction d_j
 
         if not np.array_equal(x_j, xp):  # step 3c: checking whether the CG loop is actually moving the inner iterate away from x_k

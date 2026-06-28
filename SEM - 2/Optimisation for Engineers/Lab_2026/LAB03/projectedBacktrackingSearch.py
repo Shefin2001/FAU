@@ -60,7 +60,7 @@ def projectedBacktrackingSearch(f, P, x: np.array, d: np.array, sigma=1.0e-4, rh
         xPt = P.project(x + t * d)  # projecting the trial point P(x_k + t d_k) so we are never evaluating f on infeasible points
         move = xPt - xp  # taking the movement actually realized after projection, P(x_k + t d_k) - x_k
         projDescent = (gradx.T @ move)[0, 0]  # measuring the directional value of the gradient along the realized projected movement
-        sufficientDecrease = f.objective(xPt) <= fx + sigma * projDescent  # checking the projected Armijo sufficient decrease condition
+        sufficientDecrease = f.objective(xPt) <= fx + sigma * projDescent  # checking the projected sufficient decrease condition (W1, first Wolfe-Powell condition from Definition 4.16)
         return bool(projDescent < 0 and sufficientDecrease)  # returning true only when the move is descending and is decreasing f enough
 
     def W2(t):  # defining W2(t) for step 5, being true when the step is leaving the box OR the steepness condition is holding
