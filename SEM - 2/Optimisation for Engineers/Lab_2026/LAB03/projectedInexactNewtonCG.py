@@ -55,31 +55,49 @@ def projectedInexactNewtonCG(f, P, x0: np.array, eps=1.0e-3, verbose=0):
     # INCOMPLETE CODE STARTS, DO NOT FORGET TO WRITE A COMMENT FOR EACH LINE YOU WRITE
 
     gradx = f.gradient(xp)  # step 2: taking the gradient of f at the projected starting iterate x_k
+
     stationarity = np.linalg.norm(xp - P.project(xp - gradx))  # measuring the projected stationarity ||x_k - P(x_k - grad f(x_k))||
+
     eta_k = np.min([0.5, np.sqrt(stationarity)]) * stationarity  # step 2: setting the inner CG tolerance eta_k = min(1/2, sqrt(stat)) * stat
 
     while stationarity > eps:  # step 3: keeping on iterating while x_k is not yet eps-stationary
+
         countIter = countIter + 1  # counting this outer Newton-CG iteration
 
         x_j = xp.copy()  # step 3a: starting the inner CG iterate x_j at the current outer point x_k
+
         r_j = gradx.copy()  # step 3a: starting the CG residual r_j as the gradient at x_k
+
         d_j = -r_j.copy()  # step 3a: taking the first CG direction d_j as the steepest descent direction -r_j
 
         while np.linalg.norm(r_j) > eta_k:  # step 3b: running CG steps while the residual is staying above the inner CG tolerance eta_k
+
             d_A = PHA.projectedHessApprox(f, P, xp, d_j)  # step 3b.i: forming projected Hessian times direction, d_A = reduced-Hessian * d_j (Alg 11.6)
+
             rho_j = (d_j.T @ d_A)[0, 0]  # step 3b.ii: measuring the curvature rho_j along d_j
+
             if rho_j <= eps * (np.linalg.norm(d_j) ** 2):  # step 3b.iii: detecting that too-small or negative curvature is making CG untrustworthy
+
                 break  # step 3b.iii: breaking the CG loop on curvature failure
+
             t_j = (np.linalg.norm(r_j) ** 2) / rho_j  # step 3b.iv: computing the CG step length t_j along d_j
+
             x_j = x_j + t_j * d_j  # step 3b.iv: advancing the inner CG iterate (building a new array, so x_j is not aliasing xp)
+
             r_old = r_j.copy()  # step 3b.v: keeping the old residual r_old for the beta update
+
             r_j = r_old + t_j * d_A  # step 3b.v: updating the CG residual r_j
+
             beta_j = (np.linalg.norm(r_j) ** 2) / (np.linalg.norm(r_old) ** 2)  # step 3b.vi: computing the CG update factor beta_j = ||r_j||^2 / ||r_old||^2
+
             d_j = -r_j + beta_j * d_j  # step 3b.vi: building the new CG search direction d_j
 
         if not np.array_equal(x_j, xp):  # step 3c: checking whether the CG loop is actually moving the inner iterate away from x_k
+
             d_k = x_j - xp  # step 3c: using the accumulated CG displacement as the outer search direction d_k
+
         else:  # step 3c: finding CG is failing at the very first step, so x_j is still equalling x_k
+
             d_k = -gradx.copy()  # step 3c: falling back to the steepest descent direction -grad f(x_k)
 
         t_k = PB.projectedBacktrackingSearch(f, P, xp, d_k)  # step 3d: running the projected backtracking line search for the step size t_k
@@ -87,11 +105,12 @@ def projectedInexactNewtonCG(f, P, x0: np.array, eps=1.0e-3, verbose=0):
         xp = P.project(xp + t_k * d_k)  # step 3e: taking the projected step to obtain the new outer iterate x_k
 
         gradx = f.gradient(xp)  # taking the gradient at the new outer iterate x_k
-        stationarity = np.linalg.norm(xp - P.project(xp - gradx))  # re-measuring the projected stationarity
-        eta_k = np.min([0.5, np.sqrt(stationarity)]) * stationarity  # step 3e: updating the forcing term eta_k for the next iteration
 
-        if verbose:  # reporting optional progress
-            print('Iteration ', countIter, ': stationarity =', stationarity)  # showing the iteration count and current stationarity
+        stationarity = np.linalg.norm(xp - P.project(xp - gradx))  # re-measuring the projected stationarity
+
+        eta_k = np.min([0.5, np.sqrt(stationarity)]) * stationarity  # step 3e: updating the inner CG tolerance eta_k for the next iteration
+
+        
 
     # INCOMPLETE CODE ENDS
 
