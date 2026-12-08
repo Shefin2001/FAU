@@ -1,0 +1,24 @@
+
+## s2
+  ball flank beside contact 1.5<x<5.5, 2.2<y<2.9   n=  2870  wall-cell height p50   8.0 (p10   7.9 p90  18.5) um  in-plane p50   40.6 (p90   77.5) um
+  ball band far x<1|x>6, 2.3<y<3.0                 n=  1775  wall-cell height p50   8.0 (p10   5.6 p90   8.0) um  in-plane p50   74.3 (p90   79.1) um
+  ball near contact 2.5<x<4.5, y<2.2               n= 11832  wall-cell height p50   3.3 (p10   0.7 p90   7.8) um  in-plane p50   18.7 (p90   25.8) um
+  track band outer edge far, 1.6<z<2.6             n=   508  wall-cell height p50   8.0 (p10   8.0 p90   8.0) um  in-plane p50  182.6 (p90  187.4) um
+  track lane far z<0.5                             n=   287  wall-cell height p50   8.0 (p10   8.0 p90   8.0) um  in-plane p50  144.6 (p90  191.3) um
+  track beside contact 1.5<x<5.5, 1.2<z<2.6        n=  7627  wall-cell height p50   8.0 (p10   5.3 p90  16.4) um  in-plane p50   24.6 (p90   29.4) um
+
+## v6
+  ball flank beside contact 1.5<x<5.5, 2.2<y<2.9   n=  4480  wall-cell height p50  19.5 (p10  13.4 p90  27.6) um  in-plane p50   42.3 (p90   51.1) um
+  ball band far x<1|x>6, 2.3<y<3.0                 n=  3312  wall-cell height p50  17.2 (p10  16.0 p90  22.6) um  in-plane p50   46.2 (p90   76.4) um
+  ball near contact 2.5<x<4.5, y<2.2               n= 10376  wall-cell height p50   2.7 (p10   0.5 p90   7.5) um  in-plane p50   19.1 (p90   28.7) um
+  track band outer edge far, 1.6<z<2.6             n=  1760  wall-cell height p50  20.0 (p10  17.3 p90  21.2) um  in-plane p50   79.5 (p90  117.7) um
+  track lane far z<0.5                             n=  3344  wall-cell height p50  20.0 (p10  15.3 p90  20.0) um  in-plane p50   40.5 (p90   59.8) um
+  track beside contact 1.5<x<5.5, 1.2<z<2.6        n=  5856  wall-cell height p50   8.9 (p10   4.5 p90  16.4) um  in-plane p50   29.2 (p90   39.2) um
+
+## v4
+  ball flank beside contact 1.5<x<5.5, 2.2<y<2.9   n=  2334  wall-cell height p50  21.2 (p10  13.2 p90  27.8) um  in-plane p50   43.8 (p90   96.0) um
+  ball band far x<1|x>6, 2.3<y<3.0                 n=  2359  wall-cell height p50  22.6 (p10  21.1 p90  32.7) um  in-plane p50   48.1 (p90   95.3) um
+  ball near contact 2.5<x<4.5, y<2.2               n=  8253  wall-cell height p50   1.1 (p10   0.2 p90   6.0) um  in-plane p50   16.3 (p90   38.0) um
+  track band outer edge far, 1.6<z<2.6             n=  1584  wall-cell height p50  28.9 (p10  23.7 p90  29.8) um  in-plane p50   89.8 (p90   95.8) um
+  track lane far z<0.5                             n=  6912  wall-cell height p50  29.7 (p10  22.7 p90  29.7) um  in-plane p50   28.5 (p90   41.9) um
+  track beside contact 1.5<x<5.5, 1.2<z<2.6        n=  2040  wall-cell height p50   7.1 (p10   3.8 p90  12.7) um  in-plane p50   37.7 (p90   89.6) um

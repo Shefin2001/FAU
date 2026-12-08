@@ -1,0 +1,1436 @@
+"AddChild" | S2: . "yes" | v6: None
+"AddMultipleQualityMethods" | S2: . "Yes" | v6: None
+"AllRegionTypeList") | S2: ("AllRegionVolumeFillList") | v6: None
+"AreaUnit" | S2: . "m^2" | v6: None
+"Arguments" | S2: __map__ | v6: None
+"BLControlName" | S2: . "uniform_1" | v6: None
+"BLRegionList" | S2: "cut-fff-17--polyhedral-mesh-fluid" | v6: None
+"BLZoneList" | S2: "track" "ball" | v6: None
+"BOICellsPerGap" | S2: . 1. | v6: None
+"BOIControlName" | S2: . "facesize_1" | v6: None
+"BOICurvatureNormalAngle" | S2: . 18. | v6: None
+"BOIExecution" | S2: . "Face Size" | v6: None
+"BOIFaceLabelList" | S2: "polyhedral-mesh-interface" | v6: None
+"BOIGrowthRate" | S2: . 1.15 | v6: None
+"BOIMaxSize" | S2: . 8.000000000000001e-05 | v6: None
+"BOIMinSize" | S2: . 1.4e-05 | v6: None
+"BOISize" | S2: . 1.4e-05 | v6: None
+"BOIZoneorLabel" | S2: . "label" | v6: None
+"BlLabelList" | S2: "ball" "track" | v6: None
+"BoundX" | S2: . #f | v6: None
+"BoundY" | S2: . #f | v6: None
+"BoundZ" | S2: . #f | v6: None
+"BoundaryLabelList" | S2: "side" "front-inlet" "front-top" "rear-top" "polyhedral-mesh-interface" | v6: None
+"BoundaryLabelTypeList" | S2: "pressure-outlet" "wall" "pressure-outlet" "pressure-outlet" "interface" | v6: None
+"CellQualityLimit" | S2: . 0.3 | v6: None
+"CellsPerGap" | S2: . 3. | v6: None
+"CheckPoint" | S2: . "default-off" | v6: None
+"CommandName" | S2: . "ImportGeometry" | v6: None
+"CompleteBLRegionList" | S2: "cut-fff-17--polyhedral-mesh-fluid" | v6: None
+"CompleteBLZoneList" | S2: "track" "ball" | v6: None
+"CompleteBlLabelList" | S2: "ball" "track" | v6: None
+"CompleteFaceLabelList" | S2: "polyhedral-mesh-interface" | v6: None
+"CompleteRegionScope" | S2: "cut-fff-17--polyhedral-mesh-fluid" | v6: None
+"Continuous" | S2: . "Continuous" | v6: None
+"CurrentTask" | S2: . "TaskObject19" | v6: None
+"DeltaValue" | S2: . 0. | v6: None
+"Diagnostics" | S2: __map__ | v6: None
+"DrawSizeControl" | S2: . #t | v6: None
+"EnableCleanCAD" | S2: . #t | v6: None
+"EnableComplexMeshing" | S2: . #f | v6: None
+"EnableOversetMeshing" | S2: . #f | v6: None
+"EnablePrime2dMeshing" | S2: . #f | v6: None
+"EnablePrimeMeshing" | S2: . #f | v6: None
+"ExecuteShareTopology" | S2: . "No" | v6: None
+"File" | S2: __map__ | v6: None
+"FileName" | S2: . "C:/Users/francshe/OneDrive - Schaeffler Pre-Merger/Dokumente/Fischer_first_setup/Cut FF | v6: None
+"GrowOn" | S2: . "selected-labels" | v6: None
+"InactiveTaskList" | S2: "TaskObject5" "TaskObject6" "TaskObject8" | v6: None
+"InitialVersion" | S2: . "25.2" | v6: None
+"LengthUnit" | S2: . "m" | v6: None
+"MaxSize" | S2: . 0.0002 | v6: None
+"MinSize" | S2: . 8e-06 | v6: None
+"NonConformal" | S2: . "No" | v6: None
+"NormalMode" | S2: . #f | v6: None
+"NumParts" | S2: . 2. | v6: None
+"NumberOfLayers" | S2: . 5 | v6: None
+"ObjectPath" | S2: . "" | v6: None
+"OffsetMethodType" | S2: . "uniform" | v6: None
+"OldBoundaryLabelList" | S2: "side" "front-inlet" "front-top" "rear-top" "polyhedral-mesh-interface" | v6: None
+"OldBoundaryLabelTypeList" | S2: "wall" "velocity-inlet" "wall" "wall" "wall" | v6: None
+"OldLabelZoneList" | S2: "side" "front-inlet" "front-top" "rear-top" "polyhedral-mesh-interface" | v6: None
+"OldSize" | S2: . 0. | v6: None
+"OldZoneList" | S2: "front-inlet" "rear-outlet" "symmetryplane" "ball-front-pressure-outlet" "ball-rear-pressu | v6: None
+"OriginalZones" | S2: "side" "front-inlet" "rear-outlet" "ball" "track" "symmetryplane" "ball-front-pressure-out | v6: None
+"Pressure-outlet-Volume | S2: flow rate" | v6: None
+"QualityMethod" | S2: . "Orthogonal" | v6: None
+"QualityWarningLimit" | S2: . 0.3 | v6: None
+"Regions" | S2: __map__ | v6: None
+"Selection" | S2: . "" | v6: None
+"SetupType" | S2: . "The geometry consists of only fluid regions with no voids" | v6: None
+"ShowPrismPreferences" | S2: . #t | v6: None
+"ShowVMImprovePreferences" | S2: . #t | v6: None
+"ShowVolumeMeshPreferences" | S2: . #t | v6: None
+"State" | S2: . "Up-to-date" | v6: None
+"TaskList" | S2: "TaskObject18" | v6: None
+"TaskType" | S2: . "Simple" | v6: None
+"UTLEnabled" | S2: . #f | v6: None
+"UseAllowedValues" | S2: . #t | v6: None
+"VIQualityIterations" | S2: . 5 | v6: None
+"VIQualityMinAngle" | S2: . 0. | v6: None
+"VIgnoreFeature" | S2: . "yes" | v6: None
+"VolumeFill" | S2: . "polyhedra" | v6: None
+"VolumeUnit" | S2: . "m^3" | v6: None
+"Warnings" | S2: "The mesh has a minimum Orthogonal Quality of: 0.216." "Insert the Improve Volume Mesh tas | v6: None
+"Warnings") | S2: ("_name_" . "Import Geometry") | v6: None
+"Whole | S2: domain Volume flow rate" | v6: None
+"WorkflowType" | S2: . "Watertight Geometry" | v6: None
+"animation-4" | S2: . "animation-4_1258.hsf" | v6: None
+"animation-6" | S2: . "animation-6_1000.hsf" | v6: None
+"ball-track-proxinity_faces" | S2: "proximity" 1.4e-05 0.0002 1.2 18. 3. 12 "Face Zone Labels" "cut-fff-17--polyhedral-mesh-f | v6: None
+"boi_1-0" | S2: "boi" 1.863281249825377e-06 8.000000000000001e-05 1.2 18. 1. 12 "Face Zone" "origin-cut-ff | v6: None
+"courant" | S2: None | v6: "flow-time"
+"courant") | S2: None | v6: print? #f report-frequency 1 flow-frequency 1 name "courant-rplot" type "report-plot"
+"curvature_ball_faces" | S2: "curvature" 1.4e-05 8.000000000000001e-05 1.2 18. 1. 12 "Face Zone Labels" "cut-fff-17--po | v6: None
+"curvature_track_faces" | S2: "curvature" 1.4e-05 0.0002 1.2 18. 1. 12 "Face Zone Labels" "cut-fff-17--polyhedral-mesh-f | v6: None
+"import_curvature_0" | S2: "curvature" 8e-06 0.00025 1.2 18. 3. 12 "Object Faces and Edges" "*" #f #t | v6: None
+"import_proximity_0" | S2: "proximity" 8e-06 0.00025 1.2 18. 3. 12 "Object Edges" "*" #f #t | v6: None
+"max-courant" | S2: "flow-time" | v6: None
+"max-courant") | S2: print? #t report-frequency 1 flow-frequency 1. name "max-courant-rplot" type "report-plot" | v6: None
+"max-pressure" | S2: None | v6: "flow-time"
+"max-pressure") | S2: None | v6: print? #f report-frequency 1 flow-frequency 1 name "max-pressure-rplot" type "report-plot"
+"min-pressure" | S2: None | v6: "flow-time"
+"min-pressure") | S2: None | v6: print? #f report-frequency 1 flow-frequency 1 name "min-pressure-rplot" type "report-plot"
+"oil-volume" | S2: None | v6: "flow-time"
+"oil-volume") | S2: None | v6: print? #t report-frequency 1 flow-frequency 1. name "oil-volume-rplot" type "report-plot"
+"track-velocity" | S2: None | v6: "flow-time"
+"track-velocity") | S2: None | v6: print? #f report-frequency 1 flow-frequency 1 name "track-velocity-rplot" type "report-plo
+"track-wall-velocity" | S2: "flow-time" | v6: None
+"track-wall-velocity") | S2: print? #t report-frequency 1 flow-frequency 1. name "report-plot-0" type "report-plot" | v6: None
+"velocity" | S2: None | v6: "flow-time"
+"velocity") | S2: print? #t report-frequency 1 flow-frequency 1. name "velocity-rplot" type "report-plot" | v6: print? #f report-frequency 1 flow-frequency 1 name "velocity-rplot" type "report-plot"
+("animation-1" | S2: None | v6: . "animation-1_0009.hsf"
+("animation-5" | S2: . "animation-5_0079.hsf" | v6: None
+("facesize_1" | S2: "soft" 1.863281249825377e-06 1.4e-05 1.15 18. 1. 12 "Face Zone Labels" "* :: polyhedral-me | v6: None
+("uniform_1" | S2: "uniform" 8e-06 5 8e-06 1.2 "cut-fff-17--polyhedral-mesh-fluid" "fluid-regions" "*" "selec | v6: None
+((0.3 | S2: 10 "3-2" | v6: None
+((0.4 | S2: 10 "3-2" | v6: None
+() | S2: 10. 0.75 | v6: None
+()) | S2: () | v6: None
+(-0.002796617802232504 | S2: 0.02908698841929436 -0.03456680104136467 | v6: None
+(-0.009210220538079739 | S2: 0.01975844241678715 0.02805005945265293 | v6: None
+(-0.04527453002475723 | S2: 0.002450086682514568 0.002000034527985547 | v6: None
+(-0.04541916121803027 | S2: None | v6: 0.00283186764717102 0.002000000094994903
+(0 | S2: 0 | v6: 42000000000. 0 54390000. 3900000000. 0 46020000.
+(0.003311790991574526 | S2: 0.002530559664592147 0.02706164680421352 | v6: None
+(0.003539999946951868 | S2: 0.002450086682514568 0.05081456449969465 | v6: None
+(0.003539999999999998 | S2: None | v6: 0.00283186764717102 0.05095916131302518
+(0.004189271945506334 | S2: 0.003355798777192831 0.04521037638187408 | v6: None
+(0.01686049252748489 | S2: 0.04320276528596878 -0.0123779159039259 | v6: None
+(0.02794726565480232 | S2: 0.03696717321872711 0.02640729956328869 | v6: None
+(0.02801958099007607 | S2: None | v6: 0.03745122626423836 0.02647958137094975
+(0.04270656779408455 | S2: 0.05627195909619331 0.04025542736053467 | v6: None
+(0.05235452991866096 | S2: 0.002450086682514568 0.002000034527985547 | v6: None
+(0.05249916121803028 | S2: None | v6: 0.00283186764717102 0.002000000094994903
+(0.15 | S2: 5 | v6: None
+(0.2 | S2: 10 "3-2" | v6: None
+(0.25 | S2: 10 #f #f | v6: None
+(0.3 | S2: 10 "3-2" | v6: None
+(0.4 | S2: 10 #f #f | v6: None
+(0.45 | S2: 15 0. 5 | v6: None
+(0.6 | S2: #f 0.7 #f 0.7 0.85 | v6: None
+(0.7 | S2: 15 0.3 5 | v6: None
+(0.75 | S2: #f 0.85 #f 0.85 0.85 | v6: None
+(0.85 | S2: 15 0.4 5 | v6: None
+(115 | S2: 17984 | v6: None
+(2 | S2: phase-domain phase-1 | v6: phase-domain oil
+(28 | S2: None | v6: 4233
+(3 | S2: phase-domain phase-2 | v6: phase-domain air
+(4 | S2: None | v6: 0
+(449 | S2: "poly" | v6: None
+(449) | S2: () | v6: None
+(45 | S2: 4356 | v6: None
+(continuity | S2: #t 0 #t 0.001 0.001 1e-05 0.0001 0.01577989857911226 0.05 | v6: #t 0. #t 0.001 0.001 1e-05 0.0001 0.03287213990890209 0.05
+(curvature | S2: #t | v6: None
+(default | S2: constant 3 1 5 aspect-ratio #f | v6: None
+(min-gap-dist | S2: 0 | v6: None
+(plane-31 | S2: (45) | v6: None
+(re-partition | S2: . #f | v6: None
+(recursive? | S2: #f | v6: None
+(single? | S2: #t | v6: None
+(title | S2: "" | v6: None
+) | S2: print? #t header "" report-frequency 1 flow-frequency 1. write-instantaneous-values? #f na | v6: #t
+-0.005939562590371089 | S2: 0.002075720542312359 0.003868930087338088 | v6: None
+-0.01221720967441797 | S2: 0.3280965089797974 0.9445760846138 | v6: None
+-0.5 | S2: 0.7071068286895752 -0.5 | v6: None
+-0.9964600000530481 | S2: 0.0019946082 0.002000034553930163 | v6: 0.0019946082 0.0002528697368688881
+-1.575494934513699e-08 | S2: 1.000000238418579 4.656612873077393e-10 | v6: None
+-2.440799293673862e-09) | S2: (5.869772906264099e-10) | v6: None
+-4.821140464628115e-08 | S2: 0.9999997019767761 0. | v6: None
+0 | S2: 4196 | v6: 4211
+0.0016614688 | S2: 0.002450086642056704 1.00200003455393 | v6: 0.002045869361609221 1.000252869736869
+0.002529813442379236 | S2: 0.002014108235016465 0.002528780838474631 | v6: None
+0.003110894002020359 | S2: 0.0001917817862704396 0.002384009305387735 | v6: None
+0.003311790991574526 | S2: 0.002530559664592147 0.002007899573072791 | v6: None
+0.003539999946951866 | S2: 0.0019946082 -0.9979999654460698 | v6: 0.0019946082 -0.9997471302631311
+0.003539999946951868 | S2: 0.002450086682514568 0.002000034527985547 | v6: None
+0.003539999999999998 | S2: None | v6: 0.00283186764717102 0.002000000094994903
+0.0036977604 | S2: 0.002450086642056704 1.00200003455393 | v6: 0.002045869361609221 1.000252869736869
+0.004031038843095303 | S2: 0.00153064145706594 5.297765164868906e-05 | v6: None
+0.004189271945506334 | S2: 0.003355798777192831 0.002007032744586468 | v6: None
+0.004322133492678404 | S2: 0.001988170435652137 0.001870992011390626 | v6: None
+0.0046082931 | S2: 0.002450086642056704 1.00200003455393 | v6: 0.002045869361609221 1.000252869736869
+0.0060359421 | S2: 0.002450086642056704 1.00200003455393 | v6: 0.002045869361609221 1.000252869736869
+0.01 | S2: #t 0.01 #t 0.75 0.5 | v6: None
+0.2 | S2: 3 | v6: None
+0.25 | S2: 10 0.8 10 | v6: None
+0.2708913683891296 | S2: 0.8602505922317505 -0.4319569170475006 | v6: None
+0.2708935439586639 | S2: 0.8602575063705444 -0.4319603741168976 | v6: None
+0.3 | S2: 3 | v6: None
+0.3) | S2: (0.3) | v6: None
+0.3566442728042603 | S2: 0.7783044576644897 0.5168082714080811 | v6: None
+0.4 | S2: 10 0.85 10 | v6: None
+0.45 | S2: #t 0.45 #t 0.6 0.5 | v6: None
+0.5 | S2: #t 0.5 #t 0.75 0.5 | v6: None
+0.55 | S2: #t 0.55 #t 0.6 0.5 | v6: None
+0.6 | S2: #t 0.6 #t 0.75 0.5 | v6: None
+0.65 | S2: 10 "opt" | v6: None
+0.7 | S2: 10 "lap" | v6: None
+0.8 | S2: 10 "opt" | v6: None
+0.85 | S2: 10 "opt" | v6: None
+0.9 | S2: #t 0.9 #t 0.9 0.01 | v6: None
+1 | S2: 4309 | v6: 4209
+1. | S2: 0. 0. 0. 0. 1. 0. 0. 0. 0. 1. 0. 0. 0. 0. 1. | v6: -1. -2.
+10 | S2: 4326 | v6: 4215
+101 | S2: . 275 | v6: None
+102 | S2: . 42 | v6: None
+103 | S2: 104 105 106 107 108 109 110 111 112 113 114 115 | v6: None
+104 | S2: 165 | v6: None
+105 | S2: 165 | v6: None
+106 | S2: 15331 | v6: None
+107 | S2: 14464 | v6: None
+108 | S2: 1485 | v6: None
+109 | S2: 306 | v6: None
+11 | S2: 4266 | v6: 4216
+110 | S2: 1522 | v6: None
+111 | S2: 308 | v6: None
+112 | S2: 1527 | v6: None
+113 | S2: 343 | v6: None
+114 | S2: 345 | v6: None
+115 | S2: 114 113 112 111 110 109 108 107 106 105 104 103 | v6: None
+12 | S2: 4285 | v6: 4217
+13 | S2: 4327 | v6: 4218
+14 | S2: 4316 | v6: 4219
+15 | S2: 4339 | v6: 4220
+16 | S2: 4317 | v6: 4221
+17 | S2: 4318 | v6: 4222
+18 | S2: 4319 | v6: 4223
+19 | S2: 4287 | v6: 4224
+190 | S2: interface front-inlet 1 | v6: None
+191 | S2: wall ball 1 | v6: None
+196 | S2: interface ball-periodic-front 1 | v6: None
+2 | S2: 4310 | v6: 4207
+20 | S2: 4322 | v6: 4225
+208 | S2: pressure-outlet side 1 | v6: None
+21 | S2: 4321 | v6: 4226
+22 | S2: 4324 | v6: 4227
+23 | S2: 4328 | v6: 4228
+24 | S2: 4333 | v6: 4229
+25 | S2: 4336 | v6: 4230
+26 | S2: 4334 | v6: 4231
+27 | S2: 4335 | v6: 4232
+28 | S2: . 1 | v6: 1
+29 | S2: 4340 | v6: None
+3 | S2: 4311 | v6: 4206
+30 | S2: 4341 | v6: None
+31 | S2: 4342 | v6: None
+32 | S2: 4343 | v6: None
+325 | S2: . 27663 | v6: None
+33 | S2: 4344 | v6: None
+34 | S2: 4345 | v6: None
+35 | S2: 4346 | v6: None
+36 | S2: 4347 | v6: None
+37 | S2: 4348 | v6: None
+38 | S2: 4349 | v6: None
+39 | S2: 4350 | v6: None
+399 | S2: . 22239 | v6: None
+4 | S2: 4312 | v6: 4200
+40 | S2: 4351 | v6: None
+41 | S2: 4352 | v6: None
+412 | S2: . 110 | v6: None
+414 | S2: . 27 | v6: None
+42 | S2: 4353 | v6: None
+421 | S2: . 76957 | v6: None
+43 | S2: 4354 | v6: None
+44 | S2: 4355 | v6: None
+447 | S2: . 444583 | v6: None
+448 | S2: . 683231 | v6: None
+449 | S2: . 137718 | v6: None
+45 | S2: 0 | v6: None
+450 | S2: fluid gap-region 1 | v6: None
+450. | S2: 451. | v6: None
+451 | S2: 450 | v6: None
+452 | S2: symmetry gap-symplane 1 | v6: None
+453 | S2: interface gap-side 1 | v6: None
+454 | S2: interface gap-rear 1 | v6: None
+455 | S2: interface gap-front 1 | v6: None
+456 | S2: interior int_solid 1 | v6: None
+457 | S2: wall gap-ball 1 | v6: None
+458 | S2: wall gap-track 1 | v6: None
+46 | S2: . 1 | v6: None
+461 | S2: interface rear-outlet 1 | v6: None
+465 | S2: pressure-outlet ball-front-pressure-outlet 1 | v6: None
+466 | S2: pressure-outlet front-top 1 | v6: None
+467 | S2: pressure-outlet ball-rear-pressure-outlet 1 | v6: None
+468 | S2: pressure-outlet rear-top 1 | v6: None
+47 | S2: . 8 | v6: None
+470 | S2: interface ball-periodic-rear 1 | v6: None
+471 | S2: interface polyhedral-mesh-interface 1 | v6: None
+472 | S2: interior interior--cut-fff-17--polyhedral-mesh-fluid 1 | v6: None
+48 | S2: . 1 | v6: None
+49 | S2: . 1 | v6: None
+5 | S2: 4313 | v6: 4208
+50 | S2: . 1 | v6: None
+51 | S2: . 16 | v6: None
+52 | S2: . 1 | v6: None
+53 | S2: . 2 | v6: None
+54 | S2: . 12 | v6: None
+55 | S2: . 12 | v6: None
+56 | S2: . 452 | v6: None
+6 | S2: 4202 | v6: 4214
+60 | S2: None | v6: ()
+62 | S2: . 2543 | v6: None
+63 | S2: 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93  | v6: None
+64 | S2: . 3 | v6: None
+65 | S2: . 48 | v6: None
+66 | S2: . 15 | v6: None
+67 | S2: . 15 | v6: None
+68 | S2: . 9 | v6: None
+69 | S2: . 3 | v6: None
+7 | S2: 4298 | v6: 4212
+7. | S2: 18. 16. 17. 14. | v6: None
+70 | S2: . 9 | v6: None
+71 | S2: . 3 | v6: None
+72 | S2: . 68 | v6: None
+73 | S2: . 47 | v6: None
+74 | S2: . 36 | v6: None
+75 | S2: . 275 | v6: None
+76 | S2: . 95 | v6: None
+77 | S2: . 11 | v6: None
+78 | S2: . 11 | v6: None
+79 | S2: . 108 | v6: None
+8 | S2: 4323 | v6: 4204
+80 | S2: . 53 | v6: None
+81 | S2: . 273 | v6: None
+82 | S2: . 52 | v6: None
+83 | S2: . 28 | v6: None
+84 | S2: . 28 | v6: None
+85 | S2: . 20 | v6: None
+86 | S2: . 31 | v6: None
+87 | S2: . 28 | v6: None
+88 | S2: . 20 | v6: None
+89 | S2: . 31 | v6: None
+9 | S2: 4314 | v6: 4205
+90 | S2: . 3 | v6: None
+91 | S2: . 35 | v6: None
+92 | S2: . 3 | v6: None
+93 | S2: . 29 | v6: None
+94 | S2: . 43 | v6: None
+95 | S2: . 3 | v6: None
+96 | S2: . 26 | v6: None
+97 | S2: . 3 | v6: None
+98 | S2: . 17 | v6: None
+99 | S2: . 40 | v6: None
+additional-xml-lines | S2: "" | v6: None
+ai | S2: . 0 | v6: . 0.
+ait/overlap-tol | S2: 1e-12 | v6: None
+ait/parallel-face-angle | S2: 1e-05 | v6: None
+aj | S2: . 0 | v6: . 0.
+ak | S2: . 1 | v6: . 1.
+align-edge-tessellation | S2: #f | v6: None
+all-cells? | S2: #f | v6: None
+all-edges? | S2: #t | v6: None
+all-faces? | S2: #t | v6: None
+all-nodes? | S2: #f | v6: None
+anm/cell-sort-option | S2: 1 | v6: None
+anm/check-hand? | S2: #t | v6: None
+anm/check-warp? | S2: #t | v6: None
+anm/seed | S2: 42 | v6: None
+append? | S2: #t | v6: None
+asm/assembly-meshing? | S2: #f | v6: None
+asm/improve/imprint-features? | S2: #t | v6: None
+asm/sew-local-thincut? | S2: #t | v6: None
+asm/sewing? | S2: #f | v6: None
+asm/two-stage-projection? | S2: #f | v6: None
+asm/wrap-collectively? | S2: #f | v6: None
+asm/wrapping? | S2: #f | v6: None
+auto/cell-zones-prefix | S2: "" | v6: None
+auto/create-prisms? | S2: #t | v6: None
+auto/delete-dead-zones? | S2: #t | v6: None
+auto/delete-unused-nodes? | S2: #t | v6: None
+auto/fill-method | S2: 3 | v6: None
+auto/grow-prisms | S2: "scoped" | v6: None
+auto/merge-cell-zones? | S2: #t | v6: None
+auto/merge-cells-per-body1? | S2: #t | v6: None
+auto/merge-free-nodes-args | S2: (#t #t) | v6: None
+auto/merge-free-nodes? | S2: #t | v6: None
+auto/prefix-cell-zones? | S2: #f | v6: None
+auto/preserve-old-mesh? | S2: #f | v6: None
+auto/quad-tet-transition | S2: 1 | v6: None
+autosave/frequency/data | S2: 25 | v6: 0
+autosave/run-number | S2: 6 | v6: 1
+available-svar-list | S2: (1 412 413 111 115 122 112 116 123 113 117 124 18 15 114 8553 19 59 12300 150 160 170 1145 | v6: ()
+axis-origin-component | S2: 0 0 0 | v6: 0. 0. 0.
+backup-info | S2: () | v6: None
+backup-object? | S2: #f | v6: None
+ball | S2: (11) | v6: (8)
+ball-front-periodic-face | S2: None | v6: (3)
+ball-front-pressure-outlet | S2: (14) | v6: None
+ball-periodic-front | S2: (8) | v6: None
+ball-periodic-rear | S2: (20) | v6: None
+ball-rear-pressure-outlet | S2: (17) | v6: None
+beta-palette? | S2: #t | v6: None
+bgmesh/curvature-across-boundary? | S2: #f | v6: None
+bgmesh/curvature-factor | S2: 0.5 | v6: None
+bgmesh/curvature-patch-expansion-attempts | S2: 3 | v6: None
+bgmesh/curvature-thresh-angle | S2: 55. | v6: None
+bgmesh/feature/method | S2: 1 | v6: None
+bgmesh/ignore-feature-edge? | S2: #f | v6: None
+bgmesh/ignore-zero-area-faces? | S2: #f | v6: None
+bgmesh/proximity-exact-eval? | S2: #f | v6: None
+bgmesh/proximity-factor | S2: 0.25 | v6: None
+bgmesh/proximity-ignore-self? | S2: #f | v6: None
+bgmesh/proximity-min-gap | S2: 0. | v6: None
+bgmesh/smooth-curvature? | S2: #f | v6: None
+boundary-cell-height | S2: 1. | v6: None
+boundary-cells? | S2: #f | v6: None
+boundary-recovery-skew1 | S2: 0.999 | v6: None
+boundary-recovery-skew1-ss | S2: 0.997 | v6: None
+boundary-recovery-skew1-sv | S2: 0.999 | v6: None
+boundary-recovery-splits | S2: 10 | v6: None
+boundary/delete-nodes-after-faces? | S2: #t | v6: None
+boundary/merge-edge-nodes? | S2: #f | v6: None
+cad-assoc | S2: () | v6: None
+cad-hierarchy | S2: () | v6: None
+cad-node-zones | S2: () | v6: None
+cad-ug-angular-deviation | S2: 0 | v6: None
+cad-ug-maxsize | S2: 0 | v6: None
+cad-ug-tolerance | S2: 0.1 | v6: None
+cad-zone-associations | S2: () | v6: None
+cartesian/init-domain-factor | S2: 0.2 | v6: None
+cartesian/init-domain-y-factor | S2: 0. | v6: None
+cartesian/init-domain-z-factor | S2: 0. | v6: None
+cartesian/init-max-size | S2: 40 | v6: None
+cartesian/init-max-size-level | S2: 1 | v6: None
+cartesian/init-min-size | S2: 0 | v6: None
+cartesian/init-min-size-level | S2: 4 | v6: None
+cartesian/init-reference-size | S2: 0.0004769999999552966 | v6: None
+cartesian/mark-region/apply-buffer? | S2: #t | v6: None
+cartesian/mark/buffer-nlayer | S2: 2 | v6: None
+cartesian/mark/cell-distance? | S2: #f | v6: None
+cartesian/mark/size-method | S2: 2 | v6: None
+cartesian/max-aspect-ratio | S2: 4. | v6: None
+cartesian/max-init-cells | S2: 10000000 | v6: None
+cartesian/max-refine-level | S2: 14 | v6: None
+cartesian/min-gap-factor | S2: 0.1 | v6: None
+cartesian/project/feature? | S2: #t | v6: None
+cartesian/project/intersection? | S2: #t | v6: None
+cartesian/project/smooth-cell-nodes? | S2: #f | v6: None
+cartesian/project/smooth-face-nodes? | S2: #f | v6: None
+cartesian/size-func/curvature? | S2: #f | v6: None
+cartesian/size-func/proximity? | S2: #f | v6: None
+cartesian/variable-ticks | S2: #f | v6: None
+cavity/ignore-prisms? | S2: #f | v6: None
+cell-quality | S2: () | v6: None
+cell-refine-size-ratio | S2: 1. | v6: None
+cell-size | S2: () | v6: None
+cff | S2: . #f | v6: None
+check-bound-intersections | S2: #t | v6: None
+check-bound-intersections-early | S2: #f | v6: None
+check-boundary-closeness | S2: #t | v6: None
+check/quality-level | S2: 0 | v6: None
+coarsen/max-edge-length | S2: 0 | v6: None
+coarsen/node-degree | S2: 8 | v6: None
+coarsen/node-lscale-method | S2: 3 | v6: None
+coarsen/preserve-boundary-mesh | S2: #f | v6: None
+collapse-feature-angle | S2: 80. | v6: None
+compact-entities/list-compact? | S2: #f | v6: None
+compact-entities/threshold | S2: 1.125 | v6: None
+conf-faceting-cells-per-gap | S2: 3 | v6: None
+conf-faceting-edge-proximity | S2: #f | v6: None
+conf-faceting-filter-edges? | S2: #f | v6: None
+conf-faceting-make-objs-independent | S2: #t | v6: None
+conf-faceting-merge-nodes | S2: #t | v6: None
+conf-faceting-size-field-load? | S2: #t | v6: None
+conf-faceting-size-field-save? | S2: #f | v6: None
+conformal-faceting-curvature-normal-angle | S2: 10 | v6: None
+conformal-faceting-maxsize | S2: 0 | v6: None
+conformal-faceting-minsize | S2: 0 | v6: None
+conformal-tess | S2: #f | v6: None
+conformal-tess-maxsize | S2: 0 | v6: None
+conformal-tess-minsize | S2: 0 | v6: None
+conformal-tess-tolerance | S2: 0 | v6: None
+conformal-tess? | S2: #f | v6: None
+contact-pair/smoothen? | S2: #t | v6: None
+continue-on-error? | S2: #f | v6: None
+copy-attributes? | S2: #t | v6: None
+coupled | S2: . #f | v6: None
+create-conformal-faceting? | S2: #t | v6: None
+create-faceting? | S2: #t | v6: None
+create-label-per-body-during-cad-faceting? | S2: #f | v6: None
+create-regions-per-body? | S2: #t | v6: None
+crit-angle | S2: 30 | v6: None
+critical-base-height-ratio | S2: 50 | v6: None
+cutcell/face-group-sources | S2: fluid | v6: None
+defeaturing-skew | S2: 0.7 | v6: None
+defeaturing-tol | S2: 0 | v6: None
+defeaturing? | S2: #f | v6: None
+definition | S2: . "0.05[m/s]" | v6: None
+density-rg/relax-unsteady | S2: 0.5 | v6: 0.75
+description | S2: . "" | v6: None
+diagnostics | S2: #t | v6: None
+diffusion-check-plane | S2: (15) | v6: (10)
+diffusion-check-xy-plane | S2: (31) | v6: (13)
+diffusion-check-zx | S2: (29) | v6: (11)
+do-refaceting? | S2: #f | v6: None
+domain/activate? | S2: #f | v6: None
+domains | S2: () | v6: None
+double-connected-face-label | S2: "" | v6: None
+draw-x-range | S2: () | v6: None
+draw-y-range | S2: () | v6: None
+draw-z-range | S2: () | v6: None
+edge | S2: #f #f #f | v6: None
+edge-intersection/delete-overlapped? | S2: #f | v6: None
+edge-intersection/merge-overlapping-edge? | S2: #t | v6: None
+edge-intersection/parallel-angle | S2: 5. | v6: None
+edge-intersection/relative-size-tolerance | S2: -1. | v6: None
+edge-intersection/tolerance | S2: -1. | v6: None
+edge-loops/filter-zero-length-edges? | S2: #t | v6: None
+edge-projection/method | S2: 0 | v6: None
+edge-prox/quick-computation? | S2: #f | v6: None
+edge-proximity/quick-computation? | S2: #f | v6: None
+edge-remesh/method | S2: 1 | v6: None
+edge-remesh/quadratic-recon? | S2: #f | v6: None
+edge-remesh/spacing | S2: (1 1) | v6: None
+edge/advanced-size-functions? | S2: #f | v6: None
+edge/enclosed-angle | S2: 13.76 | v6: None
+edge/feature-angle | S2: 40. | v6: None
+edge/max-feature-angle | S2: 180. | v6: None
+edge/sizing-function | S2: () | v6: None
+encl-symm-processing | S2: #f | v6: None
+enthalpy-rg/relax-unsteady | S2: 0.5 | v6: 0.75
+entity/alloc-factor | S2: 0.1 | v6: None
+entity/alloc-threshold | S2: 250000 | v6: None
+epsilon-rg/relax-unsteady | S2: 0.5 | v6: 0.75
+export-cad-hierarchy? | S2: #f | v6: None
+extract-feature? | S2: #t | v6: None
+face | S2: boundary #f #f | v6: None
+face-displacement | S2: 1 | v6: None
+face-edge-association | S2: () | v6: None
+face-periodic | S2: . #t | v6: None
+face-quality | S2: () | v6: None
+face-size | S2: () | v6: None
+faces? | S2: . #t | v6: . #f
+facet-info | S2: (0 0 7632 16141) | v6: (0 0 3540 3793)
+flag-slit-faces-break-loop-on-marking? | S2: #f | v6: None
+flag-slit-faces-remove-unmarked-from-tree? | S2: #f | v6: None
+flag-slit-faces-skip-already-marked? | S2: #f | v6: None
+flow-frequency | S2: . 1. | v6: . 1
+fluent-units | S2: . "m^3 s^-1 " | v6: None
+flux-scale? | S2: . #t | v6: None
+free? | S2: #f | v6: None
+front-inlet | S2: (13) | v6: (5)
+front-partition-mesh | S2: #t | v6: None
+front-refine-improve? | S2: #t | v6: None
+front-top | S2: (16) | v6: (7)
+front/face-closeness | S2: 0.5 | v6: None
+front/freeze-edge-ratio1 | S2: 1.55 | v6: None
+front/freeze-height-ratio1 | S2: 1.05 | v6: None
+front/freeze-lscale-ratio1 | S2: 1.5 | v6: None
+front/freeze-size-ratio1 | S2: 2. | v6: None
+front/node-closeness | S2: 0.7 | v6: None
+ftm/state | S2: () | v6: None
+gap-ball | S2: (5) | v6: None
+gap-dist | S2: 0 | v6: None
+gap-front | S2: (9) | v6: None
+gap-front-non-overlapping | S2: (24) | v6: None
+gap-rear | S2: (1) | v6: None
+gap-rear-non-overlapping | S2: (26) | v6: None
+gap-region | S2: cut-fff-17--polyhedral-mesh-fluid | v6: None
+gap-symplane | S2: (4) | v6: None
+gap-track | S2: (2) | v6: None
+geom | S2: mesh | v6: None
+gocart/anm-feature-angle | S2: 120. | v6: None
+gocart/auto-hole-fixing? | S2: #f | v6: None
+gocart/beta? | S2: #f | v6: None
+gocart/boundary/split-warp-threshold | S2: 0.1 | v6: None
+gocart/contact-rel-tolerance | S2: 0. | v6: None
+gocart/contact-sizes | S2: () | v6: None
+gocart/core/crit-isolated-cell-count | S2: 10 | v6: None
+gocart/core/cutcell-meshing? | S2: #f | v6: None
+gocart/core/process-isolated-cells? | S2: #t | v6: None
+gocart/crit-isolated-cell-count | S2: 5 | v6: None
+gocart/crit-mconnected-face-count | S2: 0 | v6: None
+gocart/delete-dead-zones? | S2: #t | v6: None
+gocart/delete-exterior-zone? | S2: #f | v6: None
+gocart/delete-interior-faces? | S2: #t | v6: None
+gocart/fix-baffle-holes? | S2: #t | v6: None
+gocart/fix-degenerate-quads? | S2: #t | v6: None
+gocart/hdm-improve-threshold | S2: 0.99 | v6: None
+gocart/ignore-cavity-cell-threads? | S2: #t | v6: None
+gocart/material-points | S2: () | v6: None
+gocart/mesh-geom-tolerance | S2: 0.2 | v6: None
+gocart/morph/cavity-size | S2: 3 | v6: None
+gocart/morph/constrain-hanging-nodes? | S2: #t | v6: None
+gocart/morph/improve-threshold | S2: 0.9 | v6: None
+gocart/morph/improve-type | S2: 0 | v6: None
+gocart/morph/quality-improve? | S2: #t | v6: None
+gocart/morph/rbf-type | S2: 6 | v6: None
+gocart/morph/reduce-support? | S2: #t | v6: None
+gocart/morph/repair-neg-vol? | S2: #t | v6: None
+gocart/post-morph-anm-limit | S2: 0.9 | v6: None
+gocart/post-morph-anm-restrict? | S2: #t | v6: None
+gocart/post-morph-rem-limit | S2: 0.95 | v6: None
+gocart/post-snap-anm-limit | S2: 0.85 | v6: None
+gocart/post-snap-anm-restrict? | S2: #t | v6: None
+gocart/post-snap-rem-limit | S2: 0.9 | v6: None
+gocart/prevent-contact-leakage | S2: #f | v6: None
+gocart/recover-contact? | S2: #f | v6: None
+gocart/recovery-method | S2: 0 | v6: None
+gocart/skewness-method | S2: 12 | v6: None
+gocart/thin-cut-face-zones | S2: () | v6: None
+group/activate? | S2: #f | v6: None
+growth-rate | S2: 1.2 | v6: None
+hexcore/absolute-island-count | S2: 50 | v6: None
+hexcore/auto-align? | S2: #f | v6: None
+hexcore/create-cavity? | S2: #f | v6: None
+hexcore/define-hexcore-extents? | S2: #f | v6: None
+hexcore/delete-dead-zones? | S2: #t | v6: None
+hexcore/delete-old-face-zones? | S2: #f | v6: None
+hexcore/hexcore-by-size-field? | S2: #f | v6: None
+hexcore/imprint-child-faces | S2: #t | v6: None
+hexcore/init-tet-improve-angle | S2: 10. | v6: None
+hexcore/init-tet-improve-skewness | S2: 0.9 | v6: None
+hexcore/island-volume-fraction | S2: 1e-06 | v6: None
+hexcore/jiggle-face-nodes? | S2: #f | v6: None
+hexcore/jiggle-factor | S2: 0.01 | v6: None
+hexcore/keep-hex-tet-separate? | S2: #f | v6: None
+hexcore/keep-outer-domain? | S2: #f | v6: None
+hexcore/merge-nonmanifold? | S2: #t | v6: None
+hexcore/octree-collect-neighbor-option | S2: 1 | v6: None
+hexcore/octree-offset-intersect-option | S2: 1 | v6: None
+hexcore/offset-boundary/smooth? | S2: #f | v6: None
+hexcore/only-hex? | S2: #f | v6: None
+hexcore/outer-domain-size | S2: (0 0 0 0 0 0) | v6: None
+hexcore/peel-layers | S2: 1 | v6: None
+hexcore/point-cloud-order | S2: 1 | v6: None
+hexcore/poly-transition? | S2: #f | v6: None
+hexcore/refine-region? | S2: #f | v6: None
+hexcore/refinement-regions | S2: () | v6: None
+hexcore/region-based-controls | S2: () | v6: None
+hexcore/relative-peeling-offset | S2: 0.75 | v6: None
+hexcore/sf-driven-octree? | S2: #t | v6: None
+hexcore/skip-tet-refinement? | S2: #f | v6: None
+hexcore/smooth-relax | S2: 0.05 | v6: None
+hexcore/upto-boundaries? | S2: #f | v6: None
+hole-method | S2: 3 | v6: None
+hole/loop-feature-angle | S2: 60. | v6: None
+hole/remesh? | S2: #f | v6: None
+hole/retri-feature-angle | S2: 40. | v6: None
+hole/retri-improve | S2: #t | v6: None
+hole/retri-shape-angle | S2: 10. | v6: None
+hole/retri-sliver-angle | S2: 1. | v6: None
+hole/retri-swap-angle | S2: 30. | v6: None
+hole/separate-thread? | S2: #f | v6: None
+hole/trace-align-angle | S2: 30. | v6: None
+hole/trace-feature-angle | S2: 70. | v6: None
+hole/trace-method | S2: 0 | v6: None
+hyb-init/enabled-for-unsteady? | S2: #f | v6: #t
+ignore-orientation | S2: #t | v6: None
+ignore-self | S2: #f | v6: None
+import-curvature? | S2: #t | v6: None
+import-facet-quality | S2: "Source" | v6: None
+import-ns? | S2: #t | v6: None
+impose/cell-size-growth | S2: 1.2 | v6: None
+impose/cell-size-method | S2: 4 | v6: None
+impose/length-based? | S2: #t | v6: None
+impose/max-growth | S2: 3. | v6: None
+improve-skew-attempts | S2: 3 | v6: None
+init-nodes | S2: () | v6: None
+input-parameter | S2: . #f | v6: None
+interrupt-check-interval | S2: 2 | v6: None
+intersect/abs-tol? | S2: #f | v6: None
+intersect/collapse-target-skew | S2: 0.99 | v6: None
+intersect/curve-reconstruction? | S2: #f | v6: None
+intersect/degenerate-edge-factor | S2: 0.2 | v6: None
+intersect/delete-overlap? | S2: #t | v6: None
+intersect/edge-critical-angle | S2: 160 | v6: None
+intersect/edge-remesh? | S2: #t | v6: None
+intersect/edge-shape-angle | S2: 10. | v6: None
+intersect/error-exit? | S2: #f | v6: None
+intersect/fast-loop-creation? | S2: #t | v6: None
+intersect/feature-angle | S2: 40. | v6: None
+intersect/feature-location-tol | S2: 0.1 | v6: None
+intersect/fill-concavities? | S2: #t | v6: None
+intersect/ignore-feature-angle | S2: 178. | v6: None
+intersect/ignore-feature-overlap? | S2: #f | v6: None
+intersect/ignore-filtering? | S2: #f | v6: None
+intersect/ignore-parallel-faces? | S2: #t | v6: None
+intersect/ignored-tuples | S2: () | v6: None
+intersect/improve-remesh-method | S2: 1 | v6: None
+intersect/improve-swap-angle | S2: 10. | v6: None
+intersect/join-backup/dihedral-angle | S2: 1 | v6: None
+intersect/join-backup? | S2: #f | v6: None
+intersect/join-check-orientation? | S2: #f | v6: None
+intersect/join-match-angle | S2: 45. | v6: None
+intersect/join-project-angle | S2: 45. | v6: None
+intersect/location-tol | S2: 0.001 | v6: None
+intersect/parallel-face-angle | S2: 5. | v6: None
+intersect/patch-check? | S2: #t | v6: None
+intersect/refine-radius | S2: 1. | v6: None
+intersect/refine-region? | S2: #f | v6: None
+intersect/remesh-angle | S2: 40. | v6: None
+intersect/remesh-edge-angle | S2: 180 | v6: None
+intersect/remesh-method | S2: 0 | v6: None
+intersect/remesh? | S2: #t | v6: None
+intersect/retri-close-boundary | S2: 0.05 | v6: None
+intersect/retri-close-region | S2: 0.3 | v6: None
+intersect/retri-duplicate-nodes | S2: 0.01 | v6: None
+intersect/retri-fix-orientation? | S2: #f | v6: None
+intersect/retri-improve? | S2: #t | v6: None
+intersect/retri-node-region | S2: 0.3 | v6: None
+intersect/retri-shape-method | S2: 0 | v6: None
+intersect/retri-sliver-angle | S2: 1. | v6: None
+intersect/retri-swap-angle | S2: 30. | v6: None
+intersect/separate? | S2: #f | v6: None
+intersect/shape-angle | S2: 10. | v6: None
+intersect/single-loop? | S2: #t | v6: None
+intersect/sliver-size | S2: 1e-07 | v6: None
+intersect/stitch-by-region? | S2: #f | v6: None
+intersect/stitch-method | S2: 0 | v6: None
+intersect/stitch-preserve? | S2: #t | v6: None
+intersect/stitch-type | S2: 0 | v6: None
+intersect/tol | S2: 0.05 | v6: None
+intersect/within-tolerance? | S2: #t | v6: None
+isect-cyl? | S2: . #f | v6: None
+join-intersect-marking/bbox-padding-factor | S2: 0.05 | v6: None
+join-marking/use-proximity-tuple? | S2: #f | v6: None
+k-rg/relax-unsteady | S2: 0.5 | v6: 0.75
+label-alignment | S2: "*" | v6: None
+label-scale | S2: 1. | v6: None
+labels? | S2: #f | v6: None
+left-handed? | S2: #f | v6: None
+length-unit | S2: "m" | v6: None
+license-check-interval | S2: 2 | v6: None
+local-refine-regions | S2: () | v6: None
+local-sew/faster-find-join-pairs? | S2: #t | v6: None
+mapped | S2: . #f | v6: None
+marked? | S2: #f | v6: None
+matching | S2: . #t | v6: None
+max-boundary-cell-skew | S2: 0.7 | v6: None
+max-boundary-cell-skew-ss | S2: 0.6 | v6: None
+max-boundary-cell-skew-sv | S2: 0.7 | v6: None
+max-cell-size | S2: 1.096612974630996e-12 | v6: None
+max-cell-size-factor | S2: 2. | v6: None
+max-cell-skew | S2: 0.85 | v6: None
+max-cell-skew-ss | S2: 0.8 | v6: None
+max-cell-skew-sv | S2: 0.85 | v6: None
+max-cells | S2: 0 | v6: None
+max-domain-thread-count | S2: 10 | v6: None
+max-nodes | S2: 0 | v6: None
+max-skew-limit | S2: 1. | v6: None
+merge-nodes? | S2: #t | v6: None
+merge-tolerance | S2: 3.446514570365354e-12 | v6: None
+mesh-check/min-face-area-factor | S2: 1e-08 | v6: None
+mesh-check/periodic-tol | S2: 0.001 | v6: None
+mesh-lib | S2: #f | v6: None
+mesh-origin | S2: (0 0 0) | v6: None
+min-boundary-closeness | S2: 0.85 | v6: None
+min-node-closeness | S2: 0.3 | v6: None
+min-point | S2: -0.0059887 0.0017 0. | v6: -0.006 0.0016 0.
+min-swap-skew | S2: 0.4 | v6: None
+min-swap-skew-ss | S2: 0.25 | v6: None
+min-swap-skew-sv | S2: 0.4 | v6: None
+mixing | S2: . #f | v6: None
+model-periodic-info | S2: () | v6: None
+model-string-parameter | S2: "example" | v6: None
+mp-rg/relax-unsteady | S2: 0.5 | v6: 0.75
+mpm-avg | S2: . 1 | v6: None
+mpm-bins | S2: . 40 | v6: None
+multi? | S2: #f | v6: None
+mz-volume-controls | S2: () | v6: None
+no-ps | S2: . #f | v6: None
+node-insertion-method | S2: 2 | v6: None
+node-insertion-offset | S2: 0.01 | v6: None
+node-must-reduce-skew | S2: #f | v6: None
+node-size | S2: 0.25 | v6: None
+node-tolerance | S2: 6.893029140730708e-12 | v6: None
+nodeloop/trace-along-feature-angle? | S2: #f | v6: None
+nodeloop/trace-along-free? | S2: #f | v6: None
+nodeloop/trace-along-multi? | S2: #f | v6: None
+nodeloop/trace-along-zone-boundary? | S2: #f | v6: None
+normal-scale | S2: 0.1 | v6: None
+normalized-center-tolerance | S2: 1e-15 | v6: None
+normalized-sphere-tolerance1 | S2: 1e-15 | v6: None
+normals? | S2: #f | v6: None
+nper | S2: . 0 | v6: None
+nper-str | S2: . 0 | v6: None
+nps-po-loss? | S2: . #f | v6: None
+ns-pattern | S2: "Layer*" | v6: None
+nut-rg/relax-unsteady | S2: 0.5 | v6: 0.75
+object-type | S2: "auto" | v6: None
+object/cell-zone-boundary-labels | S2: () | v6: None
+object/edge-feature-angle | S2: 40. | v6: None
+object/improve-quality/aggressively? | S2: #f | v6: None
+object/improve-quality/feature-angle | S2: 30. | v6: None
+object/inherit-object-as-label-on-merge? | S2: #f | v6: None
+object/remove-gaps-and-thickness? | S2: #f | v6: None
+object/remove-gaps/ignore-orientation? | S2: #t | v6: None
+object/remove-gaps/imprint-features? | S2: #t | v6: None
+object/remove-gaps/post-improve? | S2: #t | v6: None
+object/show-edges? | S2: #f | v6: None
+object/show-faces? | S2: #t | v6: None
+octree/based-hexcore? | S2: #f | v6: None
+octree/draw/max-rlevel | S2: 20 | v6: None
+octree/draw/parallel-infra? | S2: #f | v6: None
+octree/fix-holes/open-large-holes? | S2: #f | v6: None
+octree/fix-holes/top-down-regioning? | S2: #f | v6: None
+octree/gauss-point-sf-evaluation? | S2: #f | v6: None
+octree/include-cells-from-all-regions? | S2: #f | v6: None
+octree/refine-critical-count | S2: 3 | v6: None
+octree/refine-smoothing-method | S2: 1 | v6: None
+octree/region/merge/allow-intersected? | S2: #t | v6: None
+octree/remove-over-exposed-octants? | S2: #f | v6: None
+octree/size-func-refine-factor | S2: 1.25 | v6: None
+octree/wrap-region-denoise? | S2: #f | v6: None
+omega-rg/relax-unsteady | S2: 0.5 | v6: 0.75
+one-face-zone-per | S2: "body" | v6: None
+one-zone-per | S2: "program-controlled" | v6: None
+output-parameter | S2: . #f | v6: None
+parallel-collimated-beam? | S2: . #f | v6: . #t
+parallel/fast-neighborhood? | S2: #f | v6: None
+parallel/function | S2: "fluent 3ddp -r25.2.0   -ic=default -node -t20" | v6: "fluent 3ddp -r25.2.0   -ic=default -node -t15"
+parallel/nprocs_string | S2: "20" | v6: "15"
+parallel/partition-method | S2: "" | v6: None
+parallel/smooth/scheme | S2: 2 | v6: None
+parameters/output-parameters | S2: None | v6: ()
+part-management/state | S2: () | v6: None
+partition/auto/applied? | S2: #f | v6: #t
+partition/auto/mwp-cell-zone-info | S2: (451 10 450 10) | v6: (17 10)
+partition/counter-last-partition | S2: 1771 | v6: 0
+partition/partition-count | S2: 20 | v6: 15
+pattern | S2: "" | v6: None
+pb-disc | S2: None | v6: . value
+pb-dqmom | S2: None | v6: . value
+pb-qbmm | S2: None | v6: . value
+pb-qmom | S2: None | v6: . value
+pb-smm | S2: None | v6: . value
+percent-margin | S2: 20 | v6: None
+periodic | S2: . #f | v6: None
+periodic-info | S2: () | v6: None
+periodic-transform | S2: () | v6: None
+periodic_ball-periodic-rear_ball-periodic-front | S2: (22) | v6: None
+periodic_ball-rear-periodic-face_ball-front-periodic-face | S2: None | v6: (2)
+periodic_rear-outlet_front-inlet | S2: (23) | v6: (1)
+phase-lag-fp | S2: . #f | v6: None
+phase-lag-sp | S2: . #f | v6: None
+plane-15 | S2: (30) | v6: (12)
+plane-17 | S2: (32) | v6: (14)
+plane-21 | S2: (35) | v6: (17)
+plane-22 | S2: (36) | v6: (18)
+plane-23 | S2: (37) | v6: (19)
+plane-24 | S2: (38) | v6: (20)
+plane-25 | S2: (39) | v6: (21)
+plane-26 | S2: (40) | v6: (22)
+plane-27 | S2: (41) | v6: (23)
+plane-28 | S2: (42) | v6: (24)
+plane-29 | S2: (43) | v6: (25)
+plane-30 | S2: (44) | v6: (26)
+plane-31 | S2: None | v6: (27)
+poly-hexcore/keep-core-cells-as-hex? | S2: #t | v6: None
+poly-hexcore/only-poly-for-selected-volumes | S2: () | v6: None
+poly/cell-area-fraction | S2: 0.01 | v6: None
+poly/connect? | S2: #f | v6: None
+poly/corner-angle | S2: 45. | v6: None
+poly/edge-size-ratio | S2: 20 | v6: None
+poly/face-size-ratio | S2: 100 | v6: None
+poly/feature-angle | S2: 30. | v6: None
+poly/flat-skew | S2: 0.99 | v6: None
+poly/improve-aggressive? | S2: #t | v6: None
+poly/improve-bound1? | S2: #t | v6: None
+poly/improve-cell-connectivity1? | S2: #t | v6: None
+poly/keep-nlayer-prism-stack1 | S2: 2 | v6: None
+poly/keep-primary-mesh? | S2: #f | v6: None
+poly/laplace-smooth-convergence | S2: 0.0001 | v6: None
+poly/merge-boundary? | S2: #t | v6: None
+poly/merge-skew | S2: 0.95 | v6: None
+poly/mesh-type | S2: 0 | v6: None
+poly/post-improve? | S2: #t | v6: None
+poly/prism-edge-size-ratio | S2: 20 | v6: None
+poly/prism-smooth-skew | S2: 0.9 | v6: None
+poly/remesh-front-extensions | S2: 3 | v6: None
+poly/remesh-global-extensions | S2: 3 | v6: None
+poly/remesh-smooth-tries | S2: 5 | v6: None
+poly/remesh-target-skew | S2: 0.99 | v6: None
+poly/remesh? | S2: #t | v6: None
+poly/remove-sliver-args-1 | S2: (0.95 0.9 10) | v6: None
+poly/remove-sliver-args-1-ss | S2: (0.9 0.85 10) | v6: None
+poly/remove-sliver-args-1-sv | S2: (0.95 0.9 10) | v6: None
+poly/skip-tet-refine? | S2: #f | v6: None
+poly/sliver-cell-area-fraction | S2: 0.001 | v6: None
+poly/smooth-attempts | S2: 50 | v6: None
+poly/smooth-bound1? | S2: #t | v6: None
+poly/smooth-corner? | S2: #f | v6: None
+poly/smooth-improve-tries | S2: 5 | v6: None
+poly/smooth-improve? | S2: #t | v6: None
+poly/smooth-on-layer? | S2: #t | v6: None
+poly/smooth-poly-prism-cell? | S2: #t | v6: None
+poly/smooth-skew | S2: 0.8 | v6: None
+poly/split-thin-check-lefthanded? | S2: #f | v6: None
+poly/split-thin-poly-prism-cell1? | S2: #f | v6: None
+poly/stage1-improve-skew1 | S2: 0.95 | v6: None
+poly/stage2-improve-skew1 | S2: 0.925 | v6: None
+poly/tet-improve? | S2: #f | v6: None
+position | S2: -0.03392107784748077 0.01989529468119144 -0.04648740217089653 | v6: 0.02763081714510918 0.03708253800868988 0.02539602294564247
+powercrust/decimate-heap | S2: 1 | v6: None
+powercrust/decimate-output | S2: 1 | v6: None
+powercrust/discard-wing-tail | S2: 1 | v6: None
+powercrust/fit-powerballs | S2: 1 | v6: None
+powercrust/ignore-normals | S2: 1 | v6: None
+powercrust/mesh-feature-edges | S2: 0 | v6: None
+powercrust/refine-only-good-powerballs | S2: 1 | v6: None
+powercrust/use-kdtree | S2: 1 | v6: None
+pressure-rg/relax-unsteady | S2: 0.5 | v6: 0.75
+print? | S2: . #t | v6: . #f
+prism-stair-step-locations | S2: () | v6: None
+prism/all-layers-prox? | S2: #t | v6: None
+prism/allow-stairstepping? | S2: #f | v6: None
+prism/allowed-tangency | S2: 1. | v6: None
+prism/auto-separate-cell-zone? | S2: #f | v6: None
+prism/cell-quality-improve2? | S2: #f | v6: None
+prism/check-allowable-skew | S2: #t | v6: None
+prism/check-cell-quality? | S2: #f | v6: None
+prism/check-intersections1? | S2: #t | v6: None
+prism/check-quality? | S2: #t | v6: None
+prism/check-size | S2: #t | v6: None
+prism/collision-first-fix? | S2: #f | v6: None
+prism/collision-gap-factor | S2: 0.25 | v6: None
+prism/corner-height-weight? | S2: #f | v6: None
+prism/create-transition-elements? | S2: #t | v6: None
+prism/detect-short-adjacent-zones1? | S2: #t | v6: None
+prism/diff-adjacent-layers? | S2: #f | v6: None
+prism/edge-smooth-angle | S2: 30. | v6: None
+prism/edge-smooth1? | S2: #f | v6: None
+prism/edge-swap-angle | S2: 10. | v6: None
+prism/edge-swap-angle-2 | S2: 30. | v6: None
+prism/edge-swap1? | S2: #f | v6: None
+prism/expose-internal-quads? | S2: #t | v6: None
+prism/face-skewness-method | S2: 0 | v6: None
+prism/face-smooth-converged | S2: 0.0001 | v6: None
+prism/face-smooth-rings | S2: 5 | v6: None
+prism/face-smooth-skew | S2: 0.7 | v6: None
+prism/face-smooth1? | S2: #f | v6: None
+prism/first-min-aspect-ratio | S2: 0.1 | v6: None
+prism/force-match-node-positions? | S2: #f | v6: None
+prism/growth-ignore? | S2: #f | v6: None
+prism/ignore-extension | S2: 1 | v6: None
+prism/ignore-local-intersection? | S2: #f | v6: None
+prism/ignore-non-manifold-nodes? | S2: #t | v6: None
+prism/ignore-region-ext-angle | S2: 80 | v6: None
+prism/ignore-region-int-angle | S2: 60 | v6: None
+prism/improve-base-boundary-face? | S2: #f | v6: None
+prism/improve-left-handed-faces? | S2: #t | v6: None
+prism/improve-transition-cell? | S2: #f | v6: None
+prism/improve-warp? | S2: #f | v6: None
+prism/last-aspect-ratio | S2: 40 | v6: None
+prism/layers | S2: 1 | v6: None
+prism/left-hand-check1 | S2: 0 | v6: None
+prism/max-allowable-cell-skew | S2: 0.99 | v6: None
+prism/max-allowable-skew | S2: 0.98 | v6: None
+prism/max-aspect-ratio | S2: 25 | v6: None
+prism/max-aspect-ratio-factor | S2: 1. | v6: None
+prism/max-face-aspect-ratio1 | S2: 2.35 | v6: None
+prism/max-node-cell-skew | S2: 0.96 | v6: None
+prism/max-transition-aspect-ratio | S2: 20 | v6: None
+prism/max-warp | S2: 0.48 | v6: None
+prism/merge-ignored-threads? | S2: #t | v6: None
+prism/merge-transition-elements? | S2: #t | v6: None
+prism/mesh-abort? | S2: #f | v6: None
+prism/min-aspect-ratio | S2: 1. | v6: None
+prism/morph-frequency | S2: 5 | v6: None
+prism/morph-once | S2: #t | v6: None
+prism/node-project-local? | S2: #f | v6: None
+prism/node-smooth-angle | S2: 150. | v6: None
+prism/node-smooth-converged | S2: 0.0001 | v6: None
+prism/node-smooth-local? | S2: #f | v6: None
+prism/node-smooth-normal-angle | S2: 85. | v6: None
+prism/node-smooth-rings | S2: 1 | v6: None
+prism/node-smooth1? | S2: #f | v6: None
+prism/normal-bisect-angle | S2: 70. | v6: None
+prism/normal-calc-method | S2: 0 | v6: None
+prism/normal-ignore? | S2: #f | v6: None
+prism/normal-local-convergence? | S2: #t | v6: None
+prism/normal-smooth-adjust-offsets? | S2: #f | v6: None
+prism/normal-smooth-angle1 | S2: 60. | v6: None
+prism/normal-smooth-converged | S2: 0.3 | v6: None
+prism/normal-smooth-factor | S2: 0.8 | v6: None
+prism/normal-smooth-relaxation1 | S2: 100. | v6: None
+prism/normal-smooth? | S2: #t | v6: None
+prism/normal-smoothing-method2 | S2: 2 | v6: None
+prism/offset-adjust? | S2: #f | v6: None
+prism/offset-correct-smooth? | S2: #f | v6: None
+prism/offset-method | S2: uniform | v6: None
+prism/offset-smooth-converged | S2: 0.01 | v6: None
+prism/offset-smooth-method | S2: 0 | v6: None
+prism/offset-smooth? | S2: #t | v6: None
+prism/offset-weight | S2: 1. | v6: None
+prism/orient-adjacent-zones? | S2: #t | v6: None
+prism/ortho-band-aspect-ratio1 | S2: 100 | v6: None
+prism/orthogonal-layers | S2: 0 | v6: None
+prism/overset-controls | S2: () | v6: None
+prism/perturb-smooth? | S2: #t | v6: None
+prism/post-feature-angle-ignore? | S2: #f | v6: None
+prism/post-feature-edge-ignore? | S2: #f | v6: None
+prism/post-ignore-aspect-ratio | S2: 5. | v6: None
+prism/post-ignore-expand-rings | S2: 1 | v6: None
+prism/post-ignore-feature-angle | S2: 30. | v6: None
+prism/post-ignore-feature-edges | S2: () | v6: None
+prism/post-ignore-max-cell-skew | S2: 0.95 | v6: None
+prism/post-ignore-max-face-skew | S2: 0.9 | v6: None
+prism/post-ignore-max-warp-skew | S2: 0.7 | v6: None
+prism/post-ignore-quality-method | S2: 0 | v6: None
+prism/post-ignore-smooth-boundary? | S2: #t | v6: None
+prism/post-ignore-smooth-height? | S2: #f | v6: None
+prism/post-ignore? | S2: #f | v6: None
+prism/post-improve-max-quality | S2: 0.99 | v6: None
+prism/post-improve-min-improvement | S2: 0.001 | v6: None
+prism/post-improve-option | S2: 2 | v6: None
+prism/post-improve-quality-method | S2: 11 | v6: None
+prism/post-improve? | S2: #t | v6: None
+prism/post-intersect-ignore? | S2: #t | v6: None
+prism/post-mesh-improve? | S2: #f | v6: None
+prism/post-quality-ignore? | S2: #t | v6: None
+prism/post-remove-intersections? | S2: #f | v6: None
+prism/post-split-change-growth-rate? | S2: #f | v6: None
+prism/post-split-growth-rate | S2: 1. | v6: None
+prism/post-split-layers | S2: 2 | v6: None
+prism/post-split? | S2: #f | v6: None
+prism/post-total-aspect-ratio-ignore? | S2: #f | v6: None
+prism/post-volume-mesh? | S2: #f | v6: None
+prism/post-warp-quality-ignore? | S2: #f | v6: None
+prism/post/delete-redundant-parents? | S2: #t | v6: None
+prism/post/merge-zones? | S2: #f | v6: None
+prism/project-adjacent-angle | S2: 80. | v6: None
+prism/project-converged | S2: 0.0001 | v6: None
+prism/project? | S2: #t | v6: None
+prism/prox-adaptive-offset-smooth? | S2: #f | v6: None
+prism/prox-ignore? | S2: #f | v6: None
+prism/proximity-accuracy-check? | S2: #t | v6: None
+prism/proximity-check-method | S2: 0 | v6: None
+prism/proximity-detect-angle | S2: 60. | v6: None
+prism/proximity-extend-factor | S2: 2. | v6: None
+prism/proximity-skip-base-zones? | S2: #f | v6: None
+prism/proximity-stairstep? | S2: #f | v6: None
+prism/quality-ignore-skew | S2: 0.9 | v6: None
+prism/quality-ignore? | S2: #t | v6: None
+prism/ratio-layer-compression? | S2: #f | v6: None
+prism/remesh-edges? | S2: #f | v6: None
+prism/remove-incomplete-layer? | S2: #f | v6: None
+prism/retriangulate-adjacent? | S2: #t | v6: None
+prism/retriangulate-feature-angle | S2: 30 | v6: None
+prism/shrink-factor | S2: 0.5 | v6: None
+prism/shrink-left-cap? | S2: #t | v6: None
+prism/skewness-method | S2: 11 | v6: None
+prism/skip-virtual-zone-proximity? | S2: #f | v6: None
+prism/smooth-aspect-ratio? | S2: #t | v6: None
+prism/smooth-brute-force? | S2: #t | v6: None
+prism/smooth-cell-rings | S2: 5 | v6: None
+prism/smooth-face-aspect-ratio? | S2: #t | v6: None
+prism/smooth-ignore? | S2: #t | v6: None
+prism/smooth-improve-cell-rings | S2: 3 | v6: None
+prism/smooth-layer-conv | S2: 0.001 | v6: None
+prism/smooth-layer-limit-weight | S2: 1. | v6: None
+prism/smooth-layer-max-weight | S2: 1. | v6: None
+prism/smooth-layer-min-weight | S2: 1. | v6: None
+prism/smooth-layer-skew-method1 | S2: 11 | v6: None
+prism/smooth-layer-skew1 | S2: 0.98 | v6: None
+prism/smooth-layers1? | S2: #t | v6: None
+prism/smooth-limit-weight | S2: 1. | v6: None
+prism/smooth-manifold-angle-factor | S2: 0.5 | v6: None
+prism/smooth-manifold-angles1? | S2: #t | v6: None
+prism/smooth-max-weight | S2: 5. | v6: None
+prism/smooth-min-weight | S2: 1.33 | v6: None
+prism/smooth-projected-nodes1? | S2: #f | v6: None
+prism/smooth-sliver-jac-warp | S2: 0.98 | v6: None
+prism/smooth-sliver-skew | S2: 0.98 | v6: None
+prism/smoothing-rate | S2: 2. | v6: None
+prism/stairstep-gap-factor-scale | S2: 0.5 | v6: None
+prism/stairstep-max-aspect-ratio | S2: 5 | v6: None
+prism/stairstep-max-warp | S2: 0.48 | v6: None
+prism/stairstep-quality-method | S2: 11 | v6: None
+prism/stairstep-quality-threshold | S2: 0.98 | v6: None
+prism/stairstep-smooth? | S2: #t | v6: None
+prism/step-min-aspect-ratio | S2: 5. | v6: None
+prism/swap-smooth-layers | S2: 100 | v6: None
+prism/swap-smooth-skew | S2: 0.2 | v6: None
+prism/transition-cell-skew | S2: 0.9 | v6: None
+prism/use-layer-height-proximity? | S2: #f | v6: None
+prism/virtual-layers | S2: 0 | v6: None
+prism/weigh-offsets? | S2: #t | v6: None
+proximity | S2: #f | v6: None
+proximity-source-type | S2: ("EdgeEdge") | v6: None
+quantity | S2: "phase-1-vof" | v6: "oil-vof"
+radial-specified-radius | S2: . 0. | v6: . 0
+ramp-check)" | S2: #f #f #f | v6: None
+rand-quad-split-tol | S2: 0.1 | v6: None
+rand-quad-split? | S2: #t | v6: None
+read-fan-curve | S2: . 3406115288 | v6: . #f
+rear-outlet | S2: (10) | v6: None
+rear-top | S2: (18) | v6: (0)
+recon/cell-lsf-unchanged? | S2: #f | v6: #t
+recon/node-gradient-lsq? | S2: #f | v6: #t
+recon/relax/all? | S2: #t | v6: #f
+reconstruct-topology | S2: "" | v6: None
+recover-intersecting-bound | S2: #f | v6: None
+ref-thread | S2: 185 | v6: 17
+reference-thread | S2: 451 | v6: 17
+refine-improve-attempts | S2: 5 | v6: None
+refine? | S2: #f | v6: None
+remesh-method | S2: 0 | v6: None
+remesh/add-retri-postfix? | S2: #t | v6: None
+remesh/conformal-remesh-mode | S2: 0 | v6: None
+remesh/conformal-robust-mode? | S2: #f | v6: None
+remesh/debug-write-face | S2: -1 | v6: None
+remesh/dump-failures? | S2: #f | v6: None
+remesh/edge-angle-deg | S2: 20. | v6: None
+remesh/explicit-advanced-post-pro? | S2: #t | v6: None
+remesh/extract-feature-edge? | S2: #t | v6: None
+remesh/extract-voronoi-edge? | S2: #t | v6: None
+remesh/flipping-angle | S2: 10. | v6: None
+remesh/imprint-closest-node-factor | S2: 0.5 | v6: None
+remesh/insert-original? | S2: #t | v6: None
+remesh/intersection-angle | S2: 11. | v6: None
+remesh/intersection-tolerance | S2: 0.1 | v6: None
+remesh/mesh-nonmanifold-zone? | S2: #f | v6: None
+remesh/must-improve-skew? | S2: #t | v6: None
+remesh/node-insertion-tolerance | S2: 0.01 | v6: None
+remesh/preserve-free-edges? | S2: #f | v6: None
+remesh/projection-tolerance | S2: 1e-05 | v6: None
+remesh/reassociate-topo-faces? | S2: #t | v6: None
+remesh/refine-boundary? | S2: #t | v6: None
+remesh/refine-interior? | S2: #t | v6: None
+remesh/retain-explicit-remesh-zone? | S2: #f | v6: None
+remesh/smooth-min-skew | S2: 0.2 | v6: None
+remesh/smooth-threshold | S2: 0.9 | v6: None
+remesh/swap-and-smooth? | S2: #t | v6: None
+remesh/voronoi-seed-angle-deg | S2: 1. | v6: None
+remove-sliver-attempts | S2: 5 | v6: None
+remove-sliver-method | S2: 0 | v6: None
+remove-spikes/critical-angle | S2: 220. | v6: None
+render/pack-multiple-shells? | S2: #t | v6: None
+render/shell? | S2: #t | v6: None
+replacement-char | S2: "-" | v6: None
+resolve-intersect/attribute-based? | S2: #f | v6: None
+resolve-intersect/fix-ribbon-like-intersection? | S2: #f | v6: None
+resolve-intersect/max-node-degree | S2: 10 | v6: None
+resolve-intersect/ribbon/clearance-angle | S2: 5. | v6: None
+resolve-intersect/ribbon/max-swing-angle | S2: 45. | v6: None
+resolve-intersect/ribbon/relative-island-size | S2: 5. | v6: None
+resolve-intersect/smooth? | S2: #t | v6: None
+resolve-self-intersections/fix-nonmanifold? | S2: #f | v6: None
+resolve-self-intersections/local-remesh? | S2: #t | v6: None
+safe-face-collapse | S2: #t | v6: None
+sag-control? | S2: #f | v6: None
+sag-maxsize | S2: 0 | v6: None
+sag-minsize | S2: 0 | v6: None
+sag-refine-faceting? | S2: #f | v6: None
+sag-tolerance | S2: 0 | v6: None
+savepmdb? | S2: #f | v6: None
+scale-factor | S2: 1 | v6: . 0
+scissor-mconnected-edges-threshold | S2: 5 | v6: None
+scope-sizing? | S2: #t | v6: None
+scoped-prism/frozen-threads | S2: () | v6: None
+scoped-sz/is-modified? | S2: #t | v6: None
+select-visible-entities? | S2: #f | v6: None
+separate-features-by-type? | S2: #f | v6: None
+settings | S2: (report-defn-name . "Pressure-outlet-Volume flow rate") | v6: None
+sew/coarsen-factor | S2: 1. | v6: None
+sew/critical-angle | S2: 40. | v6: None
+sew/flood-fill-from-nodes? | S2: #t | v6: None
+sew/improve-level | S2: 2 | v6: None
+sew/include-thin-cut-edges-and-faces? | S2: #f | v6: None
+sew/post-remove-intersections? | S2: #f | v6: None
+sew/process-slit-as-baffle? | S2: #f | v6: None
+sew/prox-gap-tolerance | S2: 0.5 | v6: None
+sew/scissor-mconnected-along-edges? | S2: #t | v6: None
+sew/slit-angle | S2: 10. | v6: None
+sew/slit-rel-thickness | S2: 0.1 | v6: None
+shell/bl-offset-method | S2: uniform | v6: None
+shell/last-aspect-ratio | S2: 40. | v6: None
+shift-components | S2: 0 0 0 | v6: -0.01908000000000004 0. 0.
+shift-x | S2: . 0 | v6: . -0.01908000000000004
+shift-y | S2: . 0 | v6: . 0.
+shift-z | S2: . 0 | v6: . 0.
+shrink-wrap/debug-bbox-list | S2: () | v6: None
+shrink-wrap/debug-object-list | S2: () | v6: None
+shrink-wrap/delay-rezone? | S2: #t | v6: None
+shrink-wrap/feature-proj-correction | S2: 7 | v6: None
+shrink-wrap/feature/filter-far-factor | S2: 0.5 | v6: None
+shrink-wrap/ignore-periodic-octree-refine? | S2: #t | v6: None
+shrink-wrap/imprint-edges/beta? | S2: #f | v6: None
+shrink-wrap/merge-small-zones? | S2: #f | v6: None
+shrink-wrap/min-rel-topo-area | S2: 1e-05 | v6: None
+shrink-wrap/min-rel-topo-fcount | S2: 1e-05 | v6: None
+shrink-wrap/min-topo-area | S2: 0. | v6: None
+shrink-wrap/min-topo-fcount | S2: 3 | v6: None
+shrink-wrap/priority-separation? | S2: #t | v6: None
+shrink-wrap/projection/wrap-v2? | S2: #f | v6: None
+shrink-wrap/rel-feature-tol | S2: 3. | v6: None
+shrink-wrap/relaxation-factor | S2: 0.1 | v6: None
+shrink-wrap/remesh-always? | S2: #t | v6: None
+shrink-wrap/remesh? | S2: #t | v6: None
+shrink-wrap/resolution-factor | S2: 1. | v6: None
+shrink-wrap/rezone/resolve-overlaps? | S2: #f | v6: None
+shrink-wrap/separate-zones? | S2: #t | v6: None
+shrink-wrap/sf-based? | S2: #t | v6: None
+shrink-wrap/sym-planes | S2: () | v6: None
+shrink-wrap/use-remeshing? | S2: #f | v6: None
+simplex-inc-smooth-feature-angle | S2: 30 | v6: None
+simplex-inc-smooth-relaxation | S2: 0.05 | v6: None
+simplex-opt-smooth-method | S2: 11 | v6: None
+simplex-smooth-method | S2: 1 | v6: None
+simplex-smooth-relaxation | S2: 0.5 | v6: None
+single-connected-edge-label | S2: "single" | v6: None
+size-func/auto-recompute? | S2: #f | v6: None
+size-func/contour/facet-refine-size | S2: 0 | v6: None
+size-func/contour/refine-facets? | S2: #f | v6: None
+size-func/controls/hard-meshed-sf? | S2: #f | v6: None
+size-func/critical-min-max-size-ratio | S2: 1e-05 | v6: None
+size-func/global-params | S2: (8e-06 0.0002 1.2 2.) | v6: None
+size-func/max-proximity-detection-points | S2: 10000000 | v6: None
+size-func/meshed-size-method | S2: 0 | v6: None
+size-func/nodal-curvature | S2: 1 | v6: None
+size-func/prox-crit-angle-glob | S2: 0.8660254040000001 | v6: None
+size-func/prox-factor | S2: 1. | v6: None
+size-func/prox-gap-tolerance | S2: 4e-07 | v6: None
+size-func/prox-view-angle | S2: 1. | v6: None
+size-func/refine-factor | S2: 2. | v6: None
+size-func/size-functions | S2: () | v6: None
+size-func/triangulate-quad-faces? | S2: #f | v6: None
+size-func/use-clip-algorithm? | S2: #f | v6: None
+skew-refine-improve1? | S2: #t | v6: None
+skewness-method | S2: 27 | v6: None
+sliver-size-lower-end1 | S2: 1e-12 | v6: None
+sliver-size-scale1 | S2: 1e-12 | v6: None
+sliver-size-upper-end3 | S2: 1e-08 | v6: None
+sliver-size1 | S2: 4.09392947130534e-34 | v6: None
+sliver-skew | S2: 0.97 | v6: None
+smooth/feature-nodes? | S2: #f | v6: None
+smooth/freeze-aspect-ratio | S2: 300 | v6: None
+smooth/freeze-type | S2: 1 | v6: None
+smooth/laplace/angle | S2: 15 | v6: None
+smooth/laplace/converged | S2: 1e-06 | v6: None
+smooth/laplace/project? | S2: #t | v6: None
+smooth/laplace/relax | S2: 0.5 | v6: None
+solution/converged? | S2: #t | v6: #f
+spy-level | S2: 0 | v6: None
+static | S2: . #f | v6: None
+stationary | S2: . #f | v6: None
+stretched | S2: . #f | v6: None
+svar/growth-factor | S2: 0.125 | v6: None
+svar/shrink-factor | S2: 0.4 | v6: None
+symmetry-plane | S2: None | v6: (9)
+symmetryplane | S2: (6) | v6: None
+tagged? | S2: #f | v6: None
+target | S2: 0.0009007552871480584 0.002881759777665138 0.002165402984246612 | v6: 0.003576045855879784 0.003063926938921213 0.001341244438663125
+target-height | S2: . 0.01759344153106213 | v6: . 0.01360743958503008
+tet/region-based-controls | S2: () | v6: None
+tg-native-poly-mesh? | S2: #t | v6: None
+thinvolume-controls | S2: () | v6: None
+thinvolume/allow-notarget-select? | S2: #f | v6: None
+title | S2: . "velocity-rplot" | v6: . ""
+top-down-regioning/remove-faulty-holes? | S2: #f | v6: None
+track | S2: (0) | v6: (4)
+track) | S2: cff-field? #f phase "mixture" header "" retain-instantaneous-values? #f name "track-wall-v | v6: cff-field? #f phase "mixture" header "" retain-instantaneous-values? #f name "track-veloci
+tri-tet/refine-region? | S2: #f | v6: None
+tri-tet/refinement-regions | S2: () | v6: None
+tritet/defaults? | S2: #t | v6: None
+tritet/front-multi-stage? | S2: #f | v6: None
+tritet/improve-mesh? | S2: #t | v6: None
+tritet/improve-skew-args-1 | S2: (0.9 0.85 10) | v6: None
+tritet/improve-skew-args-1-ss | S2: (0.9 0.8 10) | v6: None
+tritet/improve-skew-args-1-sv | S2: (0.9 0.85 10) | v6: None
+tritet/refine-boundary-cells? | S2: #t | v6: None
+tritet/refine-boundary-sliver-skew | S2: 0.9999 | v6: None
+tritet/refine-boundary-sliver-skew-ss | S2: 0.99 | v6: None
+tritet/refine-boundary-sliver-skew-sv | S2: 0.9999 | v6: None
+tritet/refine-cells? | S2: #t | v6: None
+tritet/refine-levels-2d | S2: 1 | v6: None
+tritet/refine-levels-3d | S2: 2 | v6: None
+tritet/refine-method | S2: adv-front | v6: None
+tritet/refine-parameters | S2: default | v6: None
+tritet/refine-sliver-skew | S2: 0.9999 | v6: None
+tritet/refine-sliver-skew-ss | S2: 0.99 | v6: None
+tritet/refine-sliver-skew-sv | S2: 0.9999 | v6: None
+tritet/refine-target-low-skew | S2: 0.85 | v6: None
+tritet/refine-target-low-skew-ss | S2: 0.8 | v6: None
+tritet/refine-target-low-skew-sv | S2: 0.85 | v6: None
+tritet/refine-target-skew | S2: 0.9 | v6: None
+tritet/refine-target-skew-ss | S2: 0.85 | v6: None
+tritet/refine-target-skew-sv | S2: 0.9 | v6: None
+tritet/refine-target? | S2: #t | v6: None
+tritet/remove-sliver-args-1 | S2: (0.95 0.9 10) | v6: None
+tritet/remove-sliver-args-1-ss | S2: (0.9 0.85 10) | v6: None
+tritet/remove-sliver-args-1-sv | S2: (0.95 0.9 10) | v6: None
+tritet/remove-sliver? | S2: #f | v6: None
+tritet/smooth-mesh? | S2: #t | v6: None
+tritet/sort-boundary-faces? | S2: #t | v6: None
+tritet/sort-cells? | S2: #t | v6: None
+tritet/swap-faces? | S2: #t | v6: None
+turb/sbes-rans-last-solve-step | S2: 80 | v6: 10
+turbo | S2: . #f | v6: None
+turbo-non-overlap | S2: . #f | v6: None
+uds | S2: None | v6: . value
+ug-nx-cad-faceting? | S2: #f | v6: None
+unit | S2: . "" | v6: None
+unmeshed? | S2: #f | v6: None
+unused? | S2: #f | v6: None
+up-vector | S2: 0.1834833770990372 0.9614485502243042 0.2048887312412262 | v6: -0.5000002384185791 0.7071067690849304 -0.4999997019767761
+use-conformal-faceting-sizing-table? | S2: #f | v6: None
+utils/trace-across-feature? | S2: #t | v6: None
+utils/trace-across-thread? | S2: #t | v6: None
+utl/persistence-map | S2: () | v6: None
+verbosity-level | S2: 1 | v6: None
+vf-air | S2: None | v6: #t 0. #t 0.001 0.001 1e-05 0.0001 0.000256865878625205 0.05
+vf-phase-2 | S2: #t 0 #t 0.001 0.001 1e-05 0.0001 4.922391671585922e-05 0.05 | v6: None
+view | S2: . "view-0" | v6: . "From Selected Object"
+volume-fraction-12 | S2: (12) | v6: None
+volume-fraction-19 | S2: (19) | v6: None
+wb/container/flags | S2: None | v6: ()
+wb/original-mesh? | S2: #f | v6: #t
+workflow/wb | S2: "" | v6: None
+wrap-v2/contact-prevention/pairs | S2: () | v6: None
+wrap-v2/imprint/filter-far-features? | S2: #f | v6: None
+wrap-v2/imprint/smooth? | S2: #f | v6: None
+wrap-v2/projection/function-mode | S2: 0 | v6: None
+wrap-v2/projection/inflate-baffles | S2: 0. | v6: None
+wrap-v2/projection/init-imprint? | S2: #f | v6: None
+wrap-v2/projection/node-removal? | S2: #t | v6: None
+wrap-v2/projection/pressure-increment | S2: 0.5 | v6: None
+wrap-v2/sf-based? | S2: #t | v6: None
+wrap-v2/size-compute/composite? | S2: #f | v6: None
+wrap-v2/size-controls/geodesic-on-edges? | S2: #f | v6: None
+wrap-v2/size-controls/initial | S2: () | v6: None
+wrap-v2/size-controls/target | S2: () | v6: None
+wrap-v2/use-trace-features-in-object? | S2: #f | v6: None
+wrap/auto-create-patches? | S2: #f | v6: None
+wrap/auto-patch-holes? | S2: #f | v6: None
+wrap/compact-entities-frequency | S2: 5 | v6: None
+wrap/delete-far-edges-factor | S2: 1 | v6: None
+wrap/delete-far-edges? | S2: #t | v6: None
+wrap/edge-extraction-option | S2: "geometry" | v6: None
+wrap/hole-detection-threshold-level | S2: 2 | v6: None
+wrap/include-thin-cut-edges-and-faces? | S2: #f | v6: None
+wrap/initial-bounding-box | S2: global | v6: None
+wrap/label/inherit-geom-objects? | S2: #t | v6: None
+wrap/max-free-edge-loop-length | S2: 10 | v6: None
+wrap/max-island-face-count | S2: 20 | v6: None
+wrap/no-go-mpts | S2: () | v6: None
+wrap/region-threshold-count | S2: 10 | v6: None
+wrap/rezone/activate-separation? | S2: #f | v6: None
+wrap/rezone/thread-separation-angle | S2: 40 | v6: None
+wrap/scissor-mconnected-along-edges? | S2: #t | v6: None
+wrap/sort-regions? | S2: #t | v6: None
+wrap/use-ray-tracing? | S2: #f | v6: None
+wrap/use-smooth-folded-faces? | S2: #f | v6: None
+wrapper/alternating-split | S2: #f | v6: None
+wrapper/angle-corner | S2: 225. | v6: None
+wrapper/angle-planar | S2: 135. | v6: None
+wrapper/angle-reversal | S2: 45. | v6: None
+wrapper/auto-draw-sizes? | S2: #f | v6: None
+wrapper/coarsen-ratio | S2: 0.002 | v6: None
+wrapper/contact-pairs/only-cell-zone-boundaries? | S2: #t | v6: None
+wrapper/crit-stretch | S2: 0.1 | v6: None
+wrapper/draw-size-interval | S2: 20 | v6: None
+wrapper/edge-refine-crit | S2: 1.4 | v6: None
+wrapper/extract-hole-octant-facets? | S2: #f | v6: None
+wrapper/face-far-dist | S2: 0.15 | v6: None
+wrapper/face-far-dotp | S2: 0.8 | v6: None
+wrapper/face-settled-dist | S2: 0.05 | v6: None
+wrapper/face-settled-dotp | S2: 0.95 | v6: None
+wrapper/feature-line-old-method | S2: 0 | v6: None
+wrapper/feature-line/create-thread? | S2: #f | v6: None
+wrapper/feature/abs-imprint-threshold | S2: 0. | v6: None
+wrapper/feature/aggressive-imprint? | S2: #t | v6: None
+wrapper/feature/check-reachable? | S2: #t | v6: None
+wrapper/feature/dijkstra-extract-method? | S2: #t | v6: None
+wrapper/feature/enrich? | S2: #t | v6: None
+wrapper/feature/fix-detour? | S2: #f | v6: None
+wrapper/feature/imprint-correction | S2: 15 | v6: None
+wrapper/feature/imprint/segments | S2: 10 | v6: None
+wrapper/feature/incremental-projection? | S2: #t | v6: None
+wrapper/feature/max-dihedral-angle | S2: 0. | v6: None
+wrapper/feature/projection-correction | S2: 2 | v6: None
+wrapper/feature/recover-parallel-features? | S2: #t | v6: None
+wrapper/feature/rel-imprint-threshold | S2: 2. | v6: None
+wrapper/feature/reuse | S2: 0 | v6: None
+wrapper/feature/smooth-neighborhood-angle | S2: 15 | v6: None
+wrapper/feature/smooth-neighborhood-levels | S2: 3 | v6: None
+wrapper/feature/spring-length-feature | S2: 0. | v6: None
+wrapper/feature/spring-length-neighbor | S2: 0. | v6: None
+wrapper/feature/spring-stiffness-feature | S2: 2. | v6: None
+wrapper/feature/spring-stiffness-neighbor | S2: 1. | v6: None
+wrapper/feature/trace/duplicate-nodes? | S2: #f | v6: None
+wrapper/gap-tolerance | S2: -1. | v6: None
+wrapper/imprint-increments | S2: 11 | v6: None
+wrapper/imprint/filter-non-high-geom? | S2: #f | v6: None
+wrapper/max-propagation | S2: 1.5 | v6: None
+wrapper/post-wrap/critical-skewness | S2: 1. | v6: None
+wrapper/post-wrap/default-reproj-range | S2: 0.1 | v6: None
+wrapper/post-wrap/maintain-manifold? | S2: #t | v6: None
+wrapper/post-wrap/preserve-feature | S2: 1 | v6: None
+wrapper/post-wrap/preserve-zoneboundary | S2: 0 | v6: None
+wrapper/post-wrap/ssr-ignore-orient | S2: 0 | v6: None
+wrapper/post-wrap/ssr-relative-threshold | S2: 0.25 | v6: None
+wrapper/preserve-zone-attributes? | S2: #f | v6: None
+wrapper/preserve-zone-type? | S2: #f | v6: None
+wrapper/proj-edge-crit | S2: 0.1 | v6: None
+wrapper/proj-forced-forward? | S2: #t | v6: None
+wrapper/proj-with-smoothing? | S2: #t | v6: None
+wrapper/projection-method | S2: 0 | v6: None
+wrapper/quality/relative-deviation? | S2: #f | v6: None
+wrapper/reachable-factor | S2: 0.1 | v6: None
+wrapper/refine-marked-region-only | S2: 0 | v6: None
+wrapper/region/auto-hole-detection | S2: 1 | v6: None
+wrapper/region/hole-separation | S2: 0 | v6: None
+wrapper/region/post-hole-regioning | S2: 1 | v6: None
+wrapper/relative-island-count | S2: 0.02 | v6: None
+wrapper/resolve-nonmanifold/maximize? | S2: #t | v6: None
+wrapper/rezone/island-upper-bound | S2: 10 | v6: None
+wrapper/trace-through-holes? | S2: #t | v6: None
+wrapper/wrap-method | S2: 0 | v6: None
+wrapper/zone-local-sizes | S2: () | v6: None
+wrapper/zone/separate/priority-angle | S2: 30. | v6: None
+wrapper/zone/separate/priority-based? | S2: #f | v6: None
+wrapper/zone/separate/rel-priority-dist | S2: 0.05 | v6: None
+x | S2: . -0.01907999999821186 | v6: None
+x-origin | S2: . 0 | v6: . 0.
+x-velocity | S2: #t 0 #t 0.001 0.001 1e-05 0.0001 1.657428077397199e-05 0.05 | v6: #t 0. #t 0.001 0.001 1e-05 0.0001 3.74329659661505e-05 0.05
+x-velocity-rg/relax-unsteady | S2: 0.5 | v6: 0.75
+xy-plane | S2: (33) | v6: (15)
+xy/scale/fmt/x | S2: "%0.0f" | v6: None
+xy/scale/fmt/y | S2: None | v6: "%0.9f"
+xy/scale/log/x? | S2: #t | v6: None
+xy/scale/percent/y? | S2: #f | v6: None
+xy/x-axis? | S2: None | v6: #f
+y | S2: . -2.301608690961909e-10 | v6: None
+y-origin | S2: . 0 | v6: . 0.
+y-velocity | S2: #t 0 #t 0.001 0.001 1e-05 0.0001 2.366266019485499e-06 0.05 | v6: #t 0. #t 0.001 0.001 1e-05 0.0001 5.524897409125012e-05 0.05
+y-velocity-rg/relax-unsteady | S2: 0.5 | v6: 0.75
+yz-plane | S2: (34) | v6: (16)
+z | S2: . -8.149550043048265e-10 | v6: None
+z-origin | S2: . 0 | v6: . 0.
+z-velocity | S2: #t 0 #t 0.001 0.001 1e-05 0.0001 6.606798976575825e-06 0.05 | v6: #t 0. #t 0.001 0.001 1e-05 0.0001 2.011972480277634e-05 0.05
+z-velocity-rg/relax-unsteady | S2: 0.5 | v6: 0.75
+zone-list | S2: 451 450 | v6: 17
+zones | S2: (184) | v6: (17)

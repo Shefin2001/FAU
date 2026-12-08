@@ -1,0 +1,160 @@
+
+== s2 t=0.10 dt=0.00025  oil 1.891 mm3   global Co max 4.8 p99.9 2.22
+   contact h<5um                        n=  6496 mean a 0.999  D 0.005  itf share 0.005  a<0.95 share(vol) 0.006  | Co p50  1.02 p99   1.36 max    1.4
+   gap 5<h<20um                         n= 31064 mean a 0.893  D 0.044  itf share 0.049  a<0.95 share(vol) 0.142  | Co p50  0.97 p99   1.34 max    4.4
+   wedge 20<h<100um                     n= 85365 mean a 0.858  D 0.041  itf share 0.061  a<0.95 share(vol) 0.171  | Co p50  0.54 p99   1.28 max    2.5
+   wedge 100<h<300um                    n=132523 mean a 0.228  D 0.045  itf share 0.081  a<0.95 share(vol) 0.802  | Co p50  0.54 p99   1.93 max    4.8
+     inlet side x<3.54, h<20            n= 18780 mean a 0.999  D 0.004  itf share 0.006  a<0.95 share(vol) 0.005  | Co p50  0.99 p99   1.33 max    1.5
+     outlet side x>3.54, h<20           n= 18780 mean a 0.797  D 0.080  itf share 0.076  a<0.95 share(vol) 0.265  | Co p50  0.96 p99   1.45 max    4.4
+     core strip |x-3.54|<0.06, h<300    n=  9233 mean a 0.257  D 0.010  itf share 0.029  a<0.95 share(vol) 0.751  | Co p50  1.13 p99   1.41 max    2.8
+     z-strip z<0.12, h<300              n= 18617 mean a 0.503  D 0.077  itf share 0.094  a<0.95 share(vol) 0.562  | Co p50  0.46 p99   1.42 max    4.8
+
+== s2 t=0.30 dt=0.00025  oil 1.876 mm3   global Co max 5.1 p99.9 2.32
+   contact h<5um                        n=  6496 mean a 1.000  D 0.002  itf share 0.001  a<0.95 share(vol) 0.001  | Co p50  1.01 p99   1.35 max    1.4
+   gap 5<h<20um                         n= 31064 mean a 0.893  D 0.043  itf share 0.048  a<0.95 share(vol) 0.140  | Co p50  0.97 p99   1.34 max    3.7
+   wedge 20<h<100um                     n= 85365 mean a 0.861  D 0.043  itf share 0.064  a<0.95 share(vol) 0.173  | Co p50  0.54 p99   1.28 max    2.5
+   wedge 100<h<300um                    n=132523 mean a 0.563  D 0.073  itf share 0.092  a<0.95 share(vol) 0.490  | Co p50  0.50 p99   1.90 max    5.1
+     inlet side x<3.54, h<20            n= 18780 mean a 0.999  D 0.003  itf share 0.003  a<0.95 share(vol) 0.003  | Co p50  0.99 p99   1.33 max    1.5
+     outlet side x>3.54, h<20           n= 18780 mean a 0.797  D 0.079  itf share 0.076  a<0.95 share(vol) 0.263  | Co p50  0.96 p99   1.46 max    3.7
+     core strip |x-3.54|<0.06, h<300    n=  9233 mean a 0.544  D 0.059  itf share 0.013  a<0.95 share(vol) 0.502  | Co p50  1.15 p99   1.51 max    3.1
+     z-strip z<0.12, h<300              n= 18617 mean a 0.503  D 0.053  itf share 0.098  a<0.95 share(vol) 0.530  | Co p50  0.45 p99   1.61 max    5.1
+
+== s2 t=0.60 dt=0.00025  oil 1.813 mm3   global Co max 6.9 p99.9 3.66
+   contact h<5um                        n=  6496 mean a 0.993  D 0.025  itf share 0.039  a<0.95 share(vol) 0.036  | Co p50  1.01 p99   1.47 max    3.1
+   gap 5<h<20um                         n= 31064 mean a 0.884  D 0.059  itf share 0.070  a<0.95 share(vol) 0.165  | Co p50  0.96 p99   1.38 max    3.6
+   wedge 20<h<100um                     n= 85365 mean a 0.829  D 0.038  itf share 0.064  a<0.95 share(vol) 0.196  | Co p50  0.54 p99   1.23 max    2.5
+   wedge 100<h<300um                    n=132523 mean a 0.340  D 0.077  itf share 0.123  a<0.95 share(vol) 0.712  | Co p50  0.54 p99   2.46 max    6.9
+     inlet side x<3.54, h<20            n= 18780 mean a 0.996  D 0.013  itf share 0.021  a<0.95 share(vol) 0.020  | Co p50  0.99 p99   1.33 max    2.3
+     outlet side x>3.54, h<20           n= 18780 mean a 0.782  D 0.101  itf share 0.108  a<0.95 share(vol) 0.297  | Co p50  0.96 p99   1.65 max    3.6
+     core strip |x-3.54|<0.06, h<300    n=  9233 mean a 0.441  D 0.046  itf share 0.025  a<0.95 share(vol) 0.591  | Co p50  1.13 p99   1.47 max    3.0
+     z-strip z<0.12, h<300              n= 18617 mean a 0.084  D 0.065  itf share 0.152  a<0.95 share(vol) 0.949  | Co p50  0.51 p99   1.83 max    4.6
+
+== s2 t=1.00 dt=0.00025  oil 1.760 mm3   global Co max 7.0 p99.9 3.70
+   contact h<5um                        n=  6496 mean a 0.993  D 0.024  itf share 0.043  a<0.95 share(vol) 0.038  | Co p50  1.02 p99   1.63 max    2.7
+   gap 5<h<20um                         n= 31064 mean a 0.884  D 0.055  itf share 0.064  a<0.95 share(vol) 0.159  | Co p50  0.96 p99   1.33 max    3.7
+   wedge 20<h<100um                     n= 85365 mean a 0.823  D 0.038  itf share 0.064  a<0.95 share(vol) 0.199  | Co p50  0.53 p99   1.23 max    2.5
+   wedge 100<h<300um                    n=132523 mean a 0.335  D 0.078  itf share 0.127  a<0.95 share(vol) 0.716  | Co p50  0.54 p99   2.54 max    7.0
+     inlet side x<3.54, h<20            n= 18780 mean a 0.995  D 0.015  itf share 0.022  a<0.95 share(vol) 0.019  | Co p50  0.99 p99   1.33 max    2.7
+     outlet side x>3.54, h<20           n= 18780 mean a 0.783  D 0.093  itf share 0.098  a<0.95 share(vol) 0.288  | Co p50  0.96 p99   1.47 max    3.7
+     core strip |x-3.54|<0.06, h<300    n=  9233 mean a 0.439  D 0.045  itf share 0.016  a<0.95 share(vol) 0.590  | Co p50  1.13 p99   1.62 max    3.0
+     z-strip z<0.12, h<300              n= 18617 mean a 0.098  D 0.078  itf share 0.161  a<0.95 share(vol) 0.943  | Co p50  0.51 p99   1.87 max    5.5
+
+== v4e4 t=0.10 dt=0.0001  oil 1.868 mm3   global Co max 2.3 p99.9 1.12
+   contact h<5um                        n= 24764 mean a 0.989  D 0.010  itf share 0.007  a<0.95 share(vol) 0.020  | Co p50  0.82 p99   1.11 max    1.5
+   gap 5<h<20um                         n= 34184 mean a 0.877  D 0.052  itf share 0.076  a<0.95 share(vol) 0.161  | Co p50  0.36 p99   1.11 max    2.3
+   wedge 20<h<100um                     n= 38752 mean a 0.866  D 0.039  itf share 0.064  a<0.95 share(vol) 0.162  | Co p50  0.17 p99   1.08 max    1.1
+   wedge 100<h<300um                    n= 31236 mean a 0.305  D 0.094  itf share 0.161  a<0.95 share(vol) 0.763  | Co p50  0.09 p99   0.97 max    1.2
+     inlet side x<3.54, h<20            n= 29474 mean a 0.998  D 0.006  itf share 0.005  a<0.95 share(vol) 0.008  | Co p50  0.59 p99   1.12 max    1.3
+     outlet side x>3.54, h<20           n= 29474 mean a 0.768  D 0.093  itf share 0.089  a<0.95 share(vol) 0.298  | Co p50  0.61 p99   1.11 max    2.3
+     core strip |x-3.54|<0.06, h<300    n= 20640 mean a 0.324  D 0.033  itf share 0.016  a<0.95 share(vol) 0.708  | Co p50  0.99 p99   1.12 max    1.2
+     z-strip z<0.12, h<300              n= 29184 mean a 0.497  D 0.097  itf share 0.094  a<0.95 share(vol) 0.588  | Co p50  0.29 p99   1.10 max    2.3
+
+== v4e4 t=0.30 dt=0.0001  oil 1.864 mm3   global Co max 7.7 p99.9 1.30
+   contact h<5um                        n= 24764 mean a 0.986  D 0.017  itf share 0.019  a<0.95 share(vol) 0.029  | Co p50  0.82 p99   1.12 max    7.7
+   gap 5<h<20um                         n= 34184 mean a 0.875  D 0.054  itf share 0.077  a<0.95 share(vol) 0.166  | Co p50  0.36 p99   1.11 max    1.4
+   wedge 20<h<100um                     n= 38752 mean a 0.862  D 0.046  itf share 0.077  a<0.95 share(vol) 0.178  | Co p50  0.18 p99   1.10 max    1.6
+   wedge 100<h<300um                    n= 31236 mean a 0.600  D 0.109  itf share 0.137  a<0.95 share(vol) 0.482  | Co p50  0.07 p99   1.06 max    1.4
+     inlet side x<3.54, h<20            n= 29474 mean a 0.998  D 0.008  itf share 0.014  a<0.95 share(vol) 0.011  | Co p50  0.59 p99   1.12 max    7.7
+     outlet side x>3.54, h<20           n= 29474 mean a 0.765  D 0.096  itf share 0.091  a<0.95 share(vol) 0.306  | Co p50  0.61 p99   1.11 max    2.5
+     core strip |x-3.54|<0.06, h<300    n= 20640 mean a 0.593  D 0.076  itf share 0.027  a<0.95 share(vol) 0.478  | Co p50  0.99 p99   1.19 max    7.7
+     z-strip z<0.12, h<300              n= 29184 mean a 0.512  D 0.059  itf share 0.091  a<0.95 share(vol) 0.527  | Co p50  0.29 p99   1.11 max    7.7
+
+== v4e4 t=0.60 dt=0.0001  oil 1.854 mm3   global Co max 6.1 p99.9 1.91
+   contact h<5um                        n= 24764 mean a 0.972  D 0.053  itf share 0.072  a<0.95 share(vol) 0.084  | Co p50  0.84 p99   1.95 max    6.1
+   gap 5<h<20um                         n= 34184 mean a 0.869  D 0.085  itf share 0.141  a<0.95 share(vol) 0.215  | Co p50  0.39 p99   1.14 max    2.9
+   wedge 20<h<100um                     n= 38752 mean a 0.788  D 0.097  itf share 0.162  a<0.95 share(vol) 0.290  | Co p50  0.20 p99   1.08 max    1.6
+   wedge 100<h<300um                    n= 31236 mean a 0.344  D 0.159  itf share 0.191  a<0.95 share(vol) 0.773  | Co p50  0.09 p99   0.96 max    1.2
+     inlet side x<3.54, h<20            n= 29474 mean a 0.982  D 0.058  itf share 0.089  a<0.95 share(vol) 0.092  | Co p50  0.61 p99   1.60 max    6.1
+     outlet side x>3.54, h<20           n= 29474 mean a 0.768  D 0.108  itf share 0.135  a<0.95 share(vol) 0.325  | Co p50  0.63 p99   1.37 max    3.4
+     core strip |x-3.54|<0.06, h<300    n= 20640 mean a 0.449  D 0.053  itf share 0.061  a<0.95 share(vol) 0.600  | Co p50  0.99 p99   1.65 max    4.8
+     z-strip z<0.12, h<300              n= 29184 mean a 0.059  D 0.085  itf share 0.190  a<0.95 share(vol) 0.981  | Co p50  0.32 p99   1.70 max    6.1
+
+== v4e3 t=0.10 dt=0.001  oil 1.866 mm3   global Co max 42.5 p99.9 14.22
+   contact h<5um                        n= 24764 mean a 0.978  D 0.017  itf share 0.016  a<0.95 share(vol) 0.035  | Co p50  8.21 p99  11.27 max   42.5
+   gap 5<h<20um                         n= 34184 mean a 0.874  D 0.049  itf share 0.074  a<0.95 share(vol) 0.165  | Co p50  3.59 p99  11.14 max   22.0
+   wedge 20<h<100um                     n= 38752 mean a 0.863  D 0.042  itf share 0.077  a<0.95 share(vol) 0.166  | Co p50  1.81 p99  11.29 max   31.0
+   wedge 100<h<300um                    n= 31236 mean a 0.292  D 0.089  itf share 0.153  a<0.95 share(vol) 0.772  | Co p50  0.87 p99   9.64 max   11.5
+     inlet side x<3.54, h<20            n= 29474 mean a 0.997  D 0.012  itf share 0.012  a<0.95 share(vol) 0.016  | Co p50  5.91 p99  11.20 max   11.7
+     outlet side x>3.54, h<20           n= 29474 mean a 0.763  D 0.084  itf share 0.087  a<0.95 share(vol) 0.301  | Co p50  5.99 p99  11.33 max   42.5
+     core strip |x-3.54|<0.06, h<300    n= 20640 mean a 0.315  D 0.046  itf share 0.030  a<0.95 share(vol) 0.719  | Co p50  9.87 p99  11.90 max   42.2
+     z-strip z<0.12, h<300              n= 29184 mean a 0.492  D 0.106  itf share 0.095  a<0.95 share(vol) 0.603  | Co p50  3.09 p99  11.20 max   42.5
+
+== v4e3 t=0.30 dt=0.001  oil 1.810 mm3   global Co max 83.7 p99.9 14.05
+   contact h<5um                        n= 24764 mean a 0.970  D 0.020  itf share 0.028  a<0.95 share(vol) 0.046  | Co p50  8.22 p99  14.34 max   83.7
+   gap 5<h<20um                         n= 34184 mean a 0.876  D 0.044  itf share 0.066  a<0.95 share(vol) 0.156  | Co p50  3.61 p99  11.07 max   18.0
+   wedge 20<h<100um                     n= 38752 mean a 0.851  D 0.069  itf share 0.097  a<0.95 share(vol) 0.211  | Co p50  1.83 p99  10.95 max   29.1
+   wedge 100<h<300um                    n= 31236 mean a 0.589  D 0.122  itf share 0.154  a<0.95 share(vol) 0.513  | Co p50  0.73 p99  10.14 max   11.3
+     inlet side x<3.54, h<20            n= 29474 mean a 0.999  D 0.004  itf share 0.012  a<0.95 share(vol) 0.006  | Co p50  5.98 p99  11.22 max   51.4
+     outlet side x>3.54, h<20           n= 29474 mean a 0.763  D 0.082  itf share 0.088  a<0.95 share(vol) 0.295  | Co p50  5.99 p99  11.18 max   83.7
+     core strip |x-3.54|<0.06, h<300    n= 20640 mean a 0.597  D 0.083  itf share 0.027  a<0.95 share(vol) 0.474  | Co p50  9.89 p99  12.69 max   51.6
+     z-strip z<0.12, h<300              n= 29184 mean a 0.507  D 0.054  itf share 0.099  a<0.95 share(vol) 0.524  | Co p50  3.13 p99  13.66 max   83.7
+
+== v4e3 t=0.59 dt=0.001  oil 1.777 mm3   global Co max 100.9 p99.9 31.26
+   contact h<5um                        n= 24764 mean a 0.950  D 0.085  itf share 0.109  a<0.95 share(vol) 0.146  | Co p50  8.41 p99  23.06 max  100.9
+   gap 5<h<20um                         n= 34184 mean a 0.826  D 0.162  itf share 0.242  a<0.95 share(vol) 0.343  | Co p50  4.19 p99  17.43 max   65.0
+   wedge 20<h<100um                     n= 38752 mean a 0.783  D 0.135  itf share 0.215  a<0.95 share(vol) 0.339  | Co p50  2.05 p99  11.20 max   21.4
+   wedge 100<h<300um                    n= 31236 mean a 0.341  D 0.174  itf share 0.219  a<0.95 share(vol) 0.791  | Co p50  0.98 p99  12.85 max   24.7
+     inlet side x<3.54, h<20            n= 29474 mean a 0.963  D 0.112  itf share 0.165  a<0.95 share(vol) 0.183  | Co p50  6.53 p99  18.93 max   56.4
+     outlet side x>3.54, h<20           n= 29474 mean a 0.703  D 0.203  itf share 0.207  a<0.95 share(vol) 0.483  | Co p50  6.49 p99  19.04 max  100.9
+     core strip |x-3.54|<0.06, h<300    n= 20640 mean a 0.424  D 0.091  itf share 0.136  a<0.95 share(vol) 0.655  | Co p50 10.13 p99  23.58 max  100.9
+     z-strip z<0.12, h<300              n= 29184 mean a 0.070  D 0.112  itf share 0.210  a<0.95 share(vol) 0.984  | Co p50  3.54 p99  19.28 max  100.9
+
+== v4e3 t=1.00 dt=0.001  oil 1.739 mm3   global Co max 175.6 p99.9 37.99
+   contact h<5um                        n= 24764 mean a 0.918  D 0.146  itf share 0.202  a<0.95 share(vol) 0.238  | Co p50  8.95 p99  34.63 max  175.6
+   gap 5<h<20um                         n= 34184 mean a 0.784  D 0.230  itf share 0.356  a<0.95 share(vol) 0.457  | Co p50  4.17 p99  18.06 max   42.9
+   wedge 20<h<100um                     n= 38752 mean a 0.743  D 0.148  itf share 0.268  a<0.95 share(vol) 0.384  | Co p50  2.21 p99  12.69 max   37.5
+   wedge 100<h<300um                    n= 31236 mean a 0.365  D 0.175  itf share 0.211  a<0.95 share(vol) 0.765  | Co p50  1.03 p99   9.66 max   14.4
+     inlet side x<3.54, h<20            n= 29474 mean a 0.902  D 0.243  itf share 0.287  a<0.95 share(vol) 0.375  | Co p50  6.82 p99  23.37 max   86.8
+     outlet side x>3.54, h<20           n= 29474 mean a 0.680  D 0.208  itf share 0.296  a<0.95 share(vol) 0.516  | Co p50  7.10 p99  30.18 max  175.6
+     core strip |x-3.54|<0.06, h<300    n= 20640 mean a 0.443  D 0.112  itf share 0.245  a<0.95 share(vol) 0.665  | Co p50 10.25 p99  26.85 max  175.6
+     z-strip z<0.12, h<300              n= 29184 mean a 0.055  D 0.101  itf share 0.246  a<0.95 share(vol) 0.988  | Co p50  3.63 p99  25.70 max   86.0
+
+== v6e3 t=0.10 dt=0.001  oil 1.889 mm3   global Co max 17.6 p99.9 6.57
+   contact h<5um                        n= 10536 mean a 0.985  D 0.023  itf share 0.023  a<0.95 share(vol) 0.036  | Co p50  4.68 p99   6.87 max   17.6
+   gap 5<h<20um                         n= 33120 mean a 0.875  D 0.050  itf share 0.068  a<0.95 share(vol) 0.164  | Co p50  3.53 p99   6.22 max   11.1
+   wedge 20<h<100um                     n= 88538 mean a 0.862  D 0.041  itf share 0.071  a<0.95 share(vol) 0.170  | Co p50  2.10 p99   5.60 max    8.0
+   wedge 100<h<300um                    n=108986 mean a 0.324  D 0.058  itf share 0.101  a<0.95 share(vol) 0.715  | Co p50  1.85 p99   4.73 max    5.0
+     inlet side x<3.54, h<20            n= 21828 mean a 0.997  D 0.011  itf share 0.015  a<0.95 share(vol) 0.011  | Co p50  3.97 p99   6.25 max    9.0
+     outlet side x>3.54, h<20           n= 21828 mean a 0.764  D 0.087  itf share 0.099  a<0.95 share(vol) 0.303  | Co p50  3.96 p99   6.58 max   17.6
+     core strip |x-3.54|<0.06, h<300    n= 12500 mean a 0.355  D 0.036  itf share 0.032  a<0.95 share(vol) 0.675  | Co p50  5.09 p99   6.79 max   10.1
+     z-strip z<0.12, h<300              n= 24520 mean a 0.509  D 0.048  itf share 0.099  a<0.95 share(vol) 0.523  | Co p50  1.72 p99   5.59 max   17.6
+
+== v6e3 t=0.30 dt=0.001  oil 1.832 mm3   global Co max 24.1 p99.9 12.74
+   contact h<5um                        n= 10536 mean a 0.987  D 0.013  itf share 0.017  a<0.95 share(vol) 0.027  | Co p50  4.72 p99   8.23 max   21.3
+   gap 5<h<20um                         n= 33120 mean a 0.876  D 0.047  itf share 0.061  a<0.95 share(vol) 0.160  | Co p50  3.53 p99   5.93 max   15.4
+   wedge 20<h<100um                     n= 88538 mean a 0.863  D 0.034  itf share 0.058  a<0.95 share(vol) 0.160  | Co p50  2.10 p99   5.56 max    6.6
+   wedge 100<h<300um                    n=108986 mean a 0.613  D 0.083  itf share 0.101  a<0.95 share(vol) 0.447  | Co p50  1.71 p99   4.82 max   23.9
+     inlet side x<3.54, h<20            n= 21828 mean a 0.999  D 0.005  itf share 0.007  a<0.95 share(vol) 0.007  | Co p50  4.02 p99   6.25 max   21.3
+     outlet side x>3.54, h<20           n= 21828 mean a 0.765  D 0.085  itf share 0.093  a<0.95 share(vol) 0.298  | Co p50  3.96 p99   6.12 max   16.8
+     core strip |x-3.54|<0.06, h<300    n= 12500 mean a 0.629  D 0.091  itf share 0.028  a<0.95 share(vol) 0.459  | Co p50  5.11 p99   6.14 max    9.6
+     z-strip z<0.12, h<300              n= 24520 mean a 0.511  D 0.040  itf share 0.098  a<0.95 share(vol) 0.508  | Co p50  1.71 p99   6.95 max   21.3
+
+== v6e3 t=0.60 dt=0.001  oil 1.781 mm3   global Co max 135.8 p99.9 11.52
+   contact h<5um                        n= 10536 mean a 0.962  D 0.074  itf share 0.119  a<0.95 share(vol) 0.121  | Co p50  4.73 p99  13.35 max  135.8
+   gap 5<h<20um                         n= 33120 mean a 0.861  D 0.083  itf share 0.130  a<0.95 share(vol) 0.219  | Co p50  3.68 p99   8.06 max  101.2
+   wedge 20<h<100um                     n= 88538 mean a 0.817  D 0.054  itf share 0.098  a<0.95 share(vol) 0.219  | Co p50  2.14 p99   5.53 max   11.1
+   wedge 100<h<300um                    n=108986 mean a 0.345  D 0.125  itf share 0.181  a<0.95 share(vol) 0.737  | Co p50  1.98 p99   5.11 max   37.0
+     inlet side x<3.54, h<20            n= 21828 mean a 0.987  D 0.045  itf share 0.084  a<0.95 share(vol) 0.072  | Co p50  4.13 p99   7.62 max   16.8
+     outlet side x>3.54, h<20           n= 21828 mean a 0.746  D 0.120  itf share 0.171  a<0.95 share(vol) 0.354  | Co p50  4.11 p99  10.07 max  135.8
+     core strip |x-3.54|<0.06, h<300    n= 12500 mean a 0.473  D 0.068  itf share 0.063  a<0.95 share(vol) 0.586  | Co p50  5.08 p99   8.52 max   33.0
+     z-strip z<0.12, h<300              n= 24520 mean a 0.069  D 0.069  itf share 0.192  a<0.95 share(vol) 0.967  | Co p50  2.08 p99   6.91 max  135.8
+
+== v6e3 t=1.00 dt=0.001  oil 1.780 mm3   global Co max 62.7 p99.9 10.78
+   contact h<5um                        n= 10536 mean a 0.965  D 0.072  itf share 0.114  a<0.95 share(vol) 0.122  | Co p50  4.75 p99  11.09 max   62.7
+   gap 5<h<20um                         n= 33120 mean a 0.864  D 0.097  itf share 0.153  a<0.95 share(vol) 0.240  | Co p50  3.71 p99   7.77 max   15.6
+   wedge 20<h<100um                     n= 88538 mean a 0.815  D 0.052  itf share 0.111  a<0.95 share(vol) 0.224  | Co p50  2.15 p99   5.51 max   10.1
+   wedge 100<h<300um                    n=108986 mean a 0.336  D 0.121  itf share 0.173  a<0.95 share(vol) 0.747  | Co p50  1.96 p99   5.09 max   36.6
+     inlet side x<3.54, h<20            n= 21828 mean a 0.983  D 0.059  itf share 0.098  a<0.95 share(vol) 0.100  | Co p50  4.13 p99   7.17 max   62.7
+     outlet side x>3.54, h<20           n= 21828 mean a 0.756  D 0.132  itf share 0.188  a<0.95 share(vol) 0.368  | Co p50  4.13 p99   9.17 max   48.3
+     core strip |x-3.54|<0.06, h<300    n= 12500 mean a 0.511  D 0.096  itf share 0.089  a<0.95 share(vol) 0.561  | Co p50  5.12 p99   8.00 max   32.3
+     z-strip z<0.12, h<300              n= 24520 mean a 0.073  D 0.086  itf share 0.194  a<0.95 share(vol) 0.966  | Co p50  2.08 p99   7.52 max   62.7
+
+== v6e3 t=1.20 dt=0.001  oil 1.794 mm3   global Co max 515.5 p99.9 37.03
+   contact h<5um                        n= 10536 mean a 0.967  D 0.069  itf share 0.107  a<0.95 share(vol) 0.116  | Co p50  4.74 p99  23.23 max   54.2
+   gap 5<h<20um                         n= 33120 mean a 0.864  D 0.095  itf share 0.139  a<0.95 share(vol) 0.236  | Co p50  3.68 p99   8.12 max   25.6
+   wedge 20<h<100um                     n= 88538 mean a 0.826  D 0.060  itf share 0.113  a<0.95 share(vol) 0.222  | Co p50  2.15 p99   5.81 max   34.7
+   wedge 100<h<300um                    n=108986 mean a 0.342  D 0.116  itf share 0.171  a<0.95 share(vol) 0.735  | Co p50  1.96 p99   6.37 max  161.3
+     inlet side x<3.54, h<20            n= 21828 mean a 0.981  D 0.063  itf share 0.090  a<0.95 share(vol) 0.100  | Co p50  4.15 p99  11.12 max   47.6
+     outlet side x>3.54, h<20           n= 21828 mean a 0.757  D 0.125  itf share 0.172  a<0.95 share(vol) 0.358  | Co p50  4.10 p99   9.34 max   54.2
+     core strip |x-3.54|<0.06, h<300    n= 12500 mean a 0.557  D 0.120  itf share 0.106  a<0.95 share(vol) 0.555  | Co p50  5.13 p99  12.88 max   54.2
+     z-strip z<0.12, h<300              n= 24520 mean a 0.087  D 0.085  itf share 0.190  a<0.95 share(vol) 0.956  | Co p50  2.05 p99  13.33 max   54.2

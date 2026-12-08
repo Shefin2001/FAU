@@ -1,0 +1,11 @@
+e3 t=1.00 | behind@20um: z 1.95 rms  126 um lam 5.40 | front@20um: z 2.17 rms  124 um lam 1.10 | behind@50um: z 1.77 rms   82 um lam 1.35 | front@50um: z 1.72 rms   34 um lam 2.20
+e4 t=0.60 | behind@20um: z 1.84 rms   73 um lam 1.80 | front@20um: z 2.08 rms   54 um lam 5.50 | behind@50um: z 1.66 rms   75 um lam 5.24 | front@50um: z 1.78 rms   31 um lam 5.50
+s2 t=0.10 | behind@20um: z 0.54 rms  118 um lam 5.40 | front@20um: z 0.65 rms   68 um lam 5.50 | behind@50um: z 0.48 rms  150 um lam 5.22 | front@50um: z 0.60 rms   36 um lam 0.21
+s2 t=0.30 | behind@20um: z 1.68 rms   72 um lam 2.70 | front@20um: z 0.94 rms  556 um lam 3.08 | behind@50um: z 1.46 rms   84 um lam 3.90 | front@50um: z 0.57 rms  397 um lam 0.90
+s2 t=0.60 | behind@20um: z 1.80 rms  107 um lam 5.40 | front@20um: z 2.04 rms   23 um lam 0.20 | behind@50um: z 1.61 rms   93 um lam 5.40 | front@50um: z 1.71 rms   42 um lam 1.38
+s2 t=1.00 | behind@20um: z 1.85 rms   54 um lam 5.40 | front@20um: z 1.88 rms   43 um lam 5.50 | behind@50um: z 1.65 rms   85 um lam 5.40 | front@50um: z 1.70 rms   44 um lam 0.20
+v6 t=0.10 | behind@20um: z 0.62 rms  183 um lam 4.54 | front@20um: z 0.85 rms    0 um lam 5.50 | behind@50um: z 0.51 rms  187 um lam 4.54 | front@50um: z 0.73 rms    0 um lam 5.50
+v6 t=0.30 | behind@20um: z 1.76 rms   68 um lam 5.40 | front@20um: z 1.41 rms  380 um lam 1.82 | behind@50um: z 1.53 rms   95 um lam 5.18 | front@50um: z 1.25 rms    0 um lam 0.30
+v6 t=0.60 | behind@20um: z 1.72 rms   51 um lam 5.40 | front@20um: z 2.01 rms   62 um lam 5.50 | behind@50um: z 1.52 rms   52 um lam 5.40 | front@50um: z 1.74 rms   23 um lam 5.50
+v6 t=1.00 | behind@20um: z 1.77 rms   62 um lam 5.40 | front@20um: z 1.91 rms   40 um lam 1.83 | behind@50um: z 1.57 rms   28 um lam 5.40 | front@50um: z 1.67 rms   20 um lam 5.50
+v6 t=1.20 | behind@20um: z 1.82 rms   54 um lam 2.70 | front@20um: z 1.97 rms  368 um lam 5.50 | behind@50um: z 1.60 rms   15 um lam 5.40 | front@50um: z 1.58 rms   21 um lam 2.75

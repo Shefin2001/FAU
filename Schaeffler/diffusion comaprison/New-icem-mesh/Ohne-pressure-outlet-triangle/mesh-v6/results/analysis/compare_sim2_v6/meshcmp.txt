@@ -1,0 +1,45 @@
+
+######## s2  cells 321318
+  A contact h<5um                              n=   6496 | dx   13.8 ( 13.8-  13.8) dz   14.0 ( 14.0-  14.0) dy   0.36 ( 0.25-  0.47) um | cells across gap ~10.0 | AR p50  39.2 max   80.9 | VC p99  1.09 max   1.09 | OQ min 0.67 p01 0.80
+  B gap 5-20um                                 n=  31064 | dx   13.8 ( 13.8-  24.9) dz   14.0 ( 14.0-  16.1) dy   1.15 ( 0.63-  1.81) um | cells across gap ~10.0 | AR p50  14.3 max   28.5 | VC p99  1.96 max   2.01 | OQ min 0.86 p01 0.93
+  C inlet meniscus 2.0<x<3.0, z<1, h<150       n=  26800 | dx   24.9 ( 24.8-  24.9) dz   14.0 ( 14.0-  18.2) dy   6.54 ( 2.94- 11.78) um | cells across gap ~ 9.8 | AR p50   3.8 max   16.1 | VC p99  1.10 max   1.10 | OQ min 0.95 p01 0.97
+  D outlet fingers 4.0<x<6.0, z<1, h<300       n=  49150 | dx   24.8 ( 22.8-  25.0) dz   14.0 ( 14.0-  24.4) dy   9.67 ( 3.08- 19.17) um | cells across gap ~ 9.9 | AR p50   2.6 max   20.1 | VC p99  3.51 max   9.94 | OQ min 0.74 p01 0.89
+  E horseshoe rim 2<x<5, 1.0<z<2.4, h<400      n=  75319 | dx   24.8 ( 13.8-  45.6) dz   25.8 ( 16.8-  44.6) dy   8.99 ( 4.06- 17.98) um | cells across gap ~10.0 | AR p50   3.1 max   12.3 | VC p99  3.79 max  16.18 | OQ min 0.51 p01 0.85
+  F lane far z<0.4, wall<60um                  n=   2386 | dx   87.9 ( 61.8- 205.6) dz   75.0 ( 50.6- 180.4) dy  16.59 ( 8.00- 30.75) um | AR p50  10.1 max   30.7 | VC p99  5.18 max   6.70 | OQ min 0.80 p01 0.86
+  G band far 0.5<z<2.4, wall<60um              n=   9634 | dx   83.5 ( 63.0- 201.2) dz   86.4 ( 68.5- 182.7) dy  17.93 ( 9.60- 35.48) um | AR p50  10.3 max   60.4 | VC p99  5.41 max  50.26 | OQ min 0.21 p01 0.47
+  H band far 0.5<z<2.4, wall 60-300um          n=   5715 | dx   96.5 ( 64.1- 201.5) dz   96.9 ( 68.6- 197.5) dy  85.38 (43.92-168.00) um | AR p50   1.7 max    5.2 | VC p99  6.30 max  50.26 | OQ min 0.40 p01 0.75
+  I track flat z>1.9, wall<100um               n=  32393 | dx   46.6 ( 14.2-2827.3) dz   46.4 ( 14.0-1911.0) dy  12.23 ( 8.00-2029.12) um | AR p50   2.7 max   35.7 | VC p99  5.19 max  16.18 | OQ min 0.47 p01 0.81
+  J upper air y>3.0 (near top outlets)         (none)
+  K inlet end x<-4                             n=   2541 | dx  199.7 (165.9- 233.9) dz  181.8 (136.4- 228.7) dy  78.52 ( 9.60-211.44) um | AR p50  10.4 max   31.3 | VC p99  5.88 max  13.18 | OQ min 0.79 p01 0.85
+  L outlet end x>11                            n=   2641 | dx  201.0 (166.1- 232.8) dz  180.8 (136.4- 230.3) dy  78.43 ( 9.60-209.76) um | AR p50  10.8 max   35.7 | VC p99  5.97 max  12.13 | OQ min 0.74 p01 0.84
+  M mid air, wall>300um, y<3                   n=   7589 | dx  162.0 ( 95.7- 215.1) dz  147.7 ( 87.6- 212.7) dy 124.72 (79.03-196.78) um | AR p50   1.7 max    9.0 | VC p99  4.81 max  54.28 | OQ min 0.52 p01 0.77
+
+######## v6  cells 395064
+  A contact h<5um                              n=  10536 | dx   12.0 ( 12.0-  14.6) dz   12.3 ( 12.0-  13.7) dy   0.29 ( 0.19-  0.40) um | cells across gap ~12.0 | AR p50  46.1 max   71.9 | VC p99  1.12 max   1.12 | OQ min 1.00 p01 1.00
+  B gap 5-20um                                 n=  33120 | dx   16.6 ( 12.0-  22.4) dz   14.8 ( 12.0-  20.0) dy   0.96 ( 0.52-  1.53) um | cells across gap ~12.0 | AR p50  19.4 max   38.7 | VC p99  1.12 max   1.12 | OQ min 1.00 p01 1.00
+  C inlet meniscus 2.0<x<3.0, z<1, h<150       n=  30240 | dx   24.9 ( 24.7-  25.0) dz   14.7 ( 12.0-  22.8) dy   5.44 ( 2.43-  9.75) um | cells across gap ~12.1 | AR p50   4.6 max   15.8 | VC p99  1.10 max   1.10 | OQ min 1.00 p01 1.00
+  D outlet fingers 4.0<x<6.0, z<1, h<300       n=  54231 | dx   24.9 ( 24.5-  29.9) dz   14.6 ( 12.0-  22.7) dy   8.50 ( 2.39- 18.03) um | cells across gap ~12.1 | AR p50   3.2 max   19.9 | VC p99  1.22 max   1.28 | OQ min 1.00 p01 1.00
+  E horseshoe rim 2<x<5, 1.0<z<2.4, h<400      n=  64244 | dx   24.6 ( 12.0-  25.0) dz   34.2 ( 28.2-  56.8) dy   7.66 ( 3.41- 15.42) um | cells across gap ~12.1 | AR p50   5.1 max   13.3 | VC p99  1.27 max   1.30 | OQ min 0.99 p01 0.99
+  F lane far z<0.4, wall<60um                  n=   8256 | dx  101.8 ( 72.1- 257.3) dz   12.6 ( 11.8-  14.2) dy  29.87 (18.39- 40.01) um | AR p50   8.4 max   24.8 | VC p99  2.04 max   2.04 | OQ min 0.91 p01 0.91
+  G band far 0.5<z<2.4, wall<60um              n=  15507 | dx  104.6 ( 71.9- 257.3) dz   28.8 ( 15.9-  49.7) dy  29.23 (18.53- 40.02) um | AR p50   5.6 max   19.2 | VC p99  2.04 max   2.05 | OQ min 0.91 p01 0.91
+  H band far 0.5<z<2.4, wall 60-300um          n=  20065 | dx  100.3 ( 75.6- 257.3) dz   30.7 ( 16.3-  52.6) dy  73.96 (44.45-119.43) um | AR p50   4.1 max   19.2 | VC p99  1.90 max   1.94 | OQ min 0.92 p01 0.94
+  I track flat z>1.9, wall<100um               n=  34062 | dx   25.0 ( 12.6- 127.8) dz   69.5 ( 47.0- 103.3) dy  22.06 (10.90- 41.28) um | AR p50   4.2 max   14.6 | VC p99  1.71 max   1.76 | OQ min 0.99 p01 0.99
+  J upper air y>3.0 (near top outlets)         n=    668 | dx   96.0 ( 73.5- 137.3) dz   98.8 ( 83.1- 122.7) dy  72.89 (44.35-175.56) um | AR p50   2.0 max    5.3 | VC p99  2.00 max   2.00 | OQ min 0.83 p01 0.86
+  K inlet end x<-4                             n=   5782 | dx  279.9 (257.3- 297.6) dz   24.2 ( 12.2-  80.7) dy 110.75 (20.11-158.26) um | AR p50  13.2 max   24.8 | VC p99  2.00 max   2.00 | OQ min 0.99 p01 0.99
+  L outlet end x>11                            n=   6608 | dx  276.4 (248.9- 297.6) dz   24.2 ( 12.2-  80.7) dy 110.75 (20.11-158.26) um | AR p50  12.9 max   24.8 | VC p99  2.00 max   2.00 | OQ min 0.99 p01 0.99
+  M mid air, wall>300um, y<3                   n=  23616 | dx  151.4 ( 77.5- 279.9) dz   26.2 ( 12.3-  93.1) dy 144.68 (116.07-160.96) um | AR p50   7.7 max   24.8 | VC p99  1.60 max   1.95 | OQ min 0.93 p01 0.96
+
+######## v4  cells 274600
+  A contact h<5um                              n=  24764 | dx    6.9 (  6.0-  12.0) dz    6.9 (  6.0-  13.5) dy   0.25 ( 0.18-  0.39) um | cells across gap ~12.0
+  B gap 5-20um                                 n=  34184 | dx   16.3 (  6.3-  27.7) dz   17.5 (  6.2-  32.7) dy   0.96 ( 0.51-  1.90) um | cells across gap ~12.0
+  C inlet meniscus 2.0<x<3.0, z<1, h<150       n=  11341 | dx   68.1 ( 32.4- 106.0) dz   11.9 (  6.1-  32.7) dy   4.16 ( 1.86- 10.44) um | cells across gap ~11.9
+  D outlet fingers 4.0<x<6.0, z<1, h<300       n=  19556 | dx   83.4 ( 30.1- 107.4) dz   11.9 (  6.1-  32.7) dy   6.14 ( 1.60- 20.04) um | cells across gap ~11.9
+  E horseshoe rim 2<x<5, 1.0<z<2.4, h<400      n=  25553 | dx   15.4 (  6.1-  75.9) dz   79.6 ( 51.6-  83.8) dy   9.67 ( 4.92- 17.22) um | cells across gap ~ 7.9
+  F lane far z<0.4, wall<60um                  n=  15121 | dx   98.5 ( 79.9- 108.3) dz    7.8 (  6.0-  15.7) dy  33.79 (29.04- 59.18) um
+  G band far 0.5<z<2.4, wall<60um              n=  11386 | dx   98.2 ( 79.9- 108.3) dz   51.7 ( 23.8-  83.7) dy  34.82 (28.60- 59.59) um
+  H band far 0.5<z<2.4, wall 60-300um          n=  14197 | dx  100.3 ( 80.5- 107.1) dz   51.7 ( 23.6-  83.5) dy 103.48 (39.23-145.65) um
+  I track flat z>1.9, wall<100um               n=  23696 | dx   67.0 (  6.5- 106.5) dz   88.6 ( 69.8-  98.7) dy  24.83 (10.91- 47.79) um
+  J upper air y>3.0 (near top outlets)         n=    614 | dx   98.5 ( 95.4- 138.3) dz   91.5 ( 87.1- 122.7) dy  83.42 (45.90-179.84) um
+  K inlet end x<-4                             n=  13300 | dx  105.3 (101.0- 109.3) dz   22.8 (  6.3-  91.6) dy 103.61 (29.72-150.31) um
+  L outlet end x>11                            n=  14000 | dx  105.0 (100.9- 108.8) dz   22.8 (  6.3-  91.6) dy 103.61 (29.72-150.31) um
+  M mid air, wall>300um, y<3                   n=  37572 | dx   94.8 ( 80.5- 106.8) dz   23.8 (  6.3-  91.6) dy 122.91 (74.51-158.01) um

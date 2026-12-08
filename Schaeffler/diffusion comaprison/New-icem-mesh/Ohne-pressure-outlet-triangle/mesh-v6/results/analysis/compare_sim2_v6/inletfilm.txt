@@ -1,0 +1,65 @@
+
+== s2 t=0.6   (lane z<0.4 mm; H in um = oil volume / plan area; hw = wall-cell height)
+  track: x-5.0: hw  8.0 a_w 0.11 | x-3.0: hw  8.0 a_w 0.14 | x-1.0: hw  8.0 a_w 0.18 | x+0.5: hw  8.0 a_w 0.21 | x+1.5: hw  8.0 a_w 0.10 | x+2.2: hw  8.4 a_w 0.15 | x+2.6: hw  4.3 a_w 1.00 | x+2.9: hw  2.2 a_w 1.00 | x+3.2: hw  0.9 a_w 0.99 | 
+  ball: x-5.0: -  x-3.0: -  x-1.0: -  x+0.5: hw  8.0 a_w 0.39 | x+1.5: hw  8.0 a_w 0.02 | x+2.2: hw  8.2 a_w 0.48 | x+2.6: hw  4.2 a_w 0.99 | x+2.9: hw  2.2 a_w 0.99 | x+3.2: hw  0.9 a_w 0.99 | 
+   x=-5.0 gap  4742.5 um | track film H    0.8 um (diffuse   2.8) | ball film H    0.0 um (diffuse   0.0)
+   x=-3.0 gap  2743.8 um | track film H    1.0 um (diffuse   3.2) | ball film H    0.0 um (diffuse   0.0)
+   x=-1.0 gap  1086.7 um | track film H    1.1 um (diffuse   3.5) | ball film H    0.0 um (diffuse   0.0)
+   x=+0.5 gap   493.0 um | track film H    1.6 um (diffuse   4.8) | ball film H    3.6 um (diffuse   7.1)
+   x=+1.5 gap   210.3 um | track film H    0.7 um (diffuse   1.5) | ball film H    0.5 um (diffuse   1.2)
+   x=+2.2 gap    97.5 um | track film H    1.6 um (diffuse   2.5) | ball film H    7.0 um (diffuse   6.2)
+   x=+2.6 gap    49.7 um | track film H   25.0 um (diffuse   0.4) | ball film H   24.6 um (diffuse   1.6)
+   x=+2.9 gap    24.7 um | track film H   12.5 um (diffuse   0.1) | ball film H   12.4 um (diffuse   0.7)
+   x=+3.2 gap     9.1 um | track film H    4.9 um (diffuse   0.1) | ball film H    4.9 um (diffuse   0.1)
+
+== s2 t=1.0   (lane z<0.4 mm; H in um = oil volume / plan area; hw = wall-cell height)
+  track: x-5.0: hw  8.0 a_w 0.22 | x-3.0: hw  8.0 a_w 0.24 | x-1.0: hw  8.0 a_w 0.12 | x+0.5: hw  8.0 a_w 0.07 | x+1.5: hw  8.0 a_w 0.15 | x+2.2: hw  8.4 a_w 0.15 | x+2.6: hw  4.3 a_w 1.00 | x+2.9: hw  2.2 a_w 0.99 | x+3.2: hw  0.9 a_w 1.00 | 
+  ball: x-5.0: -  x-3.0: -  x-1.0: -  x+0.5: hw  8.0 a_w 0.35 | x+1.5: hw  8.0 a_w 0.34 | x+2.2: hw  8.2 a_w 0.10 | x+2.6: hw  4.2 a_w 0.99 | x+2.9: hw  2.2 a_w 0.99 | x+3.2: hw  0.9 a_w 0.98 | 
+   x=-5.0 gap  4742.5 um | track film H    1.7 um (diffuse   4.7) | ball film H    0.0 um (diffuse   0.0)
+   x=-3.0 gap  2743.8 um | track film H    1.9 um (diffuse   5.1) | ball film H    0.0 um (diffuse   0.0)
+   x=-1.0 gap  1086.7 um | track film H    0.7 um (diffuse   2.5) | ball film H    0.0 um (diffuse   0.1)
+   x=+0.5 gap   493.0 um | track film H    0.5 um (diffuse   1.6) | ball film H    2.8 um (diffuse   6.4)
+   x=+1.5 gap   210.3 um | track film H    1.3 um (diffuse   1.9) | ball film H    2.7 um (diffuse   4.8)
+   x=+2.2 gap    97.5 um | track film H    1.6 um (diffuse   2.9) | ball film H    1.3 um (diffuse   1.7)
+   x=+2.6 gap    49.7 um | track film H   25.0 um (diffuse   0.2) | ball film H   24.8 um (diffuse   1.0)
+   x=+2.9 gap    24.7 um | track film H   12.5 um (diffuse   0.1) | ball film H   12.5 um (diffuse   0.3)
+   x=+3.2 gap     9.1 um | track film H    4.9 um (diffuse   0.0) | ball film H    4.9 um (diffuse   0.1)
+
+== v4e4 t=0.6   (lane z<0.4 mm; H in um = oil volume / plan area; hw = wall-cell height)
+  track: x-5.0: hw 29.7 a_w 0.05 | x-3.0: hw 29.7 a_w 0.07 | x-1.0: hw 29.7 a_w 0.01 | x+0.5: hw 19.4 a_w 0.07 | x+1.5: hw 17.3 a_w 0.00 | x+2.2: hw  8.2 a_w 0.05 | x+2.6: hw  4.0 a_w 0.52 | x+2.9: hw  1.9 a_w 0.96 | x+3.2: hw  0.7 a_w 1.00 | 
+  ball: x-5.0: -  x-3.0: -  x-1.0: -  x+0.5: hw 21.2 a_w 0.01 | x+1.5: hw 17.2 a_w 0.03 | x+2.2: hw  8.2 a_w 0.13 | x+2.6: hw  4.1 a_w 0.53 | x+2.9: hw  1.9 a_w 0.98 | x+3.2: hw  0.7 a_w 0.99 | 
+   x=-5.0 gap  4933.6 um | track film H    1.2 um (diffuse   4.3) | ball film H    0.0 um (diffuse   0.0)
+   x=-3.0 gap  2959.7 um | track film H    2.1 um (diffuse   7.4) | ball film H    0.0 um (diffuse   0.0)
+   x=-1.0 gap  1124.1 um | track film H    0.2 um (diffuse   0.8) | ball film H    0.0 um (diffuse   0.0)
+   x=+0.5 gap   495.7 um | track film H    2.2 um (diffuse   7.5) | ball film H    0.7 um (diffuse   2.7)
+   x=+1.5 gap   221.9 um | track film H    0.2 um (diffuse   0.6) | ball film H    0.8 um (diffuse   3.2)
+   x=+2.2 gap   100.5 um | track film H    1.3 um (diffuse   4.0) | ball film H    1.5 um (diffuse   5.1)
+   x=+2.6 gap    49.4 um | track film H   18.0 um (diffuse  15.2) | ball film H   18.1 um (diffuse  15.6)
+   x=+2.9 gap    22.6 um | track film H   11.3 um (diffuse   1.2) | ball film H   11.2 um (diffuse   0.9)
+   x=+3.2 gap     8.7 um | track film H    5.1 um (diffuse   0.5) | ball film H    5.0 um (diffuse   0.5)
+
+== v6e3 t=0.6   (lane z<0.4 mm; H in um = oil volume / plan area; hw = wall-cell height)
+  track: x-5.0: hw 20.0 a_w 0.07 | x-3.0: hw 20.0 a_w 0.08 | x-1.0: hw 20.0 a_w 0.12 | x+0.5: hw 15.1 a_w 0.04 | x+1.5: hw 17.0 a_w 0.05 | x+2.2: hw  8.0 a_w 0.11 | x+2.6: hw  4.1 a_w 0.95 | x+2.9: hw  2.1 a_w 1.00 | x+3.2: hw  0.8 a_w 0.99 | 
+  ball: x-5.0: -  x-3.0: -  x-1.0: -  x+0.5: hw 17.2 a_w 0.07 | x+1.5: hw 16.7 a_w 0.07 | x+2.2: hw  8.2 a_w 0.37 | x+2.6: hw  4.2 a_w 0.98 | x+2.9: hw  2.1 a_w 0.99 | x+3.2: hw  0.8 a_w 0.99 | 
+   x=-5.0 gap  5278.6 um | track film H    2.1 um (diffuse   7.7) | ball film H    0.0 um (diffuse   0.0)
+   x=-3.0 gap  2602.3 um | track film H    2.0 um (diffuse   7.4) | ball film H    0.0 um (diffuse   0.0)
+   x=-1.0 gap  1162.3 um | track film H    3.1 um (diffuse  10.8) | ball film H    0.0 um (diffuse   0.0)
+   x=+0.5 gap   501.9 um | track film H    0.9 um (diffuse   3.4) | ball film H    1.7 um (diffuse   6.3)
+   x=+1.5 gap   222.0 um | track film H    0.9 um (diffuse   3.4) | ball film H    1.0 um (diffuse   3.2)
+   x=+2.2 gap    99.0 um | track film H    1.4 um (diffuse   4.7) | ball film H    3.8 um (diffuse   6.6)
+   x=+2.6 gap    50.7 um | track film H   24.3 um (diffuse   3.3) | ball film H   24.1 um (diffuse   2.5)
+   x=+2.9 gap    25.2 um | track film H   12.4 um (diffuse   1.2) | ball film H   12.2 um (diffuse   1.3)
+   x=+3.2 gap     9.0 um | track film H    4.4 um (diffuse   0.4) | ball film H    4.4 um (diffuse   0.4)
+
+== v6e3 t=1.0   (lane z<0.4 mm; H in um = oil volume / plan area; hw = wall-cell height)
+  track: x-5.0: hw 20.0 a_w 0.05 | x-3.0: hw 20.0 a_w 0.02 | x-1.0: hw 20.0 a_w 0.08 | x+0.5: hw 15.1 a_w 0.11 | x+1.5: hw 17.0 a_w 0.00 | x+2.2: hw  8.0 a_w 0.24 | x+2.6: hw  4.1 a_w 0.91 | x+2.9: hw  2.1 a_w 0.99 | x+3.2: hw  0.8 a_w 0.98 | 
+  ball: x-5.0: -  x-3.0: -  x-1.0: -  x+0.5: hw 17.2 a_w 0.11 | x+1.5: hw 16.7 a_w 0.00 | x+2.2: hw  8.2 a_w 0.06 | x+2.6: hw  4.2 a_w 0.91 | x+2.9: hw  2.1 a_w 0.99 | x+3.2: hw  0.8 a_w 1.00 | 
+   x=-5.0 gap  5278.6 um | track film H    1.5 um (diffuse   5.8) | ball film H    0.0 um (diffuse   0.0)
+   x=-3.0 gap  2602.3 um | track film H    0.6 um (diffuse   2.3) | ball film H    0.0 um (diffuse   0.0)
+   x=-1.0 gap  1162.3 um | track film H    1.9 um (diffuse   7.0) | ball film H    0.0 um (diffuse   0.0)
+   x=+0.5 gap   501.9 um | track film H    2.4 um (diffuse   8.8) | ball film H    2.8 um (diffuse   9.4)
+   x=+1.5 gap   222.0 um | track film H    0.1 um (diffuse   0.3) | ball film H    0.1 um (diffuse   0.4)
+   x=+2.2 gap    99.0 um | track film H    2.4 um (diffuse   6.6) | ball film H    0.6 um (diffuse   1.9)
+   x=+2.6 gap    50.7 um | track film H   23.3 um (diffuse   5.4) | ball film H   22.9 um (diffuse   4.8)
+   x=+2.9 gap    25.2 um | track film H   12.4 um (diffuse   1.2) | ball film H   12.1 um (diffuse   1.6)
+   x=+3.2 gap     9.0 um | track film H    4.4 um (diffuse   0.3) | ball film H    4.4 um (diffuse   0.2)
