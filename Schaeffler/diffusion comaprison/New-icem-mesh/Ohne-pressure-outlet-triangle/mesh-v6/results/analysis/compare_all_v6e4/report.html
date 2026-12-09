@@ -4,178 +4,387 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mesh-v6 dt 1e-4 analysis</title>
-<meta name="claude:search" content="Engineering analysis report comparing seven VOF simulations of an oil film in a ball-on-track rolling contact. Tables and figures of gap diffusion, meniscus sharpness, band and ball-flank waves, Courant numbers and region-by-region mesh parameters. A CFD mesh and time-step comparison write-up.">
+<meta name="claude:search" content="Plain-language engineering report on seven oil-film simulations of a ball rolling on a track. Drawn diagrams explain the gap, meniscus, oil bands, ball flank, wall cells, smearing and Courant number; every graph has a how-to-read guide. A CFD mesh and time-step comparison explainer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a journal-style engineering report, findings first, calm and exact.
-   IDEA: a technical paper — title states the finding, a figure band, numbered sections with tables.
-   PICTURE: the improvement-factor chart directly under the headline figures.
-   COLOUR and TYPE: white, ink #14110f, ultramarine #1d2bd8 accent; Spectral titles, Inter body.
-   LAYOUT: one reading column up to 880px, figures break out to 1240px, sticky section links above 900px. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e8f2);--mute:light-dark(#5d5a66,#a3a1b3);--acc:light-dark(#1d2bd8,#8f99ff);--rule:light-dark(#e3e3ea,#262838);--soft:light-dark(#f4f5fb,#151729);--good:light-dark(#0a7a1d,#5fd27a);--bad:light-dark(#b3261e,#ff8a80)}
+/* VOICE: a patient engineering explainer, plain words, findings first.
+   IDEA: a technical paper with a drawn glossary: every term gets a small labelled drawing.
+   PICTURE: side view and top view of the ball on the track, right under the answer.
+   COLOUR and TYPE: white, ink #14110f, ultramarine #1d2bd8 accent, oil blue; Spectral titles, Inter body.
+   LAYOUT: one reading column up to 900px, figures up to 1240px, sticky section links above 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e8f2);--mute:light-dark(#5d5a66,#a3a1b3);--acc:light-dark(#1d2bd8,#8f99ff);--rule:light-dark(#e3e3ea,#262838);--soft:light-dark(#f4f5fb,#151729);--good:light-dark(#0a7a1d,#5fd27a);--bad:light-dark(#b3261e,#ff8a80);--oil:light-dark(#2f6fde,#5b92f0);--steel:light-dark(#d9dbe3,#3a3d52);--air:light-dark(#d9480f,#ff8a5c);--hl:light-dark(#e8590c,#ffa94d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-.col{max-width:880px;margin:0 auto}.wide{max-width:1240px;margin:0 auto}
-h1{font:600 clamp(30px,4.4vw,46px)/1.08 Spectral,Georgia,serif;margin:0 0 14px;text-wrap:balance}
-h2{font:600 26px/1.15 Spectral,Georgia,serif;margin:44px 0 10px;text-wrap:balance}
-h3{font:600 17px/1.3 Inter,sans-serif;margin:24px 0 6px}
-p,li{max-width:70ch}.lede{font-size:18px;color:var(--ink)}.meta{color:var(--mute);font-size:14px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:26px 0 6px}
-.kpi{background:var(--soft);border-radius:10px;padding:14px 16px}.kpi b{display:block;font:600 30px/1.1 Spectral,serif}
-.kpi span{font-size:13.5px;color:var(--mute)}.kpi .d{font-size:13.5px;color:var(--good);font-weight:600}.kpi .d.w{color:var(--bad)}
+.col{max-width:900px;margin:0 auto}.wide{max-width:1240px;margin:0 auto}
+h1{font:600 clamp(30px,4.4vw,44px)/1.08 Spectral,Georgia,serif;margin:0 0 14px;text-wrap:balance}
+h2{font:600 27px/1.15 Spectral,Georgia,serif;margin:48px 0 10px;text-wrap:balance}
+h3{font:600 17px/1.3 Inter,sans-serif;margin:26px 0 6px}
+p,li{max-width:72ch}.lede{font-size:18px}.meta,.note{color:var(--mute);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:24px 0 6px}
+.kpi{background:var(--soft);border-radius:10px;padding:14px 16px}.kpi b{display:block;font:600 22px/1.2 Spectral,serif;margin-bottom:4px}
+.kpi span{font-size:14px;color:var(--mute)}.ok{color:var(--good);font-weight:600}.no{color:var(--bad);font-weight:600}
 nav.scroll{display:flex;gap:18px;white-space:nowrap;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg);font-size:14px}
 nav a{color:var(--acc);text-decoration:none}nav a:hover{text-decoration:underline}
 @media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
 figure{margin:22px 0}figure img{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:8px;background:#fff}
-figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:90ch}
+figcaption{font-size:14.5px;color:var(--mute);margin-top:8px;max-width:90ch}
+svg.d{width:100%;height:auto;display:block;color:var(--ink);font-family:Inter,sans-serif}
+svg .oil{fill:var(--oil)}svg .oils{stroke:var(--oil)}svg .steel{fill:var(--steel)}svg .air{fill:var(--air)}svg .airs{stroke:var(--air)}svg .hl{stroke:var(--hl)}svg .hlf{fill:var(--hl)}
+svg .lbl{font-size:13px;fill:currentColor}svg .sm{font-size:11.5px;fill:currentColor;opacity:.8}svg .ln{stroke:currentColor;fill:none}
+.read{background:var(--soft);border-left:4px solid var(--acc);border-radius:0 10px 10px 0;padding:12px 18px;margin:10px 0 26px}
+.read h4{margin:0 0 6px;font-size:15px}.read ol,.read ul{margin:6px 0;padding-left:22px}.read li{margin:3px 0;font-size:15px}
+.chip{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.chip.dash{background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 10px)!important}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:6px}
+.gl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px}
+@media(max-width:760px){.gl{grid-template-columns:minmax(0,1fr)}}
+.gl dt{font-weight:600}.gl dd{margin:2px 0 0;color:var(--ink);font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0 6px}
 th,td{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left;white-space:normal}
 th{font-weight:600;color:var(--mute);font-size:13px;vertical-align:bottom}
 td.hi,th.hi{background:var(--soft);font-weight:600}
-.scroll{overflow-x:auto}.note{font-size:14px;color:var(--mute)}
-ol li,ul li{margin:4px 0}code{font-size:14px;overflow-wrap:anywhere}
-.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
 html{scroll-padding-top:60px}
 @media(max-width:600px){table{font-size:13px}}
 </style>
 </head>
 <body>
 <header class="band"><div class="col">
-<p class="meta">Schaeffler ball-on-track VOF study · analysis of 9 Dec 2026 · 7 runs, every saved time step</p>
-<h1>dt 1e-4 halved the gap diffusion and flattened the track waves; what remains sits at the symmetry plane and on the ball flank</h1>
-<p class="lede">mesh-v6 at dt 1e-4 now matches or beats the successful Simulation 2 at the meniscus, in band waviness and in oil conservation. The remaining gap air is a thin tongue along the symmetry plane, where v6 brings in too little oil along the centre line. The remaining waves are fingers on the ball flank, where the wall cell is 20 µm against Sim2's 8 µm.</p>
+<p class="meta">Schaeffler ball-on-track oil simulation · analysis of 9 Dec 2026 · 7 simulations compared at every saved moment</p>
+<h1>The smaller time step worked: much less smearing, smaller waves. Two problems are left, in two small places.</h1>
+<p class="lede">Your new run (mesh-v6, time step 1e-4 s) is clearly better than the same mesh at 1e-3 s. In several measures it is now as good as, or better than, the successful Simulation 2 ("Sim2"). The two things still worse than Sim2 are each in one spot. Air creeps into the gap along the middle line of the model, and wavy "fingers" of oil form on the side of the ball. The pictures below explain each word and each graph.</p>
 <div class="kpis">
-<div class="kpi"><b>4.1 %</b><span>air in the inlet gap (Sim2 1.8 %)</span><div class="d">from 8.7 % at dt 1e-3</div></div>
-<div class="kpi"><b>12 µm</b><span>track band ripple rms (Sim2 29 µm)</span><div class="d">from 61 µm at dt 1e-3</div></div>
-<div class="kpi"><b>13.3 µm</b><span>smeared oil at meniscus (Sim2 12.4)</span><div class="d">from 17.7 µm at dt 1e-3</div></div>
-<div class="kpi"><b>98 µm</b><span>ball-flank ripple rms (Sim2 18 µm)</span><div class="d w">still 5.5× Sim2</div></div>
+<div class="kpi"><b>Air in the gap: 4.1 %</b><span>was 8.7 % at 1e-3. Sim2: 1.8 %.</span><div class="ok">2× better, still 2× Sim2</div></div>
+<div class="kpi"><b>Waves on the track: 12 µm</b><span>was 61 µm at 1e-3. Sim2: 29 µm.</span><div class="ok">now smaller than Sim2</div></div>
+<div class="kpi"><b>Sharp oil edge: 13 µm</b><span>smeared oil at the meniscus; was 18 µm. Sim2: 12 µm.</span><div class="ok">same as Sim2</div></div>
+<div class="kpi"><b>Fingers on the ball: 98 µm</b><span>was 226 µm at 1e-3. Sim2: 18 µm.</span><div class="no">still 5× Sim2</div></div>
 </div>
-<p class="note">Late window t ≥ 0.6 s, mean over snapshots. Oil density in both v6 runs is still 882 kg/m³ (others 822).</p>
+<p class="note">Numbers are averages after 0.6 s. Both v6 runs still use oil density 882 kg/m³; all other runs use 822. Please correct this.</p>
 </div></header>
-<nav class="scroll"><a href="#factors">Factors</a><a href="#history">Time history</a><a href="#table">All metrics</a><a href="#gap">Gap air</a><a href="#centre">Centre line</a><a href="#ball">Ball flank</a><a href="#mesh">Mesh</a><a href="#settings">Settings</a><a href="#next">Next steps</a></nav>
+<nav class="scroll"><a href="#picture">The setup in pictures</a><a href="#words">Words explained</a><a href="#answer">Did it improve?</a><a href="#why">Why</a><a href="#left">What is left</a><a href="#graphs">Graphs and how to read them</a><a href="#mesh">Mesh</a><a href="#settings">Settings</a><a href="#next">Next steps</a></nav>
 
 <main class="band"><div class="wide">
-<section id="factors">
-<h2>What each change bought, and what is left</h2>
-<figure><img src="fig5_factors.png" alt="Bar chart of improvement factors for nine metrics: time step change, mesh change, and v6 relative to Sim2"><figcaption>Green: same mesh v6, dt 1e-3 → 1e-4. Yellow: same dt 1e-4, mesh v4 → v6. Blue: v6 dt 1e-4 divided by Sim2, so above 1 means still worse than Sim2. Log scale.</figcaption></figure>
-<div class="col">
-<ul>
-<li><b>Time step.</b> On the same mesh with identical settings, the interface Courant number in the contact fell 10×: median 4.8 → 0.47, p99 19 → 0.84. The gap diffusion fell 1.7–2.1×, the track band ripple 5×, and the oil loss from 5.4 % to 0.4 %.</li>
-<li><b>Mesh v4 → v6</b> at dt 1e-4.
-<ul>
-<li>Cells along the walls at the interface went from 68–83 µm to 25 µm at the meniscus and outlet, and from 80 µm to 34 µm across the horseshoe rim.</li>
-<li>The 6 µm contact strips were replaced by 12 µm cells.</li>
-<li>Quality was already equally high in both meshes, so the gain is where the cells are placed, not quality.</li>
-<li>Caveat: v4 used time-discretisation flag 0 and v6 flag 1.</li>
-</ul></li>
-<li><b>Left against Sim2:</b> about 2× the gap air, 5.5× the ball-flank ripple and 2× the diffuse share on the ball flank. Track band ripple and meniscus smear are now equal to Sim2 or better.</li>
-</ul>
+
+<section id="picture" class="col">
+<h2>First: what we are simulating</h2>
+<p>A steel ball rolls on a steel track. Between them is a very thin oil film. The track moves to the right (+x), and the ball turns with it. We only simulate a short piece of track, and only one half, because the other half is a mirror image.</p>
+
+<h3>1. Side view, cut through the middle</h3>
+<figure>
+<svg class="d" viewBox="0 0 900 320" role="img" aria-label="Side view: the ball sits on the track, the gap narrows to 2 µm at the contact, an oil pool fills the narrowing gap in front of the contact, its left edge is the meniscus, air enters behind the contact">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<path class="steel" d="M40,144.3 A885,885 0 0 0 860,144.3 L860,20 L40,20 Z"/>
+<text class="lbl" x="450" y="80" text-anchor="middle">BALL (radius 9.5 mm)</text>
+<rect class="steel" x="40" y="250" width="820" height="26"/>
+<text class="lbl" x="700" y="268">TRACK</text>
+<rect class="oil" x="40" y="247" width="210" height="3"/>
+<path class="oil" d="M250,250 Q238,236 250,222.1 A885,885 0 0 0 450,245 L450,250 Z"/>
+<rect class="oil" x="450" y="247" width="410" height="3" opacity=".7"/>
+<g class="air"><rect x="470" y="238" width="70" height="4" rx="2"/><rect x="480" y="230" width="90" height="4" rx="2"/><rect x="465" y="244" width="60" height="2.5" rx="1"/></g>
+<line class="ln" x1="150" y1="249" x2="150" y2="196" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text class="lbl" x="158" y="228">gap h</text>
+<line class="ln" x1="250" y1="222" x2="210" y2="150"/><text class="lbl" x="120" y="140">inlet meniscus = left edge of the oil pool</text>
+<line class="ln" x1="450" y1="246" x2="450" y2="300"/><text class="lbl" x="456" y="312">contact: gap only 2 µm</text>
+<line class="ln" x1="252" y1="292" x2="446" y2="292" marker-end="url(#ar)" marker-start="url(#ar)"/><text class="sm" x="270" y="287">meniscus distance</text>
+<line class="ln" x1="560" y1="232" x2="640" y2="190"/><text class="lbl" x="646" y="186">outlet: air enters (cavitation)</text>
+<line class="ln" x1="60" y1="236" x2="130" y2="236" marker-end="url(#ar)"/><text class="sm" x="44" y="230">thin oil film arrives</text>
+<line class="ln" x1="740" y1="300" x2="830" y2="300" marker-end="url(#ar)"/><text class="sm" x="740" y="314">track moves →</text>
+<text class="sm" x="40" y="314">INLET side (left)</text><text class="sm" x="760" y="140">OUTLET side (right)</text>
+</svg>
+<figcaption>Heights are hugely exaggerated. The <b>gap</b> is the space between ball and track. It narrows to 2 µm at the <b>contact</b>. On the left (inlet side) the oil collects as a <b>pool</b> in the narrowing gap. The pool's left edge is the <b>inlet meniscus</b>, and its distance from the contact is the <b>meniscus distance</b> (Fischer: 1.34–1.41 mm). On the right (outlet side) the gap opens again and air comes in.</figcaption>
+</figure>
+
+<h3>2. Top view, looking down on the track</h3>
+<figure>
+<svg class="d" viewBox="0 0 900 360" role="img" aria-label="Top view of the half model: symmetry plane along the bottom edge, centre lane next to it, oil side bands along the track, oil pool in front of the contact, ball flank region marked">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<rect x="40" y="60" width="830" height="240" fill="none" class="ln"/>
+<rect x="40" y="276" width="830" height="24" fill="currentColor" opacity=".07"/>
+<text class="sm" x="48" y="292">centre lane (close to the middle line)</text>
+<rect class="oil" x="40" y="168" width="830" height="72" opacity=".55"/>
+<path class="oils" d="M482,168 q14,-14 28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0" fill="none" stroke-width="3"/>
+<text class="lbl" x="60" y="208">oil SIDE BAND (track)</text>
+<path class="oil" d="M407,300 L407,262 Q412,240 430,240 L457,240 L457,300 Z" opacity=".9"/>
+<g class="air"><rect x="460" y="282" width="34" height="5" rx="2"/><rect x="460" y="268" width="26" height="5" rx="2"/><rect x="460" y="252" width="30" height="5" rx="2"/></g>
+<circle cx="457" cy="300" r="6" fill="currentColor"/>
+<rect x="368" y="120" width="175" height="132" fill="none" class="hl" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text class="lbl" x="550" y="118">BALL FLANK region (on the ball, above)</text>
+<line class="ln" x1="560" y1="122" x2="543" y2="132"/>
+<line class="ln" x1="300" y1="320" x2="410" y2="303"/><text class="lbl" x="150" y="333">inlet meniscus (edge of oil pool)</text>
+<line class="ln" x1="470" y1="325" x2="459" y2="307"/><text class="lbl" x="476" y="335">contact (x = 3.54 mm)</text>
+<line class="ln" x1="640" y1="150" x2="610" y2="162"/><text class="lbl" x="646" y="150">wavy band edge = "waves"</text>
+<line x1="40" y1="300" x2="870" y2="300" stroke="currentColor" stroke-width="3"/>
+<text class="lbl" x="580" y="318">SYMMETRY PLANE (z = 0): the mirror line</text>
+<text class="sm" x="580" y="352">the other half (not simulated) is the mirror image below</text>
+<line class="ln" x1="460" y1="40" x2="580" y2="40" marker-end="url(#ar2)"/><text class="sm" x="340" y="44">rolling direction +x</text>
+<line class="ln" x1="22" y1="300" x2="22" y2="70" marker-end="url(#ar2)"/><text class="sm" x="8" y="56">z</text>
+<text class="sm" x="40" y="52">INLET (x = −6 mm)</text><text class="sm" x="790" y="52">OUTLET</text>
+<text class="sm" x="28" y="304" text-anchor="end">0</text><text class="sm" x="28" y="244" text-anchor="end">1</text><text class="sm" x="28" y="184" text-anchor="end">2</text><text class="sm" x="28" y="124" text-anchor="end">3</text><text class="sm" x="28" y="64" text-anchor="end">4</text>
+</svg>
+<figcaption><b>x</b> = along the rolling direction. <b>z</b> = sideways, measured from the <b>symmetry plane</b> (the mirror line, z = 0). The oil that is squeezed out of the contact runs along the track as two <b>side bands</b>, one on each side (we see one). The strip right next to the mirror line is the <b>centre lane</b>. The <b>periodic boundary</b> joins the outlet to the inlet: oil that leaves on the right comes back in on the left, like a conveyor belt loop. One trip takes about 0.38 s.</figcaption>
+</figure>
+
+<h3>3. Front cut through the contact: where the "ball flank" is</h3>
+<figure>
+<svg class="d" viewBox="0 0 700 300" role="img" aria-label="Cut through the contact looking along the rolling direction: the ball curves up away from the track groove; the ball flank is the ball surface beside the contact, where the oil band touches the ball">
+<path class="steel" d="M100,259.5 L165,256.2 L230,246.4 L295,229.8 L360,206.4 L425,176 L490,138.3 L555,92.9 L620,39.3 L620,10 L100,10 Z"/>
+<path class="steel" d="M100,260 L165,258.1 L230,252.3 L295,242.6 L334,235 L620,235 L620,292 L100,292 Z"/>
+<path class="oil" d="M100,259.5 L165,256.2 L230,246.4 L295,229.8 L360,206.4 Q372,228 388,235 L334,235 L295,242.6 L230,252.3 L165,258.1 L100,260 Z"/>
+<path class="oils" d="M360,206 L400,188 L425,176" stroke-width="3" fill="none"/>
+<path class="hl" d="M204,251 L230,246.4 L295,229.8 L360,206.4 L425,176 L490,138.3" stroke-width="6" fill="none" stroke-linecap="round"/>
+<text class="lbl" x="300" y="60">BALL</text><text class="lbl" x="470" y="270">TRACK (groove)</text>
+<line class="ln" x1="460" y1="152" x2="520" y2="110"/><text class="lbl" x="525" y="105">BALL FLANK: side of the ball</text><text class="lbl" x="525" y="122">next to the contact</text>
+<line class="ln" x1="300" y1="233" x2="320" y2="290"/><text class="lbl" x="326" y="290">oil (squeezed out sideways)</text>
+<line x1="100" y1="10" x2="100" y2="292" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5"/>
+<text class="sm" x="106" y="26">symmetry plane z = 0</text>
+<text class="sm" x="106" y="284">contact</text>
+<text class="sm" x="560" y="250">z (sideways) →</text>
+</svg>
+<figcaption>Here we look along the rolling direction, through the contact (heights exaggerated). Moving sideways (z) away from the mirror line, the ball surface curves up away from the track. The orange line marks the <b>ball flank</b>: the side of the ball, about 0.8–3 mm from the mirror line, where the oil band touches the ball. In Sim2 the oil edge there is a straight line; in v6 it forms "fingers".</figcaption>
+</figure>
+</section>
+
+<section id="words" class="col">
+<h2>Words used in this report</h2>
+<dl class="gl">
+<div><dt>Oil fraction (α, "alpha")</dt><dd>Each mesh cell stores one number: how much of the cell is oil. 1 = full of oil, 0 = only air, 0.3 = 30 % oil.</dd></div>
+<div><dt>Gap h</dt><dd>Distance between ball and track at a point (picture 1). 2 µm at the contact, about 0.7 mm at the ends of the ball.</dd></div>
+<div><dt>Air share in the gap</dt><dd>How much of the narrow gap (h &lt; 20 µm) holds cells that are not fully oil. The real gap should be completely full of oil, so lower is better.</dd></div>
+<div><dt>Smearing / diffusion</dt><dd>The oil–air edge should be sharp, one cell wide. When it spreads over many half-filled cells it is "smeared" (picture 5). This is a numerical error, not physics.</dd></div>
+<div><dt>Oil column thickness</dt><dd>Stack all the oil above one spot on the track, then spread it flat: its height in µm. It counts the real amount of oil, whatever the cell sizes.</dd></div>
+<div><dt>Waves / ripple</dt><dd>How wavy an oil edge is. We measure how far the edge wiggles sideways (rms, in µm), keeping only short wiggles (shorter than 1–1.5 mm), not slow drift.</dd></div>
+<div><dt>Wall cell / first cell</dt><dd>The layer of cells touching the steel surface. Its height decides how a thin film looks (picture 4).</dd></div>
+<div><dt>Courant number</dt><dd>How many cells the oil moves through in one time step (picture 6). Above about 1, the oil edge gets smeared.</dd></div>
+<div><dt>Time step (dt)</dt><dd>How far the simulation jumps forward in time each step: 1e-3 s = 1 ms, 1e-4 s = 0.1 ms (10× smaller, so 10× more steps).</dd></div>
+<div><dt>Periodic loop</dt><dd>Oil leaving on the right re-enters on the left. One trip takes 0.38 s, so after about 0.5 s the "used" oil starts coming back round.</dd></div>
+<div><dt>Mesh quality (OQ, AR, volume change)</dt><dd>OQ (orthogonal quality, 1 = perfect, 0 = bad) shows how square a cell's corners are. AR (aspect ratio) is how stretched it is. Volume change is how much a cell's size jumps compared with its neighbour.</dd></div>
+<div><dt>Run names</dt><dd><b>Sim2</b> = the successful run (mixed mesh). <b>v6</b> = new hexa mesh. <b>v4</b> = earlier ICEM hexa mesh. <b>ICEM+infl</b> = your own ICEM mesh with inflation layers. <b>230k</b> = the 230,000-cell polyhedral mesh.</dd></div>
+</dl>
+
+<div class="two">
+<figure>
+<svg class="d" viewBox="0 0 440 300" role="img" aria-label="The same 6 µm oil film fills 75 percent of an 8 µm wall cell but only 30 percent of a 20 µm wall cell, so the 20 µm cell looks only partly oily">
+<rect class="steel" x="10" y="250" width="420" height="20"/>
+<text class="sm" x="12" y="286">steel surface (track or ball)</text>
+<rect x="40" y="170" width="120" height="80" class="ln" stroke-width="2"/><rect class="oil" x="41" y="190" width="118" height="59"/>
+<text class="lbl" x="40" y="160">Sim2: cell 8 µm tall</text><text class="lbl" x="58" y="225" style="fill:#fff">film 6 µm</text>
+<rect x="250" y="50" width="120" height="200" class="ln" stroke-width="2"/><rect class="oil" x="251" y="190" width="118" height="59"/>
+<text class="lbl" x="250" y="40">v6: cell 20 µm tall</text><text class="lbl" x="268" y="225" style="fill:#fff">film 6 µm</text>
+<rect class="oil" x="175" y="170" width="30" height="80" opacity=".75"/><text class="sm" x="168" y="164">α = 0.75</text>
+<rect class="oil" x="385" y="50" width="30" height="200" opacity=".3"/><text class="sm" x="378" y="44">α = 0.3</text>
+</svg>
+<figcaption><b>Picture 4, wall cell.</b> The same 6 µm film. In Sim2's 8 µm wall cell it fills 75 % (α = 0.75, looks oily). In v6's 20 µm wall cell it fills only 30 % (α = 0.3, looks half dry). The thin strips on the right show the one number Fluent stores per cell. Half-filled cells are hard for the solver to keep sharp, so a thin film on the ball breaks into "fingers".</figcaption>
+</figure>
+<figure>
+<svg class="d" viewBox="0 0 440 300" role="img" aria-label="Sharp edge: cells go 1 1 1 0 0 0. Smeared edge: cells go 1 0.85 0.6 0.35 0.15 0">
+<text class="lbl" x="10" y="30">Sharp oil edge (good)</text>
+<g><rect class="oil" x="10" y="40" width="65" height="60"/><rect class="oil" x="80" y="40" width="65" height="60"/><rect class="oil" x="150" y="40" width="65" height="60"/>
+<rect x="220" y="40" width="65" height="60" class="ln"/><rect x="290" y="40" width="65" height="60" class="ln"/><rect x="360" y="40" width="65" height="60" class="ln"/></g>
+<text class="sm" x="28" y="118">α=1</text><text class="sm" x="98" y="118">1</text><text class="sm" x="168" y="118">1</text><text class="sm" x="238" y="118">0</text><text class="sm" x="308" y="118">0</text><text class="sm" x="378" y="118">0</text>
+<text class="lbl" x="10" y="165">Smeared oil edge (numerical error)</text>
+<g><rect class="oil" x="10" y="175" width="65" height="60"/><rect class="oil" x="80" y="175" width="65" height="60" opacity=".85"/><rect class="oil" x="150" y="175" width="65" height="60" opacity=".6"/>
+<rect class="oil" x="220" y="175" width="65" height="60" opacity=".35"/><rect class="oil" x="290" y="175" width="65" height="60" opacity=".15"/><rect x="360" y="175" width="65" height="60" class="ln"/></g>
+<text class="sm" x="28" y="253">1</text><text class="sm" x="98" y="253">0.85</text><text class="sm" x="168" y="253">0.6</text><text class="sm" x="238" y="253">0.35</text><text class="sm" x="308" y="253">0.15</text><text class="sm" x="378" y="253">0</text>
+<text class="sm" x="10" y="288">same amount of oil, but spread over many half-full cells</text>
+</svg>
+<figcaption><b>Picture 5, smearing.</b> Top: the oil–air edge sits between two cells, as it should. Bottom: the same oil spread over several half-filled cells. "Smeared oil at the meniscus" counts how much oil sits in such half-filled cells, in µm. Lower is sharper.</figcaption>
+</figure>
 </div>
+
+<figure>
+<svg class="d" viewBox="0 0 900 210" role="img" aria-label="Courant number: at dt 1e-4 the oil edge moves half a cell per step; at dt 1e-3 it jumps almost five cells per step">
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<g class="ln"><rect x="40" y="40" width="600" height="44"/><line x1="100" y1="40" x2="100" y2="84"/><line x1="160" y1="40" x2="160" y2="84"/><line x1="220" y1="40" x2="220" y2="84"/><line x1="280" y1="40" x2="280" y2="84"/><line x1="340" y1="40" x2="340" y2="84"/><line x1="400" y1="40" x2="400" y2="84"/><line x1="460" y1="40" x2="460" y2="84"/><line x1="520" y1="40" x2="520" y2="84"/><line x1="580" y1="40" x2="580" y2="84"/></g>
+<rect class="oil" x="40" y="40" width="60" height="44"/>
+<line x1="100" y1="62" x2="128" y2="62" stroke="currentColor" stroke-width="3" marker-end="url(#ar3)"/>
+<text class="lbl" x="660" y="58">dt 1e-4: Courant 0.47</text><text class="sm" x="660" y="76">moves half a cell per step → stays sharp</text>
+<g class="ln"><rect x="40" y="120" width="600" height="44"/><line x1="100" y1="120" x2="100" y2="164"/><line x1="160" y1="120" x2="160" y2="164"/><line x1="220" y1="120" x2="220" y2="164"/><line x1="280" y1="120" x2="280" y2="164"/><line x1="340" y1="120" x2="340" y2="164"/><line x1="400" y1="120" x2="400" y2="164"/><line x1="460" y1="120" x2="460" y2="164"/><line x1="520" y1="120" x2="520" y2="164"/><line x1="580" y1="120" x2="580" y2="164"/></g>
+<rect class="oil" x="40" y="120" width="60" height="44"/>
+<line x1="100" y1="142" x2="388" y2="142" stroke="currentColor" stroke-width="3" marker-end="url(#ar3)"/>
+<text class="lbl" x="660" y="138">dt 1e-3: Courant 4.8</text><text class="sm" x="660" y="156">jumps ~5 cells per step → smears</text>
+<text class="sm" x="40" y="196">each box = one mesh cell in the contact; blue = where the oil edge starts; arrow = how far it moves in ONE time step</text>
+</svg>
+<figcaption><b>Picture 6, Courant number.</b> The solver is built to move the oil edge by less than about one cell per step. With dt 1e-3 it had to jump about 5 cells in one step, so it guessed and smeared the edge. With dt 1e-4 it moves half a cell, so the edge stays sharp.</figcaption>
+</figure>
 </section>
 
-<section id="history">
-<h2>At every saved step</h2>
-<figure><img src="fig1_timehistory.png" alt="Eight time-history panels for all runs"><figcaption>Dotted lines mark one and two periodic loops (0.38 and 0.76 s). The gap air and ball-flank fingers in v6 1e-4 both appear once, at about 0.5 s, when the oil that left the outlet comes back through the periodic boundary. They then stay flat, while v6 1e-3 keeps rising. Single dots: the one-snapshot runs.</figcaption></figure>
-</section>
-
-<section id="table" class="col">
-<h2>All metrics, late window t ≥ 0.6 s</h2>
+<section id="answer" class="col">
+<h2>Did it improve?</h2>
 <div class="scroll"><table>
-<thead><tr><th>Metric</th><th>Sim2</th><th class="hi">v6 1e-4</th><th>v6 1e-3</th><th>v4 1e-4</th><th>v4 1e-3</th><th>ICEM+infl</th><th>230k</th></tr></thead>
+<thead><tr><th>What we measured (after 0.6 s)</th><th>Sim2 (target)</th><th class="hi">v6 at 1e-4 (new)</th><th>v6 at 1e-3</th><th>Verdict</th></tr></thead>
 <tbody>
-<tr><td>Contact (h&lt;5 µm) diffusion D</td><td>0.023</td><td class="hi">0.040</td><td>0.068</td><td>0.057</td><td>0.110</td><td>0.61</td><td>0.13</td></tr>
-<tr><td>Contact air share</td><td>3.3 %</td><td class="hi">6.4 %</td><td>10.9 %</td><td>8.9 %</td><td>18.7 %</td><td>99.8 %</td><td>22 %</td></tr>
-<tr><td>Inlet gap (h&lt;20 µm) air share</td><td>1.8 %</td><td class="hi">4.1 %</td><td>8.7 %</td><td>8.7 %</td><td>25 %</td><td>81 %</td><td>66 %</td></tr>
-<tr><td>Courant in contact, median / p99</td><td>1.0 / 1.6</td><td class="hi">0.47 / 0.84</td><td>4.8 / 19</td><td>0.84 / 1.9</td><td>8.7 / 31</td><td>–</td><td>97 / 314</td></tr>
-<tr><td>Smeared oil at meniscus [µm]</td><td>12.4</td><td class="hi">13.3</td><td>17.7</td><td>19.9</td><td>24.1</td><td>–</td><td>22.8</td></tr>
-<tr><td>Meniscus interface width [mm]</td><td>0.20</td><td class="hi">0.24</td><td>0.35</td><td>0.31</td><td>0.47</td><td>–</td><td>0.88</td></tr>
-<tr><td>Meniscus distance [mm] (Fischer 1.34–1.41)</td><td>1.13</td><td class="hi">1.09</td><td>1.08</td><td>0.89</td><td>0.87</td><td>dry</td><td>0.77</td></tr>
-<tr><td>Track band ripple rms / p-p [µm]</td><td>29 / 133</td><td class="hi">12 / 57</td><td>61 / 281</td><td>42 / 164</td><td>73 / 297</td><td>33 / 114</td><td>42 / 125</td></tr>
-<tr><td>Ball-flank ripple rms [µm]</td><td>18</td><td class="hi">98</td><td>226</td><td>89</td><td>139</td><td>31</td><td>63</td></tr>
-<tr><td>Ball flank diffuse share</td><td>0.13</td><td class="hi">0.26</td><td>0.36</td><td>0.32</td><td>0.33</td><td>0.22</td><td>0.72</td></tr>
-<tr><td>Oil lost over the run</td><td>−6.9 %</td><td class="hi">−0.4 %</td><td>−5.4 %</td><td>−1.1 %</td><td>−7.1 %</td><td>–</td><td>–</td></tr>
+<tr><td>Air share in the narrow gap (inlet side)</td><td>1.8 %</td><td class="hi">4.1 %</td><td>8.7 %</td><td><span class="ok">2× better</span>, still 2× Sim2</td></tr>
+<tr><td>Smearing in the contact (0 = perfectly sharp)</td><td>0.023</td><td class="hi">0.040</td><td>0.068</td><td><span class="ok">1.7× better</span></td></tr>
+<tr><td>Smeared oil at the meniscus [µm]</td><td>12.4</td><td class="hi">13.3</td><td>17.7</td><td><span class="ok">same as Sim2</span></td></tr>
+<tr><td>Waves on the track bands [µm]</td><td>29</td><td class="hi">12</td><td>61</td><td><span class="ok">better than Sim2</span></td></tr>
+<tr><td>Fingers on the ball flank [µm]</td><td>18</td><td class="hi">98</td><td>226</td><td><span class="ok">2.3× better</span>, <span class="no">still 5× Sim2</span></td></tr>
+<tr><td>Meniscus distance [mm] (Fischer 1.34–1.41)</td><td>1.13</td><td class="hi">1.09</td><td>1.08</td><td>same as Sim2; both short of Fischer</td></tr>
+<tr><td>Oil lost during the run</td><td>6.9 %</td><td class="hi">0.4 %</td><td>5.4 %</td><td><span class="ok">best of all</span></td></tr>
 </tbody></table></div>
-<p class="note">D = Σ4a(1−a)V / ΣV, which is 0 for a sharp interface. Air share = volume share of cells with oil fraction below 0.95. Ripple = high-pass (λ &lt; 1.5 mm on the track, &lt; 1 mm on the ball) edge-position rms. ICEM+inflation and 230k: one snapshot at 1.0 s each, both with velocity limit 0.05 m/s and anti-diffusion off.</p>
+<p><b>How it develops in time.</b> Until about 0.5 s the new run's gap is as clean as Sim2's. At about 0.5 s the oil that left on the right comes back in on the left (the periodic loop), bringing a little air and the first ball fingers. After that the new run stays steady. The 1e-3 run keeps getting worse.</p>
 </section>
 
-<section id="gap">
-<h2>Where the gap air is</h2>
-<figure><img src="fig2_gapmaps.png" alt="Maps of air share in the gap for five runs at three times"><figcaption>Air share of the oil column in the gap (h &lt; 20 µm). The dark wedges on the right are the outlet cavitation, which is physical. v6 leaves one thin dark line along z ≈ 0 on the inlet side that Sim2 does not have. v4 and v6 1e-3 add the streaks across the whole contact.</figcaption></figure>
+<section id="why" class="col">
+<h2>Why it improved</h2>
+<h3>Reason 1: the smaller time step (the biggest effect)</h3>
+<p>Your 1e-3 and 1e-4 runs are identical in every setting except the time step, so all of this difference comes from it. The Courant number in the contact dropped from 4.8 to 0.47 (picture 6). The solver could keep the oil edge sharp again. Smearing in the contact fell 1.7×, the air in the gap halved, the track waves dropped 5×, and the oil stopped disappearing (0.4 % lost instead of 5.4 %).</p>
+<h3>Reason 2: the new mesh puts small cells where the oil edge is</h3>
+<p>Compared with the older v4 mesh at the same time step, v6 has:</p>
+<ul>
+<li>cells 25 µm long instead of 68–83 µm at the meniscus and in the outlet;</li>
+<li>cells 34 µm instead of 80 µm across the oil bands;</li>
+<li>12 µm cells at the contact instead of the extra-fine 6 µm strips.</li>
+</ul>
+<p>That made the gap air 2× lower and the track waves 3.6× smaller.</p>
+<h3>Mesh quality numbers were not the reason</h3>
+<p>v4 and v6 both have excellent quality, yet v6 is much better. Sim2 has the <i>worst</i> quality of all (OQ down to 0.21), yet the cleanest gap. Its bad cells sit up in the air, far from the oil edge. What matters is how small the cells are <b>where the oil edge is</b>, and a time step small enough to keep the Courant number at about 1 or below.</p>
 </section>
 
-<section id="centre">
-<h2>The centre line is starved</h2>
-<figure><img src="fig6_centreline.png" alt="Oil column along the lane at the symmetry plane and beside it, and inlet-gap air versus z"><figcaption>Left: Sim2 carries a 4–12 µm ridge of oil on the symmetry plane along the whole lane, while v6 carries 1.5–2 µm. Middle: beside the plane all runs are alike. Right: in v6 the inlet-gap air is in the first 30 µm next to the plane (13 % against 0.9 % in Sim2); further out it is 1–2 %.</figcaption></figure>
-<div class="col">
-<p>Inside that strip the air is mid-gap: 2 / 7 / 10 / 9 / 3 % from track to ball at 0.96 s. The v6 meniscus is notched at the centre line: at x = 2.4 mm the gap is 12 % full for z &lt; 0.3 mm against 89 % at z = 0.3–0.6. Near the plane the outlet holds 48 % air in v6 against 31 % in Sim2, so less oil leaves along the centre line to come back round the periodic loop. Both v6 runs show the same level, so <b>this is not a time-step effect</b>.</p>
-</div>
+<section id="left" class="col">
+<h2>What is left, and where</h2>
+<h3>Problem 1: air sneaks into the gap along the mirror line</h3>
+<figure>
+<svg class="d" viewBox="0 0 900 260" role="img" aria-label="Top view near the meniscus. Sim2: straight meniscus fed by a thick oil ridge on the mirror line. v6: thin feed, the meniscus is notched at the mirror line and an air tongue runs into the gap">
+<text class="lbl" x="20" y="22">Sim2 (good)</text><text class="lbl" x="470" y="22">v6 (new run)</text>
+<g>
+<rect x="20" y="30" width="400" height="170" class="ln"/>
+<path class="oil" d="M159,30 L414,30 L414,200 L159,200 Z" opacity=".85"/>
+<rect class="oil" x="20" y="191" width="140" height="9"/>
+<text class="sm" x="26" y="184">thick oil ridge (4–12 µm)</text>
+<circle cx="414" cy="200" r="6" fill="currentColor"/>
+<text class="sm" x="200" y="100" style="fill:#fff;opacity:1">oil pool</text>
+<text class="sm" x="40" y="60">meniscus straight →</text>
+</g>
+<g transform="translate(450,0)">
+<rect x="20" y="30" width="400" height="170" class="ln"/>
+<path class="oil" d="M159,30 L414,30 L414,200 L215,200 Q170,190 159,136 Z" opacity=".85"/>
+<rect class="oil" x="20" y="197" width="195" height="3" opacity=".7"/>
+<text class="sm" x="26" y="184">thin feed (1.5–2 µm)</text>
+<rect class="air" x="215" y="194" width="195" height="6" rx="3"/>
+<text class="lbl" x="250" y="186">air tongue</text>
+<path class="hl" d="M159,136 Q170,190 215,200" stroke-width="3" fill="none"/>
+<text class="sm" x="40" y="110">notch in the meniscus</text>
+<circle cx="414" cy="200" r="6" fill="currentColor"/>
+</g>
+<text class="sm" x="20" y="230">bottom edge = mirror line (z = 0); black dot = contact; x to the right; drawn from the measured numbers, not to exact scale</text>
+<text class="sm" x="20" y="248">air tongue: only about 30 µm wide, in the middle of the gap height</text>
+</svg>
+<figcaption><b>Picture 7.</b> In Sim2 a thick ridge of oil runs along the mirror line and feeds the middle of the oil pool, so the pool's edge is straight. In v6 only a thin film arrives there, so the pool has a notch at the mirror line. A thin tongue of air (only about 30 µm wide) slips through the notch into the gap. Away from the mirror line, v6's gap is as clean as Sim2's. Both v6 runs show this equally, so the time step does not cause it.</figcaption>
+</figure>
+<p><b>Where the ridge comes from:</b> near the mirror line, Sim2 lets more oil leave the contact on the outlet side (31 % air there against 48 % in v6). That oil travels round the loop and comes back as the ridge.</p>
+
+<h3>Problem 2: fingers on the ball flank</h3>
+<p>The oil edge on the side of the ball (picture 3) is straight in Sim2 but forms fingers in v6, about 0.6 mm apart. The likely reason is picture 4. The cell touching the ball there is 19.5 µm tall in v6 against 8 µm in Sim2. The thin film becomes half-filled cells, which the solver cannot keep tidy. The new mesh did not change this cell height, and the fingers did not shrink when the mesh changed (only the time step helped).</p>
 </section>
 
-<section id="ball">
-<h2>Ball-flank fingers</h2>
-<figure><img src="fig4_ballflank.png" alt="Ball wall oil fraction maps beside the contact for seven runs"><figcaption>Oil fraction in the ball wall cell, projected on x-z. v6 1e-4 has regular fingers at z = 2.0–2.5 mm, about 0.6 mm apart: half the size of those at 1e-3, but Sim2's edge is straight. The ball-flank wall cell is 19.5 µm in v6 against 8 µm in Sim2, and the in-plane size is the same (42 against 41 µm). The v4 → v6 change did not touch this height, and did not reduce this ripple.</figcaption></figure>
-<figure><img src="fig3_planmaps.png" alt="Plan view maps of oil column thickness for seven runs"><figcaption>Oil column thickness (oil volume per plan area). It does not depend on the wall-cell height, so it is the fair way to compare band width and position.</figcaption></figure>
+<section id="graphs">
+<h2 class="col">Graphs, and how to read each one</h2>
+<div class="col"><p>All graphs use the same colours for the same run:</p>
+<p style="font-size:15px"><span class="chip" style="background:#257de0"></span>Sim2 (target) &nbsp; <span class="chip" style="background:#f47230"></span><b>v6 at 1e-4 (new)</b> &nbsp; <span class="chip dash" style="color:#00b894"></span>v6 at 1e-3 &nbsp; <span class="chip" style="background:#f2a600"></span>v4 at 1e-4 &nbsp; <span class="chip dash" style="color:#ee7fac"></span>v4 at 1e-3 &nbsp; <span class="dot" style="background:#008a17"></span>own ICEM+inflation &nbsp; <span class="dot" style="background:#6a4ce2"></span>230k<br><span class="note">Dashed lines = runs at 1e-3. Single dots = runs with only one saved moment (1.0 s).</span></p></div>
+
+<h3 class="col">Graph A: how much each change helped</h3>
+<figure><img src="fig5_factors.png" alt="Bar chart of improvement factors"></figure>
+<div class="read col"><h4>How to read graph A</h4><ol>
+<li>Each group of three bars is one thing we measured (named under the group).</li>
+<li><b>Green bar</b>: how many times better the new run is than the same mesh at 1e-3. This is the effect of the time step alone.</li>
+<li><b>Yellow bar</b>: how many times better v6 is than the old v4 mesh at the same time step. This is the effect of the mesh alone.</li>
+<li><b>Blue bar</b>: the new run divided by Sim2. Above 1 means the new run is still worse than Sim2 by that factor; below 1 means it is better.</li>
+<li>The grey line is 1 (no change). The scale is logarithmic: the step from 1 to 2 looks as tall as the step from 2 to 4.</li>
+<li>Example: "track band ripple" has green 5.2 (the time step cut the waves 5×) and blue 0.4 (the new run has 0.4× Sim2's waves, so it is better). "Ball-flank ripple" has blue 5.5 (still 5.5× worse than Sim2) and yellow 0.9 (the mesh change did nothing there).</li></ol></div>
+
+<h3 class="col">Graph B: every measurement over time</h3>
+<figure><img src="fig1_timehistory.png" alt="Eight time-history panels for all runs"></figure>
+<div class="read col"><h4>How to read graph B</h4>
+<p>There are 8 small graphs. In every one, the horizontal axis is the simulated time in seconds and each line is one run. The two dotted vertical lines mark 0.38 s and 0.76 s, when the oil has gone once and twice round the loop. Some vertical axes are logarithmic: each labelled line is 10× the one below. Air shares are drawn as fractions: 0.1 = 10 %, 0.01 = 1 %. The coloured dots on the right are the one-snapshot runs (ICEM+inflation, 230k).</p><ol>
+<li><b>Top row, 1st: smearing in the contact.</b> Lower is better. Orange (new) stays below green (1e-3) but above blue (Sim2).</li>
+<li><b>Top row, 2nd: air in the narrow gap.</b> Lower is better. Look at about 0.5 s: every run jumps up when the oil comes back round the loop. Orange then levels off at about 3–5 %, while green keeps climbing.</li>
+<li><b>Top row, 3rd: smeared oil at the meniscus.</b> Lower is sharper. At the start all runs are high, because the oil pool is still forming. After 0.5 s orange sits on top of blue: as sharp as Sim2.</li>
+<li><b>Top row, 4th: meniscus distance.</b> The grey band is Fischer's value. All runs settle at about 1.1 mm, below the band. Orange and blue are close together.</li>
+<li><b>Bottom row, 1st: waves on the track bands.</b> Lower is calmer. Orange is the lowest line after 0.6 s.</li>
+<li><b>Bottom row, 2nd: fingers on the ball flank.</b> Lower is calmer. Blue (Sim2) stays flat at about 18 µm. Orange rises at about 0.5 s to about 100 µm and stays there. This is problem 2.</li>
+<li><b>Bottom row, 3rd: share of the ball flank that is half-filled.</b> Lower is tidier. Orange is about 2× blue (picture 4).</li>
+<li><b>Bottom row, 4th: total oil in the model.</b> A flat line means no oil is lost. Orange is the flattest; blue and the 1e-3 runs slowly lose oil.</li></ol></div>
+
+<h3 class="col">Graph C: where the air is in the gap</h3>
+<figure><img src="fig2_gapmaps.png" alt="Maps of air share in the gap"></figure>
+<div class="read col"><h4>How to read graph C</h4><ol>
+<li>Each small picture is a <b>top view</b> (as in picture 2) of just the area around the contact: x from 2.6 to 4.3 mm to the right, z from 0 to 0.9 mm upwards. The bottom edge is the mirror line.</li>
+<li>Rows = runs (named above each picture). Columns = three moments in time (about 0.3, 0.6 and 1.0 s; the v4 1e-4 run ends at 0.64 s).</li>
+<li>The two thin half-oval outlines mark where the gap is 20 µm (outer, big oval) and 5 µm (inner, small oval: the contact). Only the area inside the outer oval is coloured.</li>
+<li>Colour = how much air is in the gap there. <b>White = full of oil (good)</b>; light blue = a few % air; dark navy = 15 % air or more.</li>
+<li>The big dark wedges on the right are the outlet, where air is supposed to enter (normal physics).</li>
+<li>What to look for: in the v6 rows (2nd and 3rd), a <b>thin dark line along the bottom edge</b> (at 0.6 s and 0.96 s), running from the left end of the oval to the contact. That is the air tongue (picture 7). Sim2 (top row) does not have it. The v4 and 1e-3 rows also show many dark streaks across the whole contact; the new run has almost none.</li></ol></div>
+
+<h3 class="col">Graph D: the oil supply along the mirror line</h3>
+<figure><img src="fig6_centreline.png" alt="Oil along the lane and air versus distance from the mirror line"></figure>
+<div class="read col"><h4>How to read graph D</h4><ol>
+<li><b>Left graph:</b> the horizontal axis is the position along the track, x (the contact is at 3.54, just past the right edge). The vertical axis is the oil column thickness in µm, measured right on the mirror line (z &lt; 0.06 mm). The steep rise at the far right (x ≈ 2.4) is the oil pool starting. Only four runs are drawn here.</li>
+<li>Blue (Sim2) runs at 4–12 µm: this is the oil ridge from picture 7. Orange (new) runs at only 1.5–2 µm, about a quarter.</li>
+<li><b>Middle graph:</b> the same, but measured a little further from the mirror line (z = 0.12–0.3 mm). Here all runs are alike, so the difference is only on the mirror line itself.</li>
+<li><b>Right graph:</b> the horizontal axis is the distance from the mirror line (z in mm). The vertical axis is how much air is in the narrow gap at that distance. Orange jumps to about 13 % at the very first point (closest to the mirror line) and is low everywhere else. Blue (Sim2) stays near 0 everywhere. This is the air tongue, measured.</li></ol></div>
+
+<h3 class="col">Graph E: the oil edge on the ball flank</h3>
+<figure><img src="fig4_ballflank.png" alt="Ball wall oil fraction maps"></figure>
+<div class="read col"><h4>How to read graph E</h4><ol>
+<li>Each picture shows the <b>ball surface</b> near the contact, seen from above (x to the right, z upward, mirror line at the bottom). It covers the ball flank of picture 3.</li>
+<li>Colour = oil fraction in the cell touching the ball: <b>dark blue = full of oil, light = half-filled, white = dry</b>.</li>
+<li>The dark horizontal band is where the oil side band touches the ball. Look at its <b>top edge</b> (z ≈ 2–2.5 mm).</li>
+<li>Sim2 (top left): the top edge is almost a straight line. The new run (top right) has regular teeth ("fingers"), about 0.6 mm apart. v6 at 1e-3 (2nd row left) has teeth about twice as tall.</li>
+<li>The lighter (half-filled) fringe around the band in v6 is picture 4 happening: the film is thinner than the 20 µm wall cell.</li></ol></div>
+
+<h3 class="col">Graph F: where the oil is on the track</h3>
+<figure><img src="fig3_planmaps.png" alt="Plan view maps of oil column thickness"></figure>
+<div class="read col"><h4>How to read graph F</h4><ol>
+<li>One long strip per run: the whole simulated track seen from above, from the inlet (x = −6 mm, left) to the outlet (x = 13 mm, right). The bottom edge is the mirror line.</li>
+<li>Colour = oil column thickness (how much oil is stacked above each spot): white = none, dark blue = 200 µm or more.</li>
+<li>The dark blob near x = 3.5 is the oil pool at the contact. The horizontal stripes are the side bands.</li>
+<li>What to look for: how straight and smooth the edges of the bands are (straight = few waves), and whether the bands sit at the same sideways position in every run. This picture counts the real oil, so a thin film is not hidden by tall wall cells (picture 4).</li></ol></div>
 </section>
 
 <section id="mesh" class="col">
-<h2>Mesh, region by region</h2>
+<h2>Mesh comparison, region by region</h2>
+<p>Cell sizes in µm, "along x / sideways z". The new mesh (v6) matches Sim2 everywhere the oil edge is, except for the height of the wall cell.</p>
 <div class="scroll"><table>
-<thead><tr><th>Region (cell size x / z, µm)</th><th>Sim2</th><th class="hi">v6</th><th>v4</th><th>ICEM+infl</th><th>230k</th></tr></thead>
+<thead><tr><th>Region (see pictures 1–3)</th><th>Sim2</th><th class="hi">v6</th><th>v4</th><th>ICEM+infl</th><th>230k</th></tr></thead>
 <tbody>
-<tr><td>Contact h &lt; 5 µm (cells across gap)</td><td>13.8 / 14 (10)</td><td class="hi">12 / 12 (12)</td><td>6.9 / 6.9 (12)</td><td>69 / 65 (4)</td><td>0.6 / 0.6 (8)</td></tr>
-<tr><td>Inlet meniscus 2 &lt; x &lt; 3</td><td>25 / 14</td><td class="hi">25 / 15</td><td>68 / 12</td><td>69 / 65</td><td>7.8 / 6.7</td></tr>
-<tr><td>Outlet fingers 4 &lt; x &lt; 6</td><td>25 / 14</td><td class="hi">25 / 15</td><td>83 / 12</td><td>69 / 65</td><td>10 / 8</td></tr>
-<tr><td>Horseshoe rim</td><td>25 / 26</td><td class="hi">25 / 34</td><td>15 / 80</td><td>69 / 64</td><td>100 / 87</td></tr>
-<tr><td>Inlet / outlet ends, x</td><td>200</td><td class="hi">280</td><td>105</td><td>163</td><td>47</td></tr>
-<tr><td>Wall cell, ball flank</td><td>8.0</td><td class="hi">19.5</td><td>21.2</td><td>14.9</td><td>47</td></tr>
-<tr><td>Wall cell, track lane far</td><td>8.0</td><td class="hi">20.0</td><td>29.7</td><td>5.0</td><td>2.7</td></tr>
-<tr><td>OQ min / AR max / vol. change max</td><td>0.21 / 81 / 118</td><td class="hi">0.83 / 72 / 2.0</td><td>0.84 / 45 / 2.1</td><td>0.18 / 1372 / 8.4</td><td>0.10 / 64 / 24</td></tr>
+<tr><td>Contact (gap &lt; 5 µm); cells across the gap in brackets</td><td>13.8 / 14 (10)</td><td class="hi">12 / 12 (12)</td><td>6.9 / 6.9 (12)</td><td>69 / 65 (4)</td><td>0.6 / 0.6 (8)</td></tr>
+<tr><td>Inlet meniscus</td><td>25 / 14</td><td class="hi">25 / 15</td><td>68 / 12</td><td>69 / 65</td><td>7.8 / 6.7</td></tr>
+<tr><td>Outlet</td><td>25 / 14</td><td class="hi">25 / 15</td><td>83 / 12</td><td>69 / 65</td><td>10 / 8</td></tr>
+<tr><td>Oil bands beside the contact</td><td>25 / 26</td><td class="hi">25 / 34</td><td>15 / 80</td><td>69 / 64</td><td>100 / 87</td></tr>
+<tr><td><b>Wall cell height on the ball flank</b> (picture 4)</td><td>8.0</td><td class="hi">19.5</td><td>21.2</td><td>14.9</td><td>47</td></tr>
+<tr><td><b>Wall cell height in the centre lane</b></td><td>8.0</td><td class="hi">20.0</td><td>29.7</td><td>5.0</td><td>2.7</td></tr>
+<tr><td>Worst OQ / worst AR / worst volume change</td><td>0.21 / 81 / 118</td><td class="hi">0.83 / 72 / 2.0</td><td>0.84 / 45 / 2.1</td><td>0.18 / 1372 / 8.4</td><td>0.10 / 64 / 24</td></tr>
 </tbody></table></div>
-<p>Sim2 has the worst global quality yet the cleanest gap. Its bad cells sit in the upper air and the far bands, while in the contact, meniscus and outlet its OQ is ≥ 0.67 and its volume change ≤ 1.1. Good global quality is necessary but does not decide it. What decides it:</p>
-<ul>
-<li>the cell size along the walls where the interface sits;</li>
-<li>the cell count across the gap;</li>
-<li>a Courant number of about 1 or below;</li>
-<li>now also the wall-cell height outside the gap.</li>
-</ul>
+<p class="note">Your own ICEM mesh with inflation has only 4 cells across the gap and 65 µm cells at the contact; its contact ran dry. The 230k mesh has 0.6 µm contact cells, so at dt 1e-3 its Courant number was about 97, and the oil edge smeared badly.</p>
 </section>
 
 <section id="settings" class="col">
-<h2>Settings that differ</h2>
+<h2>Solver settings that differ</h2>
 <div class="scroll"><table>
 <thead><tr><th>Setting</th><th>Sim2</th><th class="hi">v6 1e-4</th><th>v6 1e-3</th><th>v4 1e-4</th><th>v4 1e-3</th><th>ICEM+infl</th><th>230k</th></tr></thead>
 <tbody>
-<tr><td>dt [s]</td><td>2.5e-4</td><td class="hi">1e-4</td><td>1e-3</td><td>1e-4</td><td>1e-3</td><td>1e-3</td><td>1e-3</td></tr>
-<tr><td>Solve VOF every iteration</td><td>on</td><td class="hi">off</td><td>off</td><td>off</td><td>off</td><td>off</td><td>off</td></tr>
-<tr><td>Time-discretisation flag</td><td>0</td><td class="hi">1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
-<tr><td>Unsteady relaxation</td><td>0.5</td><td class="hi">0.75</td><td>0.75</td><td>0.75</td><td>0.75</td><td>0.5</td><td>0.5</td></tr>
+<tr><td>Time step [s]</td><td>2.5e-4</td><td class="hi">1e-4</td><td>1e-3</td><td>1e-4</td><td>1e-3</td><td>1e-3</td><td>1e-3</td></tr>
+<tr><td>Solve VOF every iteration (update the oil each inner loop)</td><td>on</td><td class="hi">off</td><td>off</td><td>off</td><td>off</td><td>off</td><td>off</td></tr>
+<tr><td>Time-formulation flag in the case file</td><td>0</td><td class="hi">1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>Under-relaxation (how cautiously each iteration updates)</td><td>0.5</td><td class="hi">0.75</td><td>0.75</td><td>0.75</td><td>0.75</td><td>0.5</td><td>0.5</td></tr>
 <tr><td>Velocity limit [m/s]</td><td>0.5</td><td class="hi">0.5</td><td>0.5</td><td>0.5</td><td>0.5</td><td>0.05</td><td>0.05</td></tr>
-<tr><td>VOF anti-diffusion</td><td>on</td><td class="hi">on</td><td>on</td><td>on</td><td>on</td><td>off</td><td>off</td></tr>
-<tr><td>Oil density [kg/m³]</td><td>822</td><td class="hi">882</td><td>882</td><td>822</td><td>822</td><td>822</td><td>822</td></tr>
+<tr><td>Oil density [kg/m³]</td><td>822</td><td class="hi">882 (typo)</td><td>882 (typo)</td><td>822</td><td>822</td><td>822</td><td>822</td></tr>
 </tbody></table></div>
-<p class="note">Apart from the time step, v6 1e-3 and v6 1e-4 are identical in every solver variable. The data from 0.86 s on come from segment Mesh5-4, whose case file was not in the folder.</p>
+<p class="note">The time-formulation flag is stored as a number. I could not confirm which menu option 0 and 1 stand for, so compare it in the Fluent GUI (Solution Methods → Transient Formulation) against the Sim2 case. The 0.84 s file is missing, and the case file for 0.86–0.96 s was not in the folder.</p>
 </section>
 
 <section id="next" class="col">
 <h2>Next steps</h2>
 <ol>
-<li><b>Rerun v6 with Sim2's numerics.</b>
-<ul>
-<li>Density 822, Solve VOF Every Iteration on, relaxation 0.5, time-discretisation flag 0.</li>
-<li>dt 1e-4, or 2.5e-4, where the contact Courant number would be about 1.2. Run to at least 1.0 s.</li>
-<li>If the centre-line notch and its air tongue disappear, the cause was numerics.</li>
-</ul></li>
-<li><b>If the notch or the ball fingers stay: build mesh-v7.</b>
-<ul>
-<li>An 8–10 µm first cell on the ball and track outside the gap (at least the ball flank and the centre lane); everything else as in v6.</li>
-<li>This brings back Sim2's "spreading" look on wall contours, so compare band width by oil column thickness, not by the wall contour.</li>
-</ul></li>
+<li><b>Run v6 again with Sim2's solver settings:</b> density 822, Solve VOF Every Iteration on, under-relaxation 0.5, and the same transient formulation as Sim2. Keep dt 1e-4 and run to at least 1.0 s. If the air tongue on the mirror line disappears, the settings caused it.</li>
+<li><b>If the air tongue or the ball fingers stay:</b> build mesh-v7, the same as v6 but with an 8–10 µm wall cell on the ball and track outside the gap (at least the ball flank and the centre lane). Wall colour plots will then show the oil bands "wider" again, as in Sim2 (picture 4). So judge the bands with graph F, oil column thickness, not with the wall colour.</li>
 </ol>
-<p class="note">Scripts and per-snapshot CSVs: <code>mesh-v6/results/analysis/compare_all_v6e4/</code> (SUMMARY.md, hist_*.csv, meshfactors.txt, settings.txt).</p>
+<p class="note">Scripts and numbers: <code>mesh-v6/results/analysis/compare_all_v6e4/</code> (SUMMARY.md, hist_*.csv one row per saved moment, meshfactors.txt, settings.txt).</p>
 </section>
 </div></main>
 </body>
