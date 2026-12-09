@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mesh-v6 dt 1e-4 analysis</title>
+<meta name="claude:search" content="Engineering analysis report comparing seven VOF simulations of an oil film in a ball-on-track rolling contact. Tables and figures of gap diffusion, meniscus sharpness, band and ball-flank waves, Courant numbers and region-by-region mesh parameters. A CFD mesh and time-step comparison write-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a journal-style engineering report, findings first, calm and exact.
+   IDEA: a technical paper — title states the finding, a figure band, numbered sections with tables.
+   PICTURE: the improvement-factor chart directly under the headline figures.
+   COLOUR and TYPE: white, ink #14110f, ultramarine #1d2bd8 accent; Spectral titles, Inter body.
+   LAYOUT: one reading column up to 880px, figures break out to 1240px, sticky section links above 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e8f2);--mute:light-dark(#5d5a66,#a3a1b3);--acc:light-dark(#1d2bd8,#8f99ff);--rule:light-dark(#e3e3ea,#262838);--soft:light-dark(#f4f5fb,#151729);--good:light-dark(#0a7a1d,#5fd27a);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.col{max-width:880px;margin:0 auto}.wide{max-width:1240px;margin:0 auto}
+h1{font:600 clamp(30px,4.4vw,46px)/1.08 Spectral,Georgia,serif;margin:0 0 14px;text-wrap:balance}
+h2{font:600 26px/1.15 Spectral,Georgia,serif;margin:44px 0 10px;text-wrap:balance}
+h3{font:600 17px/1.3 Inter,sans-serif;margin:24px 0 6px}
+p,li{max-width:70ch}.lede{font-size:18px;color:var(--ink)}.meta{color:var(--mute);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:26px 0 6px}
+.kpi{background:var(--soft);border-radius:10px;padding:14px 16px}.kpi b{display:block;font:600 30px/1.1 Spectral,serif}
+.kpi span{font-size:13.5px;color:var(--mute)}.kpi .d{font-size:13.5px;color:var(--good);font-weight:600}.kpi .d.w{color:var(--bad)}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg);font-size:14px}
+nav a{color:var(--acc);text-decoration:none}nav a:hover{text-decoration:underline}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+figure{margin:22px 0}figure img{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:8px;background:#fff}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:90ch}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0 6px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:600;color:var(--mute);font-size:13px;vertical-align:bottom}
+td.hi,th.hi{background:var(--soft);font-weight:600}
+.scroll{overflow-x:auto}.note{font-size:14px;color:var(--mute)}
+ol li,ul li{margin:4px 0}code{font-size:14px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--mute)}
+html{scroll-padding-top:60px}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="col">
+<p class="meta">Schaeffler ball-on-track VOF study · analysis of 9 Dec 2026 · 7 runs, every saved time step</p>
+<h1>dt 1e-4 halved the gap diffusion and flattened the track waves; what remains sits at the symmetry plane and on the ball flank</h1>
+<p class="lede">mesh-v6 at dt 1e-4 now matches or beats the successful Simulation 2 at the meniscus, in band waviness and in oil conservation. The remaining gap air is a thin tongue along the symmetry plane, where v6 brings in too little oil along the centre line. The remaining waves are fingers on the ball flank, where the wall cell is 20 µm against Sim2's 8 µm.</p>
+<div class="kpis">
+<div class="kpi"><b>4.1 %</b><span>air in the inlet gap (Sim2 1.8 %)</span><div class="d">from 8.7 % at dt 1e-3</div></div>
+<div class="kpi"><b>12 µm</b><span>track band ripple rms (Sim2 29 µm)</span><div class="d">from 61 µm at dt 1e-3</div></div>
+<div class="kpi"><b>13.3 µm</b><span>smeared oil at meniscus (Sim2 12.4)</span><div class="d">from 17.7 µm at dt 1e-3</div></div>
+<div class="kpi"><b>98 µm</b><span>ball-flank ripple rms (Sim2 18 µm)</span><div class="d w">still 5.5× Sim2</div></div>
+</div>
+<p class="note">Late window t ≥ 0.6 s, mean over snapshots. Oil density in both v6 runs is still 882 kg/m³ (others 822).</p>
+</div></header>
+<nav class="scroll"><a href="#factors">Factors</a><a href="#history">Time history</a><a href="#table">All metrics</a><a href="#gap">Gap air</a><a href="#centre">Centre line</a><a href="#ball">Ball flank</a><a href="#mesh">Mesh</a><a href="#settings">Settings</a><a href="#next">Next steps</a></nav>
+
+<main class="band"><div class="wide">
+<section id="factors">
+<h2>What each change bought, and what is left</h2>
+<figure><img src="fig5_factors.png" alt="Bar chart of improvement factors for nine metrics: time step change, mesh change, and v6 relative to Sim2"><figcaption>Green: same mesh v6, dt 1e-3 → 1e-4. Yellow: same dt 1e-4, mesh v4 → v6. Blue: v6 dt 1e-4 divided by Sim2, so above 1 means still worse than Sim2. Log scale.</figcaption></figure>
+<div class="col">
+<ul>
+<li><b>Time step.</b> On the same mesh with identical settings, the interface Courant number in the contact fell 10×: median 4.8 → 0.47, p99 19 → 0.84. The gap diffusion fell 1.7–2.1×, the track band ripple 5×, and the oil loss from 5.4 % to 0.4 %.</li>
+<li><b>Mesh v4 → v6</b> at dt 1e-4.
+<ul>
+<li>Cells along the walls at the interface went from 68–83 µm to 25 µm at the meniscus and outlet, and from 80 µm to 34 µm across the horseshoe rim.</li>
+<li>The 6 µm contact strips were replaced by 12 µm cells.</li>
+<li>Quality was already equally high in both meshes, so the gain is where the cells are placed, not quality.</li>
+<li>Caveat: v4 used time-discretisation flag 0 and v6 flag 1.</li>
+</ul></li>
+<li><b>Left against Sim2:</b> about 2× the gap air, 5.5× the ball-flank ripple and 2× the diffuse share on the ball flank. Track band ripple and meniscus smear are now equal to Sim2 or better.</li>
+</ul>
+</div>
+</section>
+
+<section id="history">
+<h2>At every saved step</h2>
+<figure><img src="fig1_timehistory.png" alt="Eight time-history panels for all runs"><figcaption>Dotted lines mark one and two periodic loops (0.38 and 0.76 s). The gap air and ball-flank fingers in v6 1e-4 both appear once, at about 0.5 s, when the oil that left the outlet comes back through the periodic boundary. They then stay flat, while v6 1e-3 keeps rising. Single dots: the one-snapshot runs.</figcaption></figure>
+</section>
+
+<section id="table" class="col">
+<h2>All metrics, late window t ≥ 0.6 s</h2>
+<div class="scroll"><table>
+<thead><tr><th>Metric</th><th>Sim2</th><th class="hi">v6 1e-4</th><th>v6 1e-3</th><th>v4 1e-4</th><th>v4 1e-3</th><th>ICEM+infl</th><th>230k</th></tr></thead>
+<tbody>
+<tr><td>Contact (h&lt;5 µm) diffusion D</td><td>0.023</td><td class="hi">0.040</td><td>0.068</td><td>0.057</td><td>0.110</td><td>0.61</td><td>0.13</td></tr>
+<tr><td>Contact air share</td><td>3.3 %</td><td class="hi">6.4 %</td><td>10.9 %</td><td>8.9 %</td><td>18.7 %</td><td>99.8 %</td><td>22 %</td></tr>
+<tr><td>Inlet gap (h&lt;20 µm) air share</td><td>1.8 %</td><td class="hi">4.1 %</td><td>8.7 %</td><td>8.7 %</td><td>25 %</td><td>81 %</td><td>66 %</td></tr>
+<tr><td>Courant in contact, median / p99</td><td>1.0 / 1.6</td><td class="hi">0.47 / 0.84</td><td>4.8 / 19</td><td>0.84 / 1.9</td><td>8.7 / 31</td><td>–</td><td>97 / 314</td></tr>
+<tr><td>Smeared oil at meniscus [µm]</td><td>12.4</td><td class="hi">13.3</td><td>17.7</td><td>19.9</td><td>24.1</td><td>–</td><td>22.8</td></tr>
+<tr><td>Meniscus interface width [mm]</td><td>0.20</td><td class="hi">0.24</td><td>0.35</td><td>0.31</td><td>0.47</td><td>–</td><td>0.88</td></tr>
+<tr><td>Meniscus distance [mm] (Fischer 1.34–1.41)</td><td>1.13</td><td class="hi">1.09</td><td>1.08</td><td>0.89</td><td>0.87</td><td>dry</td><td>0.77</td></tr>
+<tr><td>Track band ripple rms / p-p [µm]</td><td>29 / 133</td><td class="hi">12 / 57</td><td>61 / 281</td><td>42 / 164</td><td>73 / 297</td><td>33 / 114</td><td>42 / 125</td></tr>
+<tr><td>Ball-flank ripple rms [µm]</td><td>18</td><td class="hi">98</td><td>226</td><td>89</td><td>139</td><td>31</td><td>63</td></tr>
+<tr><td>Ball flank diffuse share</td><td>0.13</td><td class="hi">0.26</td><td>0.36</td><td>0.32</td><td>0.33</td><td>0.22</td><td>0.72</td></tr>
+<tr><td>Oil lost over the run</td><td>−6.9 %</td><td class="hi">−0.4 %</td><td>−5.4 %</td><td>−1.1 %</td><td>−7.1 %</td><td>–</td><td>–</td></tr>
+</tbody></table></div>
+<p class="note">D = Σ4a(1−a)V / ΣV, which is 0 for a sharp interface. Air share = volume share of cells with oil fraction below 0.95. Ripple = high-pass (λ &lt; 1.5 mm on the track, &lt; 1 mm on the ball) edge-position rms. ICEM+inflation and 230k: one snapshot at 1.0 s each, both with velocity limit 0.05 m/s and anti-diffusion off.</p>
+</section>
+
+<section id="gap">
+<h2>Where the gap air is</h2>
+<figure><img src="fig2_gapmaps.png" alt="Maps of air share in the gap for five runs at three times"><figcaption>Air share of the oil column in the gap (h &lt; 20 µm). The dark wedges on the right are the outlet cavitation, which is physical. v6 leaves one thin dark line along z ≈ 0 on the inlet side that Sim2 does not have. v4 and v6 1e-3 add the streaks across the whole contact.</figcaption></figure>
+</section>
+
+<section id="centre">
+<h2>The centre line is starved</h2>
+<figure><img src="fig6_centreline.png" alt="Oil column along the lane at the symmetry plane and beside it, and inlet-gap air versus z"><figcaption>Left: Sim2 carries a 4–12 µm ridge of oil on the symmetry plane along the whole lane, while v6 carries 1.5–2 µm. Middle: beside the plane all runs are alike. Right: in v6 the inlet-gap air is in the first 30 µm next to the plane (13 % against 0.9 % in Sim2); further out it is 1–2 %.</figcaption></figure>
+<div class="col">
+<p>Inside that strip the air is mid-gap: 2 / 7 / 10 / 9 / 3 % from track to ball at 0.96 s. The v6 meniscus is notched at the centre line: at x = 2.4 mm the gap is 12 % full for z &lt; 0.3 mm against 89 % at z = 0.3–0.6. Near the plane the outlet holds 48 % air in v6 against 31 % in Sim2, so less oil leaves along the centre line to come back round the periodic loop. Both v6 runs show the same level, so <b>this is not a time-step effect</b>.</p>
+</div>
+</section>
+
+<section id="ball">
+<h2>Ball-flank fingers</h2>
+<figure><img src="fig4_ballflank.png" alt="Ball wall oil fraction maps beside the contact for seven runs"><figcaption>Oil fraction in the ball wall cell, projected on x-z. v6 1e-4 has regular fingers at z = 2.0–2.5 mm, about 0.6 mm apart: half the size of those at 1e-3, but Sim2's edge is straight. The ball-flank wall cell is 19.5 µm in v6 against 8 µm in Sim2, and the in-plane size is the same (42 against 41 µm). The v4 → v6 change did not touch this height, and did not reduce this ripple.</figcaption></figure>
+<figure><img src="fig3_planmaps.png" alt="Plan view maps of oil column thickness for seven runs"><figcaption>Oil column thickness (oil volume per plan area). It does not depend on the wall-cell height, so it is the fair way to compare band width and position.</figcaption></figure>
+</section>
+
+<section id="mesh" class="col">
+<h2>Mesh, region by region</h2>
+<div class="scroll"><table>
+<thead><tr><th>Region (cell size x / z, µm)</th><th>Sim2</th><th class="hi">v6</th><th>v4</th><th>ICEM+infl</th><th>230k</th></tr></thead>
+<tbody>
+<tr><td>Contact h &lt; 5 µm (cells across gap)</td><td>13.8 / 14 (10)</td><td class="hi">12 / 12 (12)</td><td>6.9 / 6.9 (12)</td><td>69 / 65 (4)</td><td>0.6 / 0.6 (8)</td></tr>
+<tr><td>Inlet meniscus 2 &lt; x &lt; 3</td><td>25 / 14</td><td class="hi">25 / 15</td><td>68 / 12</td><td>69 / 65</td><td>7.8 / 6.7</td></tr>
+<tr><td>Outlet fingers 4 &lt; x &lt; 6</td><td>25 / 14</td><td class="hi">25 / 15</td><td>83 / 12</td><td>69 / 65</td><td>10 / 8</td></tr>
+<tr><td>Horseshoe rim</td><td>25 / 26</td><td class="hi">25 / 34</td><td>15 / 80</td><td>69 / 64</td><td>100 / 87</td></tr>
+<tr><td>Inlet / outlet ends, x</td><td>200</td><td class="hi">280</td><td>105</td><td>163</td><td>47</td></tr>
+<tr><td>Wall cell, ball flank</td><td>8.0</td><td class="hi">19.5</td><td>21.2</td><td>14.9</td><td>47</td></tr>
+<tr><td>Wall cell, track lane far</td><td>8.0</td><td class="hi">20.0</td><td>29.7</td><td>5.0</td><td>2.7</td></tr>
+<tr><td>OQ min / AR max / vol. change max</td><td>0.21 / 81 / 118</td><td class="hi">0.83 / 72 / 2.0</td><td>0.84 / 45 / 2.1</td><td>0.18 / 1372 / 8.4</td><td>0.10 / 64 / 24</td></tr>
+</tbody></table></div>
+<p>Sim2 has the worst global quality yet the cleanest gap. Its bad cells sit in the upper air and the far bands, while in the contact, meniscus and outlet its OQ is ≥ 0.67 and its volume change ≤ 1.1. Good global quality is necessary but does not decide it. What decides it:</p>
+<ul>
+<li>the cell size along the walls where the interface sits;</li>
+<li>the cell count across the gap;</li>
+<li>a Courant number of about 1 or below;</li>
+<li>now also the wall-cell height outside the gap.</li>
+</ul>
+</section>
+
+<section id="settings" class="col">
+<h2>Settings that differ</h2>
+<div class="scroll"><table>
+<thead><tr><th>Setting</th><th>Sim2</th><th class="hi">v6 1e-4</th><th>v6 1e-3</th><th>v4 1e-4</th><th>v4 1e-3</th><th>ICEM+infl</th><th>230k</th></tr></thead>
+<tbody>
+<tr><td>dt [s]</td><td>2.5e-4</td><td class="hi">1e-4</td><td>1e-3</td><td>1e-4</td><td>1e-3</td><td>1e-3</td><td>1e-3</td></tr>
+<tr><td>Solve VOF every iteration</td><td>on</td><td class="hi">off</td><td>off</td><td>off</td><td>off</td><td>off</td><td>off</td></tr>
+<tr><td>Time-discretisation flag</td><td>0</td><td class="hi">1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>Unsteady relaxation</td><td>0.5</td><td class="hi">0.75</td><td>0.75</td><td>0.75</td><td>0.75</td><td>0.5</td><td>0.5</td></tr>
+<tr><td>Velocity limit [m/s]</td><td>0.5</td><td class="hi">0.5</td><td>0.5</td><td>0.5</td><td>0.5</td><td>0.05</td><td>0.05</td></tr>
+<tr><td>VOF anti-diffusion</td><td>on</td><td class="hi">on</td><td>on</td><td>on</td><td>on</td><td>off</td><td>off</td></tr>
+<tr><td>Oil density [kg/m³]</td><td>822</td><td class="hi">882</td><td>882</td><td>822</td><td>822</td><td>822</td><td>822</td></tr>
+</tbody></table></div>
+<p class="note">Apart from the time step, v6 1e-3 and v6 1e-4 are identical in every solver variable. The data from 0.86 s on come from segment Mesh5-4, whose case file was not in the folder.</p>
+</section>
+
+<section id="next" class="col">
+<h2>Next steps</h2>
+<ol>
+<li><b>Rerun v6 with Sim2's numerics.</b>
+<ul>
+<li>Density 822, Solve VOF Every Iteration on, relaxation 0.5, time-discretisation flag 0.</li>
+<li>dt 1e-4, or 2.5e-4, where the contact Courant number would be about 1.2. Run to at least 1.0 s.</li>
+<li>If the centre-line notch and its air tongue disappear, the cause was numerics.</li>
+</ul></li>
+<li><b>If the notch or the ball fingers stay: build mesh-v7.</b>
+<ul>
+<li>An 8–10 µm first cell on the ball and track outside the gap (at least the ball flank and the centre lane); everything else as in v6.</li>
+<li>This brings back Sim2's "spreading" look on wall contours, so compare band width by oil column thickness, not by the wall contour.</li>
+</ul></li>
+</ol>
+<p class="note">Scripts and per-snapshot CSVs: <code>mesh-v6/results/analysis/compare_all_v6e4/</code> (SUMMARY.md, hist_*.csv, meshfactors.txt, settings.txt).</p>
+</section>
+</div></main>
+</body>
+</html>

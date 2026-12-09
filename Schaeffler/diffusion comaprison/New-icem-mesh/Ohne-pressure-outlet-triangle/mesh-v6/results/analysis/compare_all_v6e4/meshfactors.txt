@@ -1,0 +1,100 @@
+﻿
+######## s2 (Sim2 poly+hexa)  cells 321318  | global OQ min 0.21 AR max 81 VC max 118.2 eq min 0.00
+  A contact h<5um                      n=   6496 | dx   13.8 (p90   13.8) dz   14.0 (p90   14.0) dy   0.36 um | across  10.0 | OQ min 0.67 p01 0.80 | AR p50  39.2 max   80.9 | VC p99  1.09 max   1.09 | eq min 0.96
+  B gap 5-20um                         n=  31064 | dx   13.8 (p90   24.9) dz   14.0 (p90   16.1) dy   1.15 um | across  10.0 | OQ min 0.86 p01 0.93 | AR p50  14.3 max   28.5 | VC p99  1.96 max   2.01 | eq min 0.92
+  C inlet meniscus 2<x<3 z<1 h<150     n=  26800 | dx   24.9 (p90   24.9) dz   14.0 (p90   18.2) dy   6.54 um | across   9.8 | OQ min 0.95 p01 0.97 | AR p50   3.8 max   16.1 | VC p99  1.10 max   1.10 | eq min 0.88
+  D outlet fingers 4<x<6 z<1 h<300     n=  49150 | dx   24.8 (p90   25.0) dz   14.0 (p90   24.4) dy   9.67 um | across   9.9 | OQ min 0.74 p01 0.89 | AR p50   2.6 max   20.1 | VC p99  3.51 max   9.94 | eq min 0.05
+  E horseshoe rim 2<x<5 1<z<2.4        n=  75319 | dx   24.8 (p90   45.6) dz   25.8 (p90   44.6) dy   8.99 um | across  10.0 | OQ min 0.51 p01 0.85 | AR p50   3.1 max   12.3 | VC p99  3.79 max  16.18 | eq min 0.02
+  F core strip |x-3.54|<0.06 h<300     n=   9233 | dx   13.8 (p90   14.9) dz   16.6 (p90   31.0) dy   1.71 um | across   9.9 | OQ min 0.66 p01 0.80 | AR p50  10.3 max   80.9 | VC p99  3.14 max   8.28 | eq min 0.16
+  G z-strip z<0.12 h<300               n=  18617 | dx   24.8 (p90   25.0) dz   14.0 (p90   15.1) dy   5.21 um | across  10.0 | OQ min 0.67 p01 0.83 | AR p50   5.0 max   80.9 | VC p99  3.69 max   7.14 | eq min 0.07
+  H lane far z<0.4 wall<60um           n=   2386 | dx   87.9 (p90  205.6) dz   75.0 (p90  180.4) dy  16.59 um | across   nan | OQ min 0.80 p01 0.86 | AR p50  10.1 max   30.7 | VC p99  5.18 max   6.70 | eq min 0.38
+  I band far 0.5<z<2.4 wall<60um       n=   9634 | dx   83.5 (p90  201.2) dz   86.4 (p90  182.7) dy  17.93 um | across   nan | OQ min 0.21 p01 0.47 | AR p50  10.3 max   60.4 | VC p99  5.41 max  50.26 | eq min 0.02
+  J inlet end x<-4                     n=   2541 | dx  199.7 (p90  233.9) dz  181.8 (p90  228.7) dy  78.52 um | across   nan | OQ min 0.79 p01 0.85 | AR p50  10.4 max   31.3 | VC p99  5.88 max  13.18 | eq min 0.07
+  K outlet end x>11                    n=   2641 | dx  201.0 (p90  232.8) dz  180.8 (p90  230.3) dy  78.43 um | across   nan | OQ min 0.74 p01 0.84 | AR p50  10.8 max   35.7 | VC p99  5.97 max  12.13 | eq min 0.07
+  L upper air y>2.9                    n=   2883 | dx   70.2 (p90  105.0) dz   69.3 (p90   99.6) dy  37.78 um | across   nan | OQ min 0.21 p01 0.42 | AR p50   3.8 max   60.4 | VC p99 27.09 max 113.41 | eq min 0.01
+  WALL ball flank 1.5<x<5.5 2.2<y<2.9           n=  2870 wall-cell height p50   8.0 (p10   7.9 p90  18.5) um  in-plane p50   40.6 um
+  WALL ball near contact 2.5<x<4.5 y<2.2        n= 11832 wall-cell height p50   3.3 (p10   0.7 p90   7.8) um  in-plane p50   18.7 um
+  WALL ball far x<1|x>6                         n=  1837 wall-cell height p50   8.0 (p10   5.7 p90   8.0) um  in-plane p50   74.3 um
+  WALL track lane far z<0.5                     n=   287 wall-cell height p50   8.0 (p10   8.0 p90   8.0) um  in-plane p50  144.6 um
+  WALL track band edge far 1.6<z<2.6            n=   508 wall-cell height p50   8.0 (p10   8.0 p90   8.0) um  in-plane p50  182.6 um
+  WALL track beside contact 1.5<x<5.5 1.2<z<2.6 n=  7627 wall-cell height p50   8.0 (p10   5.3 p90  16.4) um  in-plane p50   24.6 um
+
+######## v6 (mesh-v6)  cells 395064  | global OQ min 0.83 AR max 72 VC max 2.0 eq min 0.70
+  A contact h<5um                      n=  10536 | dx   12.0 (p90   14.6) dz   12.3 (p90   13.7) dy   0.29 um | across  12.0 | OQ min 1.00 p01 1.00 | AR p50  46.1 max   71.9 | VC p99  1.12 max   1.12 | eq min 0.99
+  B gap 5-20um                         n=  33120 | dx   16.6 (p90   22.4) dz   14.8 (p90   20.0) dy   0.96 um | across  12.0 | OQ min 1.00 p01 1.00 | AR p50  19.4 max   38.7 | VC p99  1.12 max   1.12 | eq min 0.99
+  C inlet meniscus 2<x<3 z<1 h<150     n=  30240 | dx   24.9 (p90   25.0) dz   14.7 (p90   22.8) dy   5.44 um | across  12.1 | OQ min 1.00 p01 1.00 | AR p50   4.6 max   15.8 | VC p99  1.10 max   1.10 | eq min 0.95
+  D outlet fingers 4<x<6 z<1 h<300     n=  54231 | dx   24.9 (p90   29.9) dz   14.6 (p90   22.7) dy   8.50 um | across  12.1 | OQ min 1.00 p01 1.00 | AR p50   3.2 max   19.9 | VC p99  1.22 max   1.28 | eq min 0.94
+  E horseshoe rim 2<x<5 1<z<2.4        n=  64244 | dx   24.6 (p90   25.0) dz   34.2 (p90   56.8) dy   7.66 um | across  12.1 | OQ min 0.99 p01 0.99 | AR p50   5.1 max   13.3 | VC p99  1.27 max   1.30 | eq min 0.92
+  F core strip |x-3.54|<0.06 h<300     n=  12500 | dx   12.0 (p90   12.0) dz   20.5 (p90   49.6) dy   1.29 um | across  12.0 | OQ min 0.99 p01 0.99 | AR p50  17.3 max   71.9 | VC p99  1.27 max   1.32 | eq min 0.92
+  G z-strip z<0.12 h<300               n=  24520 | dx   24.8 (p90   25.0) dz   12.0 (p90   12.0) dy   4.32 um | across  12.0 | OQ min 1.00 p01 1.00 | AR p50   5.8 max   71.9 | VC p99  1.22 max   1.28 | eq min 0.94
+  H lane far z<0.4 wall<60um           n=   8256 | dx  101.8 (p90  257.3) dz   12.6 (p90   14.2) dy  29.87 um | across   nan | OQ min 0.91 p01 0.91 | AR p50   8.4 max   24.8 | VC p99  2.04 max   2.04 | eq min 0.73
+  I band far 0.5<z<2.4 wall<60um       n=  15507 | dx  104.6 (p90  257.3) dz   28.8 (p90   49.7) dy  29.23 um | across   nan | OQ min 0.91 p01 0.91 | AR p50   5.6 max   19.2 | VC p99  2.04 max   2.05 | eq min 0.72
+  J inlet end x<-4                     n=   5782 | dx  279.9 (p90  297.6) dz   24.2 (p90   80.7) dy 110.75 um | across   nan | OQ min 0.99 p01 0.99 | AR p50  13.2 max   24.8 | VC p99  2.00 max   2.00 | eq min 0.89
+  K outlet end x>11                    n=   6608 | dx  276.4 (p90  297.6) dz   24.2 (p90   80.7) dy 110.75 um | across   nan | OQ min 0.99 p01 0.99 | AR p50  12.9 max   24.8 | VC p99  2.00 max   2.00 | eq min 0.89
+  L upper air y>2.9                    n=   1230 | dx   95.1 (p90  132.2) dz   97.8 (p90  121.6) dy  64.61 um | across   nan | OQ min 0.83 p01 0.88 | AR p50   2.3 max    7.2 | VC p99  2.00 max   2.00 | eq min 0.70
+  WALL ball flank 1.5<x<5.5 2.2<y<2.9           n=  4480 wall-cell height p50  19.5 (p10  13.4 p90  27.6) um  in-plane p50   42.3 um
+  WALL ball near contact 2.5<x<4.5 y<2.2        n= 10376 wall-cell height p50   2.7 (p10   0.5 p90   7.5) um  in-plane p50   19.1 um
+  WALL ball far x<1|x>6                         n=  3971 wall-cell height p50  17.4 (p10  16.1 p90  30.4) um  in-plane p50   45.7 um
+  WALL track lane far z<0.5                     n=  3344 wall-cell height p50  20.0 (p10  15.3 p90  20.0) um  in-plane p50   40.5 um
+  WALL track band edge far 1.6<z<2.6            n=  1760 wall-cell height p50  20.0 (p10  17.3 p90  21.2) um  in-plane p50   79.5 um
+  WALL track beside contact 1.5<x<5.5 1.2<z<2.6 n=  5856 wall-cell height p50   8.9 (p10   4.5 p90  16.4) um  in-plane p50   29.2 um
+
+######## v4 (ICEM mesh-v4)  cells 274600  | global OQ min 0.84 AR max 45 VC max 2.1 eq min 0.70
+  A contact h<5um                      n=  24764 | dx    6.9 (p90   12.0) dz    6.9 (p90   13.5) dy   0.25 um | across  12.0 | OQ min 0.89 p01 0.90 | AR p50  36.1 max   45.2 | VC p99  1.15 max   1.15 | eq min 0.99
+  B gap 5-20um                         n=  34184 | dx   16.3 (p90   27.7) dz   17.5 (p90   32.7) dy   0.96 um | across  12.0 | OQ min 0.88 p01 0.88 | AR p50  28.4 max   41.2 | VC p99  1.16 max   1.22 | eq min 0.99
+  C inlet meniscus 2<x<3 z<1 h<150     n=  11341 | dx   68.1 (p90  106.0) dz   11.9 (p90   32.7) dy   4.16 um | across  11.9 | OQ min 0.88 p01 0.89 | AR p50  17.3 max   21.2 | VC p99  1.30 max   1.30 | eq min 0.95
+  D outlet fingers 4<x<6 z<1 h<300     n=  19556 | dx   83.4 (p90  107.4) dz   11.9 (p90   32.7) dy   6.14 um | across  11.9 | OQ min 0.88 p01 0.89 | AR p50  16.5 max   25.5 | VC p99  1.31 max   1.32 | eq min 0.93
+  E horseshoe rim 2<x<5 1<z<2.4        n=  25553 | dx   15.4 (p90   75.9) dz   79.6 (p90   83.8) dy   9.67 um | across   7.9 | OQ min 0.84 p01 0.88 | AR p50  13.7 max   24.8 | VC p99  1.34 max   1.38 | eq min 0.92
+  F core strip |x-3.54|<0.06 h<300     n=  20640 | dx    6.1 (p90    6.4) dz   18.4 (p90   81.5) dy   0.62 um | across  10.9 | OQ min 0.84 p01 0.93 | AR p50  34.9 max   45.2 | VC p99  1.30 max   1.38 | eq min 0.92
+  G z-strip z<0.12 h<300               n=  29184 | dx   20.0 (p90  102.2) dz    6.2 (p90    6.7) dy   0.60 um | across  12.0 | OQ min 0.88 p01 0.88 | AR p50  32.9 max   40.3 | VC p99  1.30 max   1.32 | eq min 0.93
+  H lane far z<0.4 wall<60um           n=  15121 | dx   98.5 (p90  108.3) dz    7.8 (p90   15.7) dy  33.79 um | across   nan | OQ min 0.91 p01 0.92 | AR p50  12.1 max   22.3 | VC p99  2.06 max   2.07 | eq min 0.73
+  I band far 0.5<z<2.4 wall<60um       n=  11386 | dx   98.2 (p90  108.3) dz   51.7 (p90   83.7) dy  34.82 um | across   nan | OQ min 0.91 p01 0.94 | AR p50   3.1 max    6.1 | VC p99  2.06 max   2.07 | eq min 0.72
+  J inlet end x<-4                     n=  13300 | dx  105.3 (p90  109.3) dz   22.8 (p90   91.6) dy 103.61 um | across   nan | OQ min 0.99 p01 0.99 | AR p50   5.0 max   26.3 | VC p99  2.00 max   2.00 | eq min 0.89
+  K outlet end x>11                    n=  14000 | dx  105.0 (p90  108.8) dz   22.8 (p90   91.6) dy 103.61 um | across   nan | OQ min 0.99 p01 0.99 | AR p50   5.0 max   26.3 | VC p99  2.00 max   2.00 | eq min 0.89
+  L upper air y>2.9                    n=   1004 | dx   98.4 (p90  133.9) dz   91.1 (p90  121.5) dy  76.77 um | across   nan | OQ min 0.84 p01 0.87 | AR p50   2.0 max    4.2 | VC p99  1.99 max   2.00 | eq min 0.70
+  WALL ball flank 1.5<x<5.5 2.2<y<2.9           n=  2334 wall-cell height p50  21.2 (p10  13.2 p90  27.8) um  in-plane p50   43.8 um
+  WALL ball near contact 2.5<x<4.5 y<2.2        n=  8253 wall-cell height p50   1.1 (p10   0.2 p90   6.0) um  in-plane p50   16.3 um
+  WALL ball far x<1|x>6                         n=  2898 wall-cell height p50  22.7 (p10  20.8 p90  39.3) um  in-plane p50   49.1 um
+  WALL track lane far z<0.5                     n=  6912 wall-cell height p50  29.7 (p10  22.7 p90  29.7) um  in-plane p50   28.5 um
+  WALL track band edge far 1.6<z<2.6            n=  1584 wall-cell height p50  28.9 (p10  23.7 p90  29.8) um  in-plane p50   89.8 um
+  WALL track beside contact 1.5<x<5.5 1.2<z<2.6 n=  2040 wall-cell height p50   7.1 (p10   3.8 p90  12.7) um  in-plane p50   37.7 um
+
+######## icem (own ICEM w/ inflation)  cells 369408  | global OQ min 0.18 AR max 1372 VC max 8.4 eq min 0.30
+  A contact h<5um                      n=   1080 | dx   69.0 (p90   69.2) dz   64.6 (p90   64.7) dy   0.89 um | across   3.9 | OQ min 0.80 p01 0.81 | AR p50 717.0 max 1372.0 | VC p99  2.11 max   2.23 | eq min 0.65
+  B gap 5-20um                         n=   5612 | dx   69.0 (p90   69.2) dz   64.5 (p90   64.6) dy   2.33 um | across   5.0 | OQ min 0.82 p01 0.83 | AR p50 228.8 max  588.5 | VC p99  2.57 max   2.81 | eq min 0.67
+  C inlet meniscus 2<x<3 z<1 h<150     n=   7812 | dx   68.8 (p90   69.0) dz   64.5 (p90   64.6) dy   3.19 um | across  18.8 | OQ min 0.94 p01 0.94 | AR p50  45.8 max  157.1 | VC p99  3.48 max   4.13 | eq min 0.82
+  D outlet fingers 4<x<6 z<1 h<300     n=  15034 | dx   68.7 (p90   68.9) dz   64.5 (p90   64.7) dy   3.96 um | across  24.2 | OQ min 0.93 p01 0.93 | AR p50  26.0 max  191.6 | VC p99  3.41 max   4.13 | eq min 0.81
+  E horseshoe rim 2<x<5 1<z<2.4        n=  37951 | dx   68.9 (p90   69.2) dz   63.7 (p90   64.3) dy   6.60 um | across  17.6 | OQ min 0.92 p01 0.94 | AR p50  24.3 max  134.2 | VC p99  4.64 max   7.18 | eq min 0.78
+  F core strip |x-3.54|<0.06 h<300     n=   3312 | dx   69.0 (p90   69.3) dz   64.1 (p90   64.6) dy   4.99 um | across   6.8 | OQ min 0.80 p01 0.81 | AR p50  52.1 max 1372.0 | VC p99  1.93 max   1.98 | eq min 0.65
+  G z-strip z<0.12 h<300               n=   4988 | dx   68.8 (p90   69.0) dz   64.6 (p90   64.7) dy   3.44 um | across  20.9 | OQ min 0.85 p01 0.86 | AR p50  34.8 max 1372.0 | VC p99  1.90 max   2.03 | eq min 0.75
+  H lane far z<0.4 wall<60um           n=   4184 | dx  162.9 (p90  162.9) dz   64.4 (p90   66.9) dy   9.99 um | across   nan | OQ min 0.89 p01 0.90 | AR p50  11.0 max   32.8 | VC p99  2.00 max   2.00 | eq min 0.72
+  I band far 0.5<z<2.4 wall<60um       n=  20588 | dx  162.9 (p90  162.9) dz   64.2 (p90   66.2) dy   9.50 um | across   nan | OQ min 0.18 p01 0.69 | AR p50  10.7 max   38.0 | VC p99  2.00 max   2.00 | eq min 0.30
+  J inlet end x<-4                     n=  18432 | dx  162.9 (p90  162.9) dz   64.2 (p90   65.2) dy  29.98 um | across   nan | OQ min 0.99 p01 0.99 | AR p50   5.4 max   38.0 | VC p99  2.00 max   2.00 | eq min 0.93
+  K outlet end x>11                    n=  19968 | dx  162.9 (p90  162.9) dz   64.2 (p90   65.2) dy  29.98 um | across   nan | OQ min 0.99 p01 0.99 | AR p50   5.4 max   38.0 | VC p99  2.00 max   2.00 | eq min 0.93
+  L upper air y>2.9                    n=   3150 | dx   66.7 (p90  110.3) dz   71.3 (p90  110.6) dy  36.80 um | across   nan | OQ min 0.18 p01 0.20 | AR p50   2.8 max    9.8 | VC p99  2.91 max   5.16 | eq min 0.30
+  WALL ball flank 1.5<x<5.5 2.2<y<2.9           n=  1769 wall-cell height p50  14.9 (p10   9.7 p90  27.5) um  in-plane p50   72.5 um
+  WALL ball near contact 2.5<x<4.5 y<2.2        n=  1086 wall-cell height p50   2.6 (p10   0.5 p90   6.7) um  in-plane p50   66.9 um
+  WALL ball far x<1|x>6                         n=  1695 wall-cell height p50  19.5 (p10  13.3 p90  27.8) um  in-plane p50   77.7 um
+  WALL track lane far z<0.5                     n=   776 wall-cell height p50   5.0 (p10   5.0 p90   5.7) um  in-plane p50  102.5 um
+  WALL track band edge far 1.6<z<2.6            n=  1616 wall-cell height p50   4.3 (p10   4.3 p90   9.7) um  in-plane p50   98.8 um
+  WALL track beside contact 1.5<x<5.5 1.2<z<2.6 n=  1450 wall-cell height p50   2.9 (p10   1.2 p90   7.5) um  in-plane p50   59.4 um
+
+######## k230 (230k poly)  cells 232831  | global OQ min 0.10 AR max 64 VC max 24.0 eq min 0.00
+  A contact h<5um                      n=  40508 | dx    0.6 (p90    1.9) dz    0.6 (p90    1.8) dy   0.30 um | across   8.3 | OQ min 0.10 p01 0.32 | AR p50   2.7 max   54.2 | VC p99  6.82 max  20.72 | eq min 0.00
+  B gap 5-20um                         n=  22079 | dx    1.8 (p90    5.7) dz    1.6 (p90    5.5) dy   1.05 um | across   8.7 | OQ min 0.14 p01 0.30 | AR p50   2.6 max   43.6 | VC p99  6.96 max  17.09 | eq min 0.01
+  C inlet meniscus 2<x<3 z<1 h<150     n=   8034 | dx    7.8 (p90   33.7) dz    6.7 (p90   32.8) dy   4.15 um | across   8.7 | OQ min 0.22 p01 0.67 | AR p50   2.5 max   27.7 | VC p99  7.19 max  15.77 | eq min 0.02
+  D outlet fingers 4<x<6 z<1 h<300     n=  14191 | dx   10.4 (p90   41.4) dz    8.3 (p90   40.0) dy   4.66 um | across  10.2 | OQ min 0.17 p01 0.71 | AR p50   2.5 max   31.1 | VC p99  7.44 max  15.51 | eq min 0.01
+  E horseshoe rim 2<x<5 1<z<2.4        n=   2489 | dx  100.0 (p90  103.5) dz   87.3 (p90   98.3) dy  22.67 um | across   5.4 | OQ min 0.21 p01 0.29 | AR p50   4.6 max   29.0 | VC p99  3.28 max   4.97 | eq min 0.01
+  F core strip |x-3.54|<0.06 h<300     n=  16468 | dx    0.4 (p90    1.3) dz    0.4 (p90    1.2) dy   0.24 um | across   8.6 | OQ min 0.10 p01 0.33 | AR p50   2.6 max   54.2 | VC p99  7.10 max  20.72 | eq min 0.01
+  G z-strip z<0.12 h<300               n=  82798 | dx    1.4 (p90   12.8) dz    1.2 (p90   12.0) dy   0.68 um | across   9.1 | OQ min 0.13 p01 0.64 | AR p50   2.6 max   47.7 | VC p99  7.03 max  20.72 | eq min 0.00
+  H lane far z<0.4 wall<60um           n=  41512 | dx   14.5 (p90   36.3) dz   13.5 (p90   35.4) dy   6.99 um | across   nan | OQ min 0.53 p01 0.85 | AR p50   3.3 max    7.9 | VC p99  8.03 max  24.03 | eq min 0.02
+  I band far 0.5<z<2.4 wall<60um       n=   9544 | dx  101.1 (p90  105.3) dz   88.3 (p90  101.5) dy  22.99 um | across   nan | OQ min 0.46 p01 0.82 | AR p50   4.5 max    7.7 | VC p99  3.87 max   9.95 | eq min 0.10
+  J inlet end x<-4                     n=  19125 | dx   47.4 (p90  125.9) dz   34.1 (p90  121.2) dy  23.02 um | across   nan | OQ min 0.54 p01 0.75 | AR p50   2.4 max    9.4 | VC p99  7.07 max  23.83 | eq min 0.02
+  K outlet end x>11                    n=  19924 | dx   47.1 (p90  125.7) dz   34.8 (p90  120.9) dy  22.96 um | across   nan | OQ min 0.56 p01 0.74 | AR p50   2.3 max    8.2 | VC p99  6.89 max  24.03 | eq min 0.01
+  L upper air y>2.9                    n=   1326 | dx   94.4 (p90  127.6) dz   91.9 (p90  124.0) dy  59.45 um | across   nan | OQ min 0.44 p01 0.48 | AR p50   2.7 max    8.3 | VC p99  6.45 max   7.97 | eq min 0.04
+  WALL ball flank 1.5<x<5.5 2.2<y<2.9           n=  1020 wall-cell height p50  47.0 (p10  37.8 p90  55.9) um  in-plane p50   93.8 um
+  WALL ball near contact 2.5<x<4.5 y<2.2        n=  9482 wall-cell height p50   0.6 (p10   0.2 p90   3.3) um  in-plane p50    1.2 um
+  WALL ball far x<1|x>6                         n=  2757 wall-cell height p50  13.3 (p10   5.1 p90  52.3) um  in-plane p50   28.6 um
+  WALL track lane far z<0.5                     n=  7229 wall-cell height p50   2.7 (p10   2.1 p90  10.2) um  in-plane p50   12.8 um
+  WALL track band edge far 1.6<z<2.6            n=  1620 wall-cell height p50  19.2 (p10  18.9 p90  19.2) um  in-plane p50   94.4 um
+  WALL track beside contact 1.5<x<5.5 1.2<z<2.6 n=   652 wall-cell height p50  18.8 (p10   6.5 p90  19.1) um  in-plane p50   93.1 um
