@@ -1,0 +1,8 @@
+﻿Median width of the side band on the track [mm] seen from above, per display level
+run   zone           iso>=0.1  iso>=0.5  iso>=0.9 iso>=0.99 wall a>0.5
+s2    inlet x<1.6        1.62      1.36      1.18      0.92       1.64
+s2    box 1.6-5.5        1.76      1.70      1.64      1.50       1.70
+s2    outlet x>5.5       1.50      1.22      0.88      0.64       1.48
+v6e4  inlet x<1.6        2.00      1.46      0.80      0.64       1.42
+v6e4  box 1.6-5.5        1.92      1.86      1.66      1.46       1.74
+v6e4  outlet x>5.5       1.78      1.30      0.70      0.60       1.28
