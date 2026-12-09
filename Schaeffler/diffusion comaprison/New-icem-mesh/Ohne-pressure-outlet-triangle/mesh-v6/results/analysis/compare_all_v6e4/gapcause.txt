@@ -1,0 +1,29 @@
+﻿centre-lane oil column [um], mean of late snapshots; z<0.06 (on the mirror line) and z<0.3 (centre lane)
+run   band   leave box x5.3-5.5   x 8-9  x 12-13  x -6..-5  x -1..0 enter box 1.4-1.6 x 2.0-2.2 kept 5.5->1.6
+s2    z<0.06               4.24    1.68     3.51      5.12     5.57              8.89      8.01          210%
+s2    z<0.3                3.62    2.05     2.03      3.00     3.30              4.02      2.61          111%
+v6e4  z<0.06               2.40    1.50     1.47      1.47     2.09              5.04      3.78          210%
+v6e4  z<0.3                3.02    1.60     1.52      1.46     2.29              4.53      2.96          150%
+v6e3  z<0.06               4.94    1.58     1.67      1.65     2.86              2.11      2.23           43%
+v6e3  z<0.3                3.80    1.56     1.79      1.64     2.52              3.41      3.35           90%
+v4e4  z<0.06               4.83    1.49     1.48      1.32     2.08              3.54      1.74           73%
+v4e4  z<0.3                2.71    1.56     1.49      1.36     2.03              3.68      2.77          136%
+
+v6e4 over time: lane oil arriving (x 1.0-1.6, z<0.06) [um], lane oil leaving (x 5.0-5.5) [um], inlet-gap air share
+  t= 0.02  arriving 252.20  leaving 157.25  air   3.0%
+  t= 0.08  arriving 263.83  leaving   2.71  air   0.3%
+  t= 0.14  arriving 261.58  leaving   2.56  air   0.2%
+  t= 0.20  arriving 263.32  leaving   2.51  air   0.2%
+  t= 0.26  arriving 263.97  leaving   2.77  air   0.1%
+  t= 0.32  arriving 249.68  leaving   2.79  air   0.2%
+  t= 0.38  arriving   2.99  leaving   2.83  air   0.2%
+  t= 0.44  arriving   3.27  leaving   2.51  air   0.1%
+  t= 0.50  arriving   3.28  leaving   2.55  air   0.7%
+  t= 0.56  arriving   2.95  leaving   2.51  air   4.4%
+  t= 0.62  arriving   2.10  leaving   2.39  air   4.5%
+  t= 0.68  arriving   2.64  leaving   2.82  air   3.1%
+  t= 0.74  arriving   2.69  leaving   2.58  air   3.8%
+  t= 0.80  arriving   2.80  leaving   2.36  air   3.5%
+  t= 0.88  arriving   4.86  leaving   2.62  air   3.0%
+  t= 0.94  arriving   2.91  leaving   2.85  air   4.7%
+  correlation (t>=0.3) arriving-oil vs gap air: r = -0.46
