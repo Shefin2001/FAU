@@ -481,7 +481,7 @@ html{scroll-padding-top:60px}
 <ol>
 <li><b>Mesh-v7: give every block outside the box an 8 µm first cell</b> on both the track and the ball (first spacing 0.008 mm at both ends of the edges across the gap, growth ratio ≤ 1.2). Keep the box (x 1.6–5.5, z 0–1.8) as in v6. Make the first-cell height carry on smoothly across the box edges at x = 5.5 and z = 1.8. This targets the main cause of the gap air (section "Cause of gap air") and the ball fingers.</li>
 <li><b>Solver: under-relaxation 0.5</b> for pressure, momentum, density, volume fraction and body forces, as in Sim2. Keep implicit VOF, dt 1e-4 and density 822. Make every time step converge (continuity below about 1e-3), and watch the number of velocity-limited cells Fluent reports. Sim2's healthy level is 0; stop and look if it climbs past about 100.</li>
-<li><b>Check the surface tension:</b> 0.0717 N/m is the value for water; oils are about 0.025–0.035 N/m. Use Fischer's value.</li>
+<li><b>Surface tension is already right:</b> all runs use 0.028 N/m oil–air, Fischer's value. (The 0.0717 in the case file belongs to the cavitation model, which is switched off.)</li>
 <li>To separate the two causes, change one thing at a time: v6 with relaxation 0.5 first (cheap, same mesh), then mesh-v7.</li>
 </ol>
 <p class="note">Scripts and numbers: <code>mesh-v6/results/analysis/compare_all_v6e4/</code> (SUMMARY.md, hist_*.csv one row per saved moment, meshfactors.txt, settings.txt).</p>
