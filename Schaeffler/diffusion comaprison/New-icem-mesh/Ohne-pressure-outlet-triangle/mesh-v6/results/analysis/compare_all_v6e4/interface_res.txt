@@ -1,0 +1,29 @@
+﻿(1) Oil-band width on the TRACK [mm], late snapshot, by how it is displayed (band = z-extent of the side band, z 0.5-3.5)
+    'oil body' = oil column > threshold (Fischer-like view of where oil is); 'wall contour' = wall-cell oil fraction > threshold (Fluent wall plot)
+run   x-zone         body>10um  body>2um wall a>0.5 wall a>0.05   ball: wall a>0.5 wall a>0.05
+s2    inlet -6..1.6       1.40      1.76       1.64        1.98               0.00        0.00
+s2    box 1.6..5.5        1.62      1.78       1.72        1.80               1.58        1.76
+s2    outlet 5.5..13      1.26      1.76       1.48        1.86               0.00        0.00
+v6e4  inlet -6..1.6       1.55      2.04       1.42        2.04               0.00        0.00
+v6e4  box 1.6..5.5        1.82      1.90       1.76        1.90               1.80        1.86
+v6e4  outlet 5.5..13      1.36      1.84       1.30        1.84               0.00        0.00
+
+(2) Cell size where the interface sits (interface cell = 0.05<a<0.95). Median dx / dz / dy [um] (dy = across the film / wall-normal),
+    'wall dist' = median distance of the interface cell centre to the nearer wall [um]; 'h_feat' = median local oil column in that region [um]
+region                                 run     n itf      dx      dz      dy wall dist
+meniscus (inlet wedge, h 20-300)       s2       2023    24.8    14.0     8.8      14.1
+meniscus (inlet wedge, h 20-300)       v6e4     4714    24.9    14.4     6.5      11.6
+thin gap h<20 (contact+outlet)         s2       2264    13.8    14.0     1.0       1.6
+thin gap h<20 (contact+outlet)         v6e4     3736    19.2    12.8     0.9       1.9
+outlet cavitation fingers (h 20-300)   s2       8253    24.8    14.0     8.0       5.5
+outlet cavitation fingers (h 20-300)   v6e4     8732    24.9    15.1     5.8       5.8
+band surface on TRACK, box x1.6-5.5    s2        102    47.2    47.2     9.6      12.8
+band surface on TRACK, box x1.6-5.5    v6e4      286    25.0    64.6    16.9       8.5
+band surface on TRACK, inlet x<1.6     s2       3056    74.3    69.4    13.3      36.0
+band surface on TRACK, inlet x<1.6     v6e4     8369    92.4    27.7    20.6      25.7
+band surface on TRACK, outlet x>5.5    s2       2693    80.5    79.3     9.6      12.8
+band surface on TRACK, outlet x>5.5    v6e4     6943   100.3    25.6    20.0      10.0
+film/band on BALL (flank), z>0.8       s2       8338    29.1    31.3    18.4      24.9
+film/band on BALL (flank), z>0.8       v6e4     8911    24.8    34.8    18.8      28.9
+centre lane film, x<1.8, z<0.3         s2        478    69.8    38.7    11.8       4.0
+centre lane film, x<1.8, z<0.3         v6e4     1621    88.3    12.2    20.0       8.9
