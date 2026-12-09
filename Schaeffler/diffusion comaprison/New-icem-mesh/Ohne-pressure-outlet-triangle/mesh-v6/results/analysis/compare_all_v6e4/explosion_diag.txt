@@ -1,0 +1,92 @@
+﻿# settings that differ: Mesh5-3 (good run) -> explosion case
+  autosave/run-number                                3                                                            -> 4
+  autosave/solution-points                           ((96299 (unsteady? . #t) (flow-time . 0.5) (time-step . 5000 -> ((192299 (unsteady? . #t) (flow-time . 0.9800000000000001) (
+  cell-register/max-count-for-display                110538.                                                      -> 394278.
+  cell-registers                                     (((name . "oil") (python-name . "oil") (type hexahedron (min -> (((name . "oil") (python-name . "oil") (type hexahedron (min
+  flow-time                                          0.51                                                         -> 0.9832000000000001
+  graphics/animation-objects/recent/history          (("animation-1" . "animation-1_0099.hsf"))                   -> (("animation-1" . "animation-1_0031.hsf"))
+  monitor/average-over-state                         (("velocity" (17.) (1. 5100. (0.5000000001000001))) ("track- -> (("velocity" (17.) (1. 9832. (0.5000000001000002))) ("track-
+  monitor/monitorsets                                (((name . "velocity-rfile") (old-props active? #t file-name  -> (((name . "velocity-rfile") (old-props active? #t file-name 
+  number-of-time-steps                               7000                                                         -> 2200
+  residuals/settings-transient                       ((continuity #t 0. #t 0.001 0.001 1e-05 0.0001 0.03130154404 -> ((continuity #t 0. #t 0.001 0.001 1e-05 0.0001 758.545529397
+  time-step                                          5100                                                         -> 9832
+  turb/sbes-rans-flow-time                           0.51                                                         -> 0.9832000000000001
+  turb/sbes-rans-flow-time-m1                        0.5099                                                       -> 0.9831000000000001
+  turb/sbes-rans-last-solve-step                     5100                                                         -> 9832
+  turb/sbes-rans-time-step                           5100                                                         -> 9832
+
+# data headers
+  good 0.96: {}
+  explosion: {}
+
+# GOOD 0.96
+  |U| max 0.5 m/s, p99.99 0.5, median 0.0448; cells |U|>1: 0, >10: 0, >100: 0
+  p min -1.248e+05 Pa, max 2.262e+05 Pa; NaN p: 0, NaN U: 0
+  VOF min 0 max 1; cells <-1e-6: 0, >1+1e-6: 0; oil volume 1.8923e-09
+  density min 1.225 max 882
+  worst |U| cells:
+    |U|=       0.5 p=    -0.3009 a=0.009 x=  1.782 y= 1.964 z= 0.174 h=  166.38um dTrack=  63.17um dBall= 101.43um vol=4.47e-15 [open, inlet]
+    |U|=       0.5 p=   -0.03942 a=0.005 x=  1.856 y= 1.958 z= 0.138 h=  152.41um dTrack=  57.59um dBall=  93.33um vol=3.95e-15 [open, inlet]
+    |U|=       0.5 p=     -2.293 a=0.034 x=  4.552 y= 2.025 z= 2.937 h=  422.90um dTrack=  25.03um dBall= 376.96um vol=4.44e-14 [open, outlet]
+    |U|=       0.5 p=    -0.2116 a=0.001 x=  5.547 y= 1.987 z= 0.292 h=  217.83um dTrack=  84.08um dBall= 130.71um vol=6.90e-15 [open, outlet]
+    |U|=       0.5 p=     -4.169 a=0.021 x=  4.526 y= 2.076 z= 2.932 h=  418.22um dTrack=  76.38um dBall= 323.94um vol=7.31e-14 [open, outlet]
+    |U|=       0.5 p=     -1.094 a=0.004 x=  1.857 y= 1.971 z= 0.125 h=  152.18um dTrack=  70.45um dBall=  80.45um vol=3.82e-15 [open, inlet]
+    |U|=       0.5 p=    -0.4432 a=0.023 x=  1.857 y= 1.971 z= 0.137 h=  152.25um dTrack=  70.48um dBall=  80.48um vol=3.86e-15 [open, inlet]
+    |U|=       0.5 p=     -2.161 a=0.020 x=  5.572 y= 2.009 z= 0.305 h=  223.48um dTrack= 105.91um dBall= 114.82um vol=7.85e-15 [open, outlet]
+    |U|=       0.5 p=    -0.0427 a=0.001 x=  4.573 y= 2.160 z= 2.923 h=  420.64um dTrack= 159.86um dBall= 246.95um vol=1.13e-13 [open, outlet]
+    |U|=       0.5 p=    -0.3133 a=0.001 x=  1.856 y= 1.958 z= 0.125 h=  152.33um dTrack=  57.56um dBall=  93.29um vol=3.91e-15 [open, inlet]
+    |U|=       0.5 p=    -0.9551 a=0.004 x=  1.859 y= 1.997 z= 0.186 h=  152.21um dTrack=  95.72um dBall=  55.59um vol=4.02e-15 [open, inlet]
+    |U|=       0.5 p=     -9.746 a=0.060 x=  4.550 y= 2.107 z= 2.840 h=  391.53um dTrack= 106.77um dBall= 270.54um vol=8.27e-14 [open, outlet]
+  extreme p cells:
+    p= -1.248e+05 |U|=  0.04282 a=0.546 x=  3.654 y= 1.901 z= 0.006 h=    2.68um dTrack=   0.79um dBall=   1.90um vol=3.23e-17 [contact h<5um, outlet]
+    p= -1.246e+05 |U|=  0.04778 a=0.275 x=  3.654 y= 1.900 z= 0.006 h=    2.68um dTrack=   0.34um dBall=   2.35um vol=3.23e-17 [contact h<5um, outlet]
+    p= -1.245e+05 |U|=  0.04536 a=0.390 x=  3.654 y= 1.901 z= 0.006 h=    2.68um dTrack=   0.56um dBall=   2.12um vol=3.23e-17 [contact h<5um, outlet]
+    p= -1.228e+05 |U|=  0.05096 a=0.096 x=  3.654 y= 1.900 z= 0.006 h=    2.68um dTrack=   0.11um dBall=   2.57um vol=3.23e-17 [contact h<5um, outlet]
+    p= -1.173e+05 |U|=  0.04949 a=0.949 x=  3.654 y= 1.900 z= 0.018 h=    2.69um dTrack=   0.34um dBall=   2.35um vol=3.24e-17 [contact h<5um, outlet]
+    p=  2.262e+05 |U|=  0.04936 a=0.509 x=  3.438 y= 1.902 z= 0.006 h=    2.55um dTrack=   1.59um dBall=   0.95um vol=3.05e-17 [contact h<5um, inlet]
+    p=  2.261e+05 |U|=  0.04988 a=0.992 x=  3.438 y= 1.902 z= 0.006 h=    2.55um dTrack=   2.02um dBall=   0.53um vol=3.06e-17 [contact h<5um, inlet]
+    p=  2.261e+05 |U|=  0.04973 a=0.914 x=  3.438 y= 1.902 z= 0.006 h=    2.55um dTrack=   1.81um dBall=   0.74um vol=3.06e-17 [contact h<5um, inlet]
+    p=  2.254e+05 |U|=  0.04968 a=0.980 x=  3.438 y= 1.902 z= 0.006 h=    2.55um dTrack=   2.44um dBall=   0.10um vol=3.06e-17 [contact h<5um, inlet]
+    p=  2.253e+05 |U|=  0.04988 a=0.995 x=  3.438 y= 1.902 z= 0.006 h=    2.55um dTrack=   2.23um dBall=   0.32um vol=3.06e-17 [contact h<5um, inlet]
+  cells |p|>1e7 Pa: 0
+   h    0-5         um: cells   10536  |p| p99   1.98e+05  max   2.26e+05  |U|=0.5 (at limit):      0  mean VOF 0.976
+   h    5-20        um: cells   33120  |p| p99   9.47e+04  max   1.22e+05  |U|=0.5 (at limit):      0  mean VOF 0.870
+   h   20-100       um: cells   88538  |p| p99   1.19e+04  max   1.75e+04  |U|=0.5 (at limit):      0  mean VOF 0.812
+   h  100-1e+09     um: cells  262114  |p| p99        646  max   1.01e+03  |U|=0.5 (at limit):     44  mean VOF 0.040
+  cells at velocity limit (|U|>=0.4999): 44  of 395064
+
+# EXPLOSION 0.98
+  |U| max 0.5 m/s, p99.99 0.5, median 0.4381; cells |U|>1: 0, >10: 0, >100: 0
+  p min -2.851e+12 Pa, max 9.894e+12 Pa; NaN p: 0, NaN U: 0
+  VOF min 0 max 1; cells <-1e-6: 0, >1+1e-6: 0; oil volume 2.4421e-09
+  density min 1.225 max 882
+  worst |U| cells:
+    |U|=       0.5 p= -5.484e+06 a=0.010 x=  2.354 y= 2.052 z= 2.252 h=  248.36um dTrack=  51.98um dBall= 189.38um vol=3.02e-14 [open, inlet]
+    |U|=       0.5 p= -4.698e+06 a=0.008 x=  1.818 y= 2.234 z= 2.168 h=  313.17um dTrack= 233.81um dBall=  75.97um vol=4.15e-14 [open, inlet]
+    |U|=       0.5 p=  8.428e+07 a=0.999 x=  2.804 y= 1.941 z= 0.481 h=   35.52um dTrack=  34.04um dBall=   1.46um vol=1.11e-15 [wedge h<100um, inlet]
+    |U|=       0.5 p=  1.002e+08 a=0.999 x=  2.804 y= 1.944 z= 0.543 h=   36.90um dTrack=  35.35um dBall=   1.52um vol=1.19e-15 [wedge h<100um, inlet]
+    |U|=       0.5 p=       3670 a=0.000 x=  3.884 y= 2.023 z= 2.938 h=  372.84um dTrack=  23.02um dBall= 333.13um vol=3.13e-14 [open, outlet]
+    |U|=       0.5 p= -5.386e+04 a=0.000 x=  3.885 y= 2.006 z= 2.604 h=  271.27um dTrack=   5.52um dBall= 255.72um vol=1.64e-14 [open, outlet]
+    |U|=       0.5 p=  1.759e+04 a=0.000 x=  1.809 y= 2.363 z= 2.399 h=  373.22um dTrack= 363.36um dBall=   9.37um vol=3.23e-14 [open, inlet]
+    |U|=       0.5 p=  2.161e+08 a=1.000 x=  2.803 y= 1.946 z= 0.936 h=   49.83um dTrack=  18.67um dBall=  30.88um vol=2.62e-15 [wedge h<100um, inlet]
+    |U|=       0.5 p=  2.277e+08 a=1.000 x=  2.803 y= 1.958 z= 1.040 h=   54.36um dTrack=  24.91um dBall=  29.14um vol=3.09e-15 [wedge h<100um, inlet]
+    |U|=       0.5 p=  2.256e+08 a=1.000 x=  2.803 y= 1.956 z= 1.013 h=   53.14um dTrack=  24.35um dBall=  28.49um vol=2.96e-15 [wedge h<100um, inlet]
+    |U|=       0.5 p=  8.888e+06 a=0.999 x=  3.705 y= 1.911 z= 0.437 h=    7.59um dTrack=   4.76um dBall=   2.82um vol=1.28e-16 [gap h<20um, outlet]
+    |U|=       0.5 p=  8.065e+07 a=0.999 x=  2.804 y= 1.940 z= 0.466 h=   35.21um dTrack=  33.74um dBall=   1.45um vol=1.10e-15 [wedge h<100um, inlet]
+  extreme p cells:
+    p= -2.851e+12 |U|=      0.5 a=0.026 x=  1.663 y= 2.088 z= 1.233 h=  223.71um dTrack= 141.24um dBall=  79.76um vol=1.42e-14 [open, inlet]
+    p= -2.677e+12 |U|=      0.5 a=0.160 x=  1.712 y= 2.089 z= 1.295 h=  217.50um dTrack= 136.95um dBall=  77.88um vol=1.44e-14 [open, inlet]
+    p= -1.464e+12 |U|=      0.5 a=0.450 x=  1.715 y= 2.107 z= 1.293 h=  216.78um dTrack= 154.69um dBall=  59.88um vol=1.39e-14 [open, inlet]
+    p= -1.411e+12 |U|=      0.5 a=0.524 x=  1.666 y= 2.106 z= 1.230 h=  222.96um dTrack= 159.22um dBall=  61.51um vol=1.37e-14 [open, inlet]
+    p= -1.043e+12 |U|=      0.5 a=0.748 x=  1.737 y= 2.086 z= 1.295 h=  212.67um dTrack= 133.77um dBall=  76.32um vol=1.41e-14 [open, inlet]
+    p=  9.894e+12 |U|=      0.5 a=0.139 x=  1.712 y= 2.082 z= 1.233 h=  213.86um dTrack= 134.69um dBall=  76.66um vol=1.37e-14 [open, inlet]
+    p=  4.688e+12 |U|=      0.5 a=0.027 x=  1.687 y= 2.085 z= 1.233 h=  218.75um dTrack= 137.94um dBall=  78.21um vol=1.39e-14 [open, inlet]
+    p=  4.667e+12 |U|=      0.5 a=0.318 x=  1.715 y= 2.099 z= 1.231 h=  213.17um dTrack= 151.97um dBall=  59.13um vol=1.32e-14 [open, inlet]
+    p=  4.466e+12 |U|=      0.5 a=0.061 x=  1.712 y= 2.085 z= 1.264 h=  215.65um dTrack= 135.80um dBall=  77.26um vol=1.41e-14 [open, inlet]
+    p=  3.896e+12 |U|=      0.5 a=0.000 x=  1.710 y= 2.064 z= 1.235 h=  214.38um dTrack= 116.95um dBall=  94.47um vol=1.38e-14 [open, inlet]
+  cells |p|>1e7 Pa: 121655; x 0.754..4.677 mm, y 1.900..2.349, z 0.006..2.603, h 2.0..508.7 um, VOF mean 0.93
+   h    0-5         um: cells   10536  |p| p99    5.4e+07  max   5.44e+07  |U|=0.5 (at limit):   2428  mean VOF 0.988
+   h    5-20        um: cells   33120  |p| p99      1e+08  max    1.1e+08  |U|=0.5 (at limit):  15455  mean VOF 0.957
+   h   20-100       um: cells   88538  |p| p99   4.91e+08  max   1.72e+09  |U|=0.5 (at limit):  26988  mean VOF 0.846
+   h  100-1e+09     um: cells  262114  |p| p99   3.47e+09  max   9.89e+12  |U|=0.5 (at limit):  81061  mean VOF 0.052
+  cells at velocity limit (|U|>=0.4999): 125932  of 395064
