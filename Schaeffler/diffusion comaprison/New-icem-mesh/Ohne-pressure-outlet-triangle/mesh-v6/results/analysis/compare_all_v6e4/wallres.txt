@@ -1,0 +1,55 @@
+﻿wall-cell resolution by region (wetted = a>0.05; unresolved = 0.05<a<0.9; film = a x cell height)
+region                           run   cell h [um] med  wetted unresolved % film in unres. [um] p25/med fast air cells
+centre lane, inlet feed          s2                9.1     315          99%                1.8 /    3.7              0
+centre lane, inlet feed          v6e4             16.0    1271         100%                1.3 /    1.7            287
+inlet side band (track)          s2                8.0    3408          16%                2.6 /    5.5              0
+inlet side band (track)          v6e4             17.6    6148          57%                3.9 /    6.6              0
+inlet wedge / meniscus (track)   s2                3.9    3927           2%                1.7 /    3.2              0
+inlet wedge / meniscus (track)   v6e4              3.5    3350           8%                1.6 /    2.8              0
+contact (track)                  s2                0.5    1296           3%                0.2 /    0.3              0
+contact (track)                  v6e4              0.4    1482           2%                0.1 /    0.2              0
+outlet centre (track)            s2                6.5    3109          81%                1.0 /    1.7              0
+outlet centre (track)            v6e4              6.9    3054          82%                1.0 /    1.8            180
+outlet / side bands (track)      s2                8.0    6544          21%                3.4 /    4.7              0
+outlet / side bands (track)      v6e4             16.0    7305          40%                5.1 /    7.7            302
+ball, inlet wedge                s2                3.8    2745           7%                1.1 /    3.0              0
+ball, inlet wedge                v6e4              3.7    2642          14%                2.6 /    5.3              0
+ball, outlet wedge               s2                6.1    3866          73%                1.2 /    2.2              0
+ball, outlet wedge               v6e4              5.6    3402          73%                1.0 /    1.9            252
+ball flank, inlet side           s2                8.0    5908           6%                4.5 /    7.0              0
+ball flank, inlet side           v6e4             12.2    5010          19%                9.1 /   11.6              0
+ball flank, outlet side          s2                8.0    6102           9%                4.8 /    6.8              0
+ball flank, outlet side          v6e4             12.2    5074          22%                7.2 /   10.4            145
+
+bins (0.5 mm in x, 0.25 mm in z) where >=50% of v6 wetted wall cells are unresolved, sorted by count
+surface       x [mm]      z [mm] v6 unres % v6 cell h S2 unres % S2 cell h
+ball     4.0..  4.5 0.00..0.25        92%      2.5u        95%      2.6u
+track    4.0..  4.5 0.00..0.25        92%      2.4u        96%      2.7u
+track    4.5..  5.0 0.25..0.50       100%      6.6u        92%      7.4u
+ball     4.5..  5.0 0.25..0.50       100%      7.0u        86%      7.4u
+track    4.5..  5.0 0.00..0.25       100%      6.4u       100%      6.9u
+ball     4.5..  5.0 0.00..0.25        98%      6.8u       100%      6.8u
+ball     4.0..  4.5 0.25..0.50        78%      2.7u        77%      3.0u
+track    4.0..  4.5 0.25..0.50        76%      2.6u        78%      3.0u
+ball     4.5..  5.0 0.50..0.75        89%      7.4u        98%      8.1u
+track    5.0..  5.5 0.50..0.75       100%     13.3u       100%     13.9u
+track    4.5..  5.0 0.50..0.75        91%      7.0u        98%      8.2u
+ball     5.0..  5.5 0.50..0.75       100%     13.5u       100%     13.9u
+track    5.0..  5.5 0.25..0.50       100%     12.8u       100%     13.1u
+ball     5.0..  5.5 0.25..0.50       100%     13.0u        98%     13.1u
+track    2.0..  2.5 0.25..0.50        81%      7.6u        21%      8.3u
+track    1.0..  1.5 0.00..0.25       100%     15.5u        97%      8.0u
+ball     5.0..  5.5 0.75..1.00        88%     14.3u        85%     14.2u
+ball     5.0..  5.5 0.00..0.25       100%     12.9u       100%     12.3u
+track    5.0..  5.5 0.75..1.00        83%     13.9u        86%     14.2u
+track    5.0..  5.5 0.00..0.25       100%     12.6u       100%     12.4u
+track    5.5..  6.0 0.00..0.25       100%     16.0u        98%      8.0u
+track    5.5..  6.0 0.50..0.75       100%     16.7u       100%      8.0u
+ball     5.5..  6.0 0.00..0.25       100%     17.1u       100%      8.0u
+track    5.5..  6.0 0.25..0.50       100%     16.3u        94%      8.0u
+ball     5.5..  6.0 0.50..0.75       100%     17.5u       100%      8.0u
+track    1.0..  1.5 0.25..0.50       100%     15.7u       nan%      8.0u
+track    5.5..  6.0 0.75..1.00       100%     17.3u        92%      8.0u
+ball     5.5..  6.0 0.25..0.50       100%     17.2u        79%      8.0u
+track    2.0..  2.5 0.00..0.25       100%      7.4u        69%      7.7u
+track    2.0..  2.5 0.50..0.75        50%      8.1u        12%      9.0u
