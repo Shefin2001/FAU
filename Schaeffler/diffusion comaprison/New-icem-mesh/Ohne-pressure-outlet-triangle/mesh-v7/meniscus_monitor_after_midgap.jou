@@ -1,0 +1,31 @@
+; meniscus_monitor_after_midgap.jou  - run AFTER you made the surface "midgap" by hand in the GUI:
+;   Results > Surface > Create > Iso-Surface
+;     Surface of Constant: Custom Field Functions... > s-gap (or s_gap - either is fine, same formula)
+;     Compute, Iso-Values: 0.5, From Zones: the fluid zone, New Surface Name: midgap  > Create
+; This file then builds the strip, the air clips, the reports, meniscus.out and the plot. Run it once.
+
+/define/units length m
+; ---- B3. centre strip in front of the contact: x 0 ... 3.54 mm, z 0 ... 0.05 mm
+/surface/iso-clip x-coordinate midgap-x midgap 0 0.00354
+/surface/iso-clip z-coordinate midgap-inlet midgap-x 0 0.00005
+
+; ---- B4. air parts of the strip (oil fraction below 0.5 / below 0.99)
+/surface/iso-clip oil-vof midgap-air50 midgap-inlet 0 0.5
+/surface/iso-clip oil-vof midgap-air99 midgap-inlet 0 0.99
+
+; ---- B5. reports
+;   rep-xmen50 / rep-xmen99 : x of the most downstream air point on the strip  ->  m = 0.00354 - value
+;                             (sensitive to any air streak inside the gap: then it jumps towards 0.00354)
+;   rep-menfill             : oil-filled area of the strip [m^2]  ->  m = value / 5e-05
+;                             (fill length; ignores isolated air streaks - use this one for v6/v7)
+/solve/report-definitions/add rep-xmen50 surface-facetmax field x-coordinate surface-names midgap-air50 () quit
+/solve/report-definitions/add rep-xmen99 surface-facetmax field x-coordinate surface-names midgap-air99 () quit
+/solve/report-definitions/add rep-menfill surface-integral field oil-vof surface-names midgap-inlet () quit
+/solve/report-definitions/add oil-volume-men volume-integral field oil-vof zone-names fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1 () quit
+
+; ---- B6. write every time step to meniscus.out, plus a live plot
+/solve/report-files/add meniscus-file report-defs rep-xmen50 rep-xmen99 rep-menfill oil-volume-men () file-name "meniscus.out" frequency 1 frequency-of time-step quit
+/solve/report-plots/add meniscus-plot report-defs rep-menfill () quit
+
+; ---- B7. keep everything in the case (uncomment to save)
+; /file/write-case mesh-v7_with_meniscus_monitor.cas.h5
