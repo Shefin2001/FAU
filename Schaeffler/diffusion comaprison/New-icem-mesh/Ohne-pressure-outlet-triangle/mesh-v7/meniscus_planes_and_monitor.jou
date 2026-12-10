@@ -17,6 +17,8 @@
 /define/units length m
 
 ; =====================================================================================
+; NOTE: if the case already has these planes (every mesh-v6 case does), Fluent stops at plane-22 with
+;       "Surface/group with same name already exists". Then run meniscus_monitor_only.jou instead.
 ; PART A - Sim2 check planes (positions read from Mesh-Interface-created-6.cas.h5)
 ;   xy-plane = constant z (cut parallel to the symmetry plane: side view of the oil)
 ;   zx-plane = constant y (cut parallel to the track: top view at a given height)
