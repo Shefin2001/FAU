@@ -1,0 +1,82 @@
+; meniscus_planes_and_monitor.jou  (Fluent TUI journal)
+; Rebuilds in a new case (mesh-v7, or any ohne-pressure-outlet-triangle case):
+;   PART A  the 18 check planes of the success simulation (Sim2), same names, same positions
+;   PART B  the automatic meniscus-distance monitor (midgap strip, written every time step)
+;
+; Names below are taken from the mesh-v6 case (Mesh5-3.cas.h5); v7 is exported the same way:
+;   fluid zone : fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1
+;   oil field  : oil-vof
+; If your v7 case shows other names (Setup > Cell Zone Conditions; or type /surface/iso-clip then ? ),
+; replace them with Ctrl+H before running.
+;
+; HOW TO RUN: read case + data (or initialise first: iso-clips on oil-vof need a solution),
+;             then File > Read > Journal... and pick this file. Read the console; if a line is rejected,
+;             copy the message - everything above it has already been created.
+; Lengths are in metres (first line). The solver is not affected by the display unit.
+
+/define/units length m
+
+; =====================================================================================
+; PART A - Sim2 check planes (positions read from Mesh-Interface-created-6.cas.h5)
+;   xy-plane = constant z (cut parallel to the symmetry plane: side view of the oil)
+;   zx-plane = constant y (cut parallel to the track: top view at a given height)
+;   yz-plane = constant x (cut across the rolling direction)
+; =====================================================================================
+; -- constant z (side views; the first three sit on the centre lane, z < 0.2 mm)
+/surface/plane-surface plane-22                 xy-plane 8.0492864e-05
+/surface/plane-surface diffusion-check-xy-plane xy-plane 0.00015555897
+/surface/plane-surface plane-28                 xy-plane 0.00017205859
+/surface/plane-surface plane-17                 xy-plane 0.00081823673
+/surface/plane-surface plane-27                 xy-plane 0.0011607932
+/surface/plane-surface xy-plane                 xy-plane 0.001396916
+/surface/plane-surface plane-26                 xy-plane 0.0018011783
+/surface/plane-surface plane-15                 xy-plane 0.0020080972
+/surface/plane-surface plane-25                 xy-plane 0.0023295868
+; -- constant y (top views at heights above the track, track bottom y = 1.9 mm)
+/surface/plane-surface plane-21                 zx-plane 0.0019008393
+/surface/plane-surface plane-23                 zx-plane 0.0019793098
+/surface/plane-surface plane-31                 zx-plane 0.0019946082
+/surface/plane-surface diffusion-check-zx       zx-plane 0.002032323
+/surface/plane-surface plane-24                 zx-plane 0.0020895454
+; -- constant x (cuts across the track; contact at x = 3.54 mm)
+/surface/plane-surface diffusion-check-plane    yz-plane 0.0016614688
+/surface/plane-surface yz-plane                 yz-plane 0.0036977604
+/surface/plane-surface plane-29                 yz-plane 0.0046082931
+/surface/plane-surface plane-30                 yz-plane 0.0060359421
+
+; =====================================================================================
+; PART B - automatic meniscus distance  m = 3.54 mm - x_meniscus
+; =====================================================================================
+; ---- B1. relative gap height s_gap (0 on the track, 1 on the ball)
+;      exact CAD: groove radius 16.2 mm at z = 0 (track bottom y = 1.9 mm), ball R 9.525 mm, centre (3.54, 11.427, 0) mm
+/define/custom-field-functions/define "y_track" "0.0019 + z_coordinate ^ 2 / 0.0324"
+/define/custom-field-functions/define "y_ball" "0.011427 - sqrt(abs(0.000090725625 - (x_coordinate - 0.00354) ^ 2 - z_coordinate ^ 2))"
+/define/custom-field-functions/define "s_gap" "(y_coordinate - (0.0019 + z_coordinate ^ 2 / 0.0324)) / ((0.011427 - sqrt(abs(0.000090725625 - (x_coordinate - 0.00354) ^ 2 - z_coordinate ^ 2))) - (0.0019 + z_coordinate ^ 2 / 0.0324))"
+
+; ---- B2. surface half-way between track and ball
+/surface/iso-surface s-gap midgap () fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1 () 0.5 ()
+
+; ---- B3. centre strip in front of the contact: x 0 ... 3.54 mm, z 0 ... 0.05 mm
+/surface/iso-clip x-coordinate midgap-x midgap 0 0.00354
+/surface/iso-clip z-coordinate midgap-inlet midgap-x 0 0.00005
+
+; ---- B4. air parts of the strip (oil fraction below 0.5 / below 0.99)
+/surface/iso-clip oil-vof midgap-air50 midgap-inlet 0 0.5
+/surface/iso-clip oil-vof midgap-air99 midgap-inlet 0 0.99
+
+; ---- B5. reports
+;   rep-xmen50 / rep-xmen99 : x of the most downstream air point on the strip  ->  m = 0.00354 - value
+;                             (sensitive to any air streak inside the gap: then it jumps towards 0.00354)
+;   rep-menfill             : oil-filled area of the strip [m^2]  ->  m = value / 5e-05
+;                             (fill length; ignores isolated air streaks - use this one for v6/v7)
+/solve/report-definitions/add rep-xmen50 surface-facetmax field x-coordinate surface-names midgap-air50 () quit
+/solve/report-definitions/add rep-xmen99 surface-facetmax field x-coordinate surface-names midgap-air99 () quit
+/solve/report-definitions/add rep-menfill surface-integral field oil-vof surface-names midgap-inlet () quit
+/solve/report-definitions/add oil-volume-men volume-integral field oil-vof zone-names fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1 () quit
+
+; ---- B6. write every time step to meniscus.out, plus a live plot
+/solve/report-files/add meniscus-file report-defs rep-xmen50 rep-xmen99 rep-menfill oil-volume-men () file-name "meniscus.out" frequency 1 frequency-of time-step quit
+/solve/report-plots/add meniscus-plot report-defs rep-menfill () quit
+
+; ---- B7. keep everything in the case (uncomment to save)
+; /file/write-case mesh-v7_with_meniscus_monitor.cas.h5
