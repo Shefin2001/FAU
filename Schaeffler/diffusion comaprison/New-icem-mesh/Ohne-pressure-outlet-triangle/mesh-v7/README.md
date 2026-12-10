@@ -18,15 +18,23 @@ Blocking, vertices, associations, geometry, every in-plane edge and every node c
 | First cell, side columns z = 3.8 / 4 | v4 laws (18–26 µm on the outer flank) | min(v4 rule, **8 µm**) |
 | Layers across the gap | 12 (7 below the SHEET, 5 above) | 12, unchanged |
 
-Inside the box (x 1.6–5.5, z 0–1.8), gap/12 is already below 8 µm, so **the contact and the meniscus cells don't change**.
+**Side effect inside the box (corrected 2026-12-10).** ICEM fills a block by blending the spacings of its edges. The block x 1.54–2.94 (inlet wedge and meniscus) has one edge column at x = 1.54, and that column now carries 8 µm instead of 14–17 µm. So the wall cells there also get **about 2× thinner** than in v6 and Sim2. The contact core (x 2.94–3.54) does not change.
 
-### Resulting first-cell height (emulated; median, µm)
-| Zone | mesh-v6 track / ball | **mesh-v7 track / ball** | Simulation 2 |
+### Resulting first-cell height on the track (median, µm; ball within ±1 µm of these)
+Sim2 and v6 values are measured from their Fluent cases; the v7 values come from the emulator. The emulator reproduces v6's Fluent values to within about 0.5 µm.
+
+| Zone (z < 1.8 unless stated) | Simulation 2 | mesh-v6 | **mesh-v7** |
 |---|---|---|---|
-| Inlet side, x < 1.6, z < 1.8 | 16–19 / 16–18 | **7–8 / 7–8** | 8 |
-| Outer flank z 1.8–2.5 (ball fingers) | 10 / 11–25 | **6 / 6–8** | 8 |
-| Outer flank z 2.5–3.8 | 13–20 / 22–44 | **5–7 / 7** (beside the contact) | 8 |
-| Track, everywhere outside the box | 18.8 (max 24) | **7.5 (max 11)** | 8 |
+| Inlet, x < 0.5 | 8 | 16–20 | **6.6–8** ✓ |
+| Centre-lane feed, x 0.5–1.54 | 8 | 15–16 | **6.1–6.4** ✓ |
+| Box edge, x 1.54–2.0 | 12.5–14.6 | 13.6–14.9 | 6.2–6.6 (2× finer) |
+| x 2.0–2.4 | 8.1–10.3 | 7.9–9.2 | 3.4–4.1 (2× finer) |
+| Meniscus, x 2.4–2.94 | 3.6–5.6 | 3.4–4.8 | 1.7–2.5 (2× finer) |
+| Contact, x 2.94–3.54 | 0.6–2.1 | 0.4–1.6 | 0.4–1.6, unchanged |
+| Flank z 1.8–2.5 (ball fingers), x 1.54–3.54 | 6.3–8 | 7.5–16.7 | **4.8–6.7** ✓ |
+| Outer flank z 2.5–3.8 | 8 | 15–23 | **5.5–10** ✓ |
+
+**Why the box side effect was kept.** The alternative `design_v9b_alt.py` (emulated, not packaged) keeps all 93,990 box cells identical to v6. But it leaves the centre-lane feed at x 0.5–1.54 at 12–13 µm, and the flank at x 1.54–2.4 at 10–14 µm. Those are exactly the zones where v6 lost its oil. A thinner wall cell in the meniscus wedge holds the films better and keeps the aspect ratio ≤ 15 there. The price is that a v7 result can't be credited to the outside zones alone.
 
 - **Exception:** 248 ball cells (583 in v6) stay at 14–73 µm, all at x < 1.5, z > 2.5, y = 2.8–3.7 mm, on the upper ball, at least 0.8 mm above the track.
 - **This part of the ball stays dry:** 0 % of its wall cells carry oil in Simulation 2 at 1.0 s, and 1.5 % (max α 0.47) in v6 at 0.96 s. The flank below is 85–89 % wetted. So those cells don't matter.
