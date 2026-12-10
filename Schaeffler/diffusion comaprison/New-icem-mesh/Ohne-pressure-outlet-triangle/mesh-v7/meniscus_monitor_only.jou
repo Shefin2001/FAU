@@ -12,9 +12,7 @@
 ; =====================================================================================
 ; ---- B1. relative gap height s_gap (0 on the track, 1 on the ball)
 ;      exact CAD: groove radius 16.2 mm at z = 0 (track bottom y = 1.9 mm), ball R 9.525 mm, centre (3.54, 11.427, 0) mm
-/define/custom-field-functions/define "y_track" "0.0019 + z_coordinate ^ 2 / 0.0324"
-/define/custom-field-functions/define "y_ball" "0.011427 - sqrt(abs(0.000090725625 - (x_coordinate - 0.00354) ^ 2 - z_coordinate ^ 2))"
-/define/custom-field-functions/define "s_gap" "(y_coordinate - (0.0019 + z_coordinate ^ 2 / 0.0324)) / ((0.011427 - sqrt(abs(0.000090725625 - (x_coordinate - 0.00354) ^ 2 - z_coordinate ^ 2))) - (0.0019 + z_coordinate ^ 2 / 0.0324))"
+/define/custom-field-functions/define "s-gap" "(y_coordinate - (0.0019 + z_coordinate ^ 2 / 0.0324)) / ((0.011427 - sqrt(abs(0.000090725625 - (x_coordinate - 0.00354) ^ 2 - z_coordinate ^ 2))) - (0.0019 + z_coordinate ^ 2 / 0.0324))"
 
 ; ---- B2. surface half-way between track and ball
 /surface/iso-surface s-gap midgap () fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1 () 0.5 ()
