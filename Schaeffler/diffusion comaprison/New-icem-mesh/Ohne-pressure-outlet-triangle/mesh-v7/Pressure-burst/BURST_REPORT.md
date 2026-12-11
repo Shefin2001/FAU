@@ -92,3 +92,35 @@
 - CFD-Online 198842, implicit VOF diverging in pressure correction with second-order time (a user report, no resolution seen): https://www.cfd-online.com/Forums/fluent/198842-vof-implicit-formulation-divergence-issue.html
 - Ansys forum, capillary-dominated case needing dt 1e-7 in 3D (surface tension makes the system stiff): https://innovationspace.ansys.com/forum/?p=249127
 - Capillary time-step constraint and implicit surface tension (Brackbill limit): https://ar5iv.labs.arxiv.org/html/2203.01963
+
+## 6. Has anyone else had this problem? (web search, 2026-12-11)
+**No exact match was found.** No public report describes a Fluent implicit-VOF run that blows up suddenly, with no warning, inside a lubricant film or rolling-contact inlet. These are the closest reports, and what was said about them:
+
+- **Ansys forum, "Suddenly divergence in transient simulation with VOF" (2024):**
+  - Ran fine at first, then the residuals rose and the run diverged after about 100 s.
+  - "Turbulent viscosity limited" messages appeared first, the same kind of limiter warning as our velocity limit.
+  - Ansys moderator: under-resolved interfaces "may cause stability issues", and rapid flow changes "may require smaller time steps".
+  - No working fix was reported.
+  - https://innovationspace.ansys.com/forum/forums/topic/suddenly-divergence-in-transient-simulation-with-vof/
+- **CFD-Online, "courant number in vof":**
+  - Divergence with a fixed step, even though the Courant number was below 1 at the start.
+  - Advice: use adaptive time stepping with a global Courant number of about 1.
+  - https://www.cfd-online.com/Forums/fluent/125887-courant-number-vof.html
+- **CFD-Online 198842:** with implicit VOF, second-order time diverged in pressure correction while first-order ran. This is the closest match to our pattern, but the thread's answers could not be read.
+  - https://www.cfd-online.com/Forums/fluent/198842-vof-implicit-formulation-divergence-issue.html
+- **CFD-Online, "Explicit vs Implicit VOF":**
+  - Second-order time exists in Fluent only for implicit VOF.
+  - One user: with a good mesh and a small time step, first order is as accurate as second order.
+  - https://www.cfd-online.com/Forums/fluent/115272-explicit-vs-implicit-vof-fluent.html
+- **Ansys forum, capillary-dominated case:** dt had to be cut to 1e-7 s in 3D, because "surface tension dominates" and makes the system stiff.
+  - https://innovationspace.ansys.com/forum/?p=249127
+- **Ansys theory guide:** the CSF/CSS surface-tension models produce parasitic currents because pressure gradient and surface force do not balance. That matches our fast air cells.
+  - https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/flu_th/flu_th_vof_surf_tens.html
+- **Ansys solver docs:** PISO skewness–neighbour coupling is "less robust"; if unstable, disable it and lower relaxation. This is test B2.
+  - https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/flu_ug/flu_ug_sec_uns_solve_pvel_1.html
+- **Rolling-contact (EHL) VOF work:**
+  - Fischer (RWTH) and the grease-starvation CFD thesis used **OpenFOAM** (geometric VOF), not Fluent.
+  - The thesis PDF could not be read online (empty page), so it is unknown whether they report blow-ups.
+  - https://publications.rwth-aachen.de/record/954341
+
+**What the reported fixes have in common:** a smaller or adaptive time step, lower relaxation, more robust PISO settings, and first-order time. Nobody reports a mesh "sheet" or a blocking artefact as the cause.
