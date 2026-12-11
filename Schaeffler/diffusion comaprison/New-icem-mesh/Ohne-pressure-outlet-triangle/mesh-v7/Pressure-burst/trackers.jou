@@ -1,51 +1,46 @@
-; trackers.jou  [OPUS 2026-12-11]  per-time-step trackers that pin down WHEN, WHERE and WHAT goes first.
-; Use: read case + MESH-6-2-0.410000.dat.h5, run this file, then iterate (bisect_burst.jou Part 1 or an A/B block).
-; All lines are untested on 25.2. Named expressions are checked as you type them in the GUI:
-;   Parameters & Customization > Expressions > New  (paste the text after the name). Reports: Report Definitions > New > Expression.
-; Zone name below = your single fluid zone.
+/file/set-tui-version "25.2"
+; trackers.jou  [OPUS 2026-12-11]  burst trackers, rebuilt on the syntax your recording proves:
+;   /define/custom-field-functions/define "name" "formula"   with field names like x_coordinate.
+; Use: read case + MESH-6-2-0.410000.dat.h5, read this file (File > Read > Journal), then do PART B in the GUI.
+; If a line is rejected because of a field name: open Parameters & Customization > Custom Field Functions,
+; pick the field from the list (e.g. Pressure... > Static Pressure) and note the name it inserts.
+; Masks use  (1 + s/abs(s))/2  = 1 where s > 0, 0 where s < 0  (no IF needed).
 
-; ===== T1  global health (every step) =========================================================================
-/solve/report-definitions/add t-pmax volume-max field pressure zone-names fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1 () quit
-/solve/report-definitions/add t-pmin volume-min field pressure zone-names fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1 () quit
-/solve/report-definitions/add t-umax volume-max field velocity-magnitude zone-names fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1 () quit
-/solve/report-definitions/add t-oilvol volume-integral field oil-vof zone-names fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1 () quit
-/solve/report-definitions/add t-oilmin volume-min field oil-vof zone-names fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1 () quit
-/solve/report-definitions/add t-oilmax volume-max field oil-vof zone-names fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1 () quit
+; ===== PART A: custom fields ==================================================================================
+; --- WHERE: |p|^4-weighted hot-spot centre.  x_hot = Int(px4)/Int(p4)  (ratio done offline by trackers_read.py)
+/define/custom-field-functions/define "p4" "(abs(pressure) / 1e5) ^ 4"
+/define/custom-field-functions/define "px4" "x_coordinate * (abs(pressure) / 1e5) ^ 4"
+/define/custom-field-functions/define "py4" "y_coordinate * (abs(pressure) / 1e5) ^ 4"
+/define/custom-field-functions/define "pz4" "z_coordinate * (abs(pressure) / 1e5) ^ 4"
+; --- HOW BIG: 1 in cells with |p| > 1e6 Pa  -> volume integral = hot volume
+/define/custom-field-functions/define "hot" "(1 + (abs(pressure) - 1e6) / abs(abs(pressure) - 1e6)) / 2"
+; --- WHICH SITE: 1 inside a 0.2 mm sphere, times |p| or |U|
+;  A v7 origin (2.31, 1.96, 0.80) mm | B v6 origin (1.70, 2.09, 1.26) | C fast air (5.20, 1.96, 0.13) | D tension (3.64, 1.90, 0.006)
+/define/custom-field-functions/define "pa" "abs(pressure) * (1 + (0.0002 - sqrt((x_coordinate - 0.00231) ^ 2 + (y_coordinate - 0.00196) ^ 2 + (z_coordinate - 0.0008) ^ 2)) / abs(0.0002 - sqrt((x_coordinate - 0.00231) ^ 2 + (y_coordinate - 0.00196) ^ 2 + (z_coordinate - 0.0008) ^ 2))) / 2"
+/define/custom-field-functions/define "pb" "abs(pressure) * (1 + (0.0002 - sqrt((x_coordinate - 0.0017) ^ 2 + (y_coordinate - 0.00209) ^ 2 + (z_coordinate - 0.00126) ^ 2)) / abs(0.0002 - sqrt((x_coordinate - 0.0017) ^ 2 + (y_coordinate - 0.00209) ^ 2 + (z_coordinate - 0.00126) ^ 2))) / 2"
+/define/custom-field-functions/define "pc" "abs(pressure) * (1 + (0.0002 - sqrt((x_coordinate - 0.0052) ^ 2 + (y_coordinate - 0.00196) ^ 2 + (z_coordinate - 0.00013) ^ 2)) / abs(0.0002 - sqrt((x_coordinate - 0.0052) ^ 2 + (y_coordinate - 0.00196) ^ 2 + (z_coordinate - 0.00013) ^ 2))) / 2"
+/define/custom-field-functions/define "pd" "abs(pressure) * (1 + (0.0002 - sqrt((x_coordinate - 0.00364) ^ 2 + (y_coordinate - 0.0019) ^ 2 + (z_coordinate - 0.000006) ^ 2)) / abs(0.0002 - sqrt((x_coordinate - 0.00364) ^ 2 + (y_coordinate - 0.0019) ^ 2 + (z_coordinate - 0.000006) ^ 2))) / 2"
+/define/custom-field-functions/define "ua" "velocity_magnitude * (1 + (0.0002 - sqrt((x_coordinate - 0.00231) ^ 2 + (y_coordinate - 0.00196) ^ 2 + (z_coordinate - 0.0008) ^ 2)) / abs(0.0002 - sqrt((x_coordinate - 0.00231) ^ 2 + (y_coordinate - 0.00196) ^ 2 + (z_coordinate - 0.0008) ^ 2))) / 2"
+/define/custom-field-functions/define "uc" "velocity_magnitude * (1 + (0.0002 - sqrt((x_coordinate - 0.0052) ^ 2 + (y_coordinate - 0.00196) ^ 2 + (z_coordinate - 0.00013) ^ 2)) / abs(0.0002 - sqrt((x_coordinate - 0.0052) ^ 2 + (y_coordinate - 0.00196) ^ 2 + (z_coordinate - 0.00013) ^ 2))) / 2"
 
-; ===== T2  WHERE: centre of the pressure hot spot (|p|^4-weighted) and its size =================================
-; In a healthy field these sit at the contact; the step they jump away is the onset, and x/y/z name the culprit.
-/define/named-expressions/add w_hot definition "(abs(StaticPressure)/1[Pa])^4" quit
-/define/named-expressions/add x_hot definition "Integral(x*w_hot, ['fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1'])/Integral(w_hot, ['fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1'])" quit
-/define/named-expressions/add y_hot definition "Integral(y*w_hot, ['fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1'])/Integral(w_hot, ['fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1'])" quit
-/define/named-expressions/add z_hot definition "Integral(z*w_hot, ['fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1'])/Integral(w_hot, ['fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1'])" quit
-/define/named-expressions/add vol_hot definition "Integral(IF(abs(StaticPressure) > 1e6[Pa], 1, 0), ['fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1'])" quit
-/solve/report-definitions/add t-xhot single-val-expression define "x_hot" quit
-/solve/report-definitions/add t-yhot single-val-expression define "y_hot" quit
-/solve/report-definitions/add t-zhot single-val-expression define "z_hot" quit
-/solve/report-definitions/add t-volhot single-val-expression define "vol_hot" quit
+; ===== PART B: report definitions (GUI, the way you made rep-menfill) =========================================
+; Solution > Report Definitions > right-click > New > Volume Report > ...   Cell Zones: the fluid zone.
+; Tick "Report File" in each panel (makes <name>-rfile), Field = Custom Field Functions... > <name> or the standard field.
+;   name        type             field
+;   t-pmax      Maximum          Pressure > Static Pressure
+;   t-pmin      Minimum          Pressure > Static Pressure
+;   t-umax      Maximum          Velocity > Velocity Magnitude
+;   t-oilvol    Volume Integral  Phases > Volume fraction, Phase = oil
+;   t-oilmin    Minimum          Phases > Volume fraction, Phase = oil
+;   t-oilmax    Maximum          Phases > Volume fraction, Phase = oil
+;   t-p4 t-px4 t-py4 t-pz4       Volume Integral   CFF p4, px4, py4, pz4
+;   t-hot       Volume Integral  CFF hot
+;   t-pa t-pb t-pc t-pd t-ua t-uc   Maximum       CFF pa, pb, pc, pd, ua, uc
+; Then ONE report file with all of them: Monitors > Report Files > New, add all t-*, file name .\\bisect\\trackers.out,
+; Record after every: Time Step. (Delete the single <name>-rfile files if Fluent made them, or keep them.)
+; Optional plot: Monitors > Report Plots > New: t-pa t-pb t-pc t-pd, x-axis Time Step.
 
-; ===== T3  LOCAL probes: max |p| and max |U| inside 0.2 mm spheres at the 4 suspect sites ========================
-;  A  v7 origin           (2.31, 1.96, 0.80) mm   inlet wedge, oil -> air at the burst
-;  B  v6 origin           (1.70, 2.09, 1.26) mm   inlet wedge, v6 burst at 0.98 s
-;  C  fast-air cells      (5.20, 1.96, 0.13) mm   outlet, cells at the 0.5 m/s velocity limit, Co ~5
-;  D  liquid in tension   (3.64, 1.90, 0.006) mm  contact exit, p = -1.11e5 Pa gauge
-; Whichever site's value rises first (and from which quantity, p or U) is the culprit.
-/define/named-expressions/add in_a definition "IF(sqrt((x-2.31[mm])^2+(y-1.96[mm])^2+(z-0.80[mm])^2) < 0.2[mm], 1, 0)" quit
-/define/named-expressions/add in_b definition "IF(sqrt((x-1.70[mm])^2+(y-2.09[mm])^2+(z-1.26[mm])^2) < 0.2[mm], 1, 0)" quit
-/define/named-expressions/add in_c definition "IF(sqrt((x-5.20[mm])^2+(y-1.96[mm])^2+(z-0.13[mm])^2) < 0.2[mm], 1, 0)" quit
-/define/named-expressions/add in_d definition "IF(sqrt((x-3.64[mm])^2+(y-1.90[mm])^2+(z-0.006[mm])^2) < 0.2[mm], 1, 0)" quit
-/solve/report-definitions/add t-pA single-val-expression define "Maximum(abs(StaticPressure)*in_a, ['fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1'])" quit
-/solve/report-definitions/add t-pB single-val-expression define "Maximum(abs(StaticPressure)*in_b, ['fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1'])" quit
-/solve/report-definitions/add t-pC single-val-expression define "Maximum(abs(StaticPressure)*in_c, ['fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1'])" quit
-/solve/report-definitions/add t-pD single-val-expression define "Maximum(abs(StaticPressure)*in_d, ['fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1'])" quit
-/solve/report-definitions/add t-uA single-val-expression define "Maximum(mag(Velocity)*in_a, ['fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1'])" quit
-/solve/report-definitions/add t-uC single-val-expression define "Maximum(mag(Velocity)*in_c, ['fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1'])" quit
-
-; ===== one file, one line per time step ==========================================================================
-/solve/report-files/add trackers-file report-defs t-pmax t-pmin t-umax t-oilvol t-oilmin t-oilmax t-xhot t-yhot t-zhot t-volhot t-pA t-pB t-pC t-pD t-uA t-uC () file-name "bisect/trackers.out" frequency 1 frequency-of time-step quit
-/solve/report-plots/add trackers-plot report-defs t-pA t-pB t-pC t-pD () frequency-of time-step quit
-
-; ===== T4  solver-side evidence (no setup needed, keep the transcript running) ====================================
-;  - iterations used per time step: a step that hits the max-iteration cap right before the burst = coupling failure
-;  - which residual jumps first (continuity vs x/y/z-velocity vs vf-oil) = which equation breaks first
-;  - the "velocity limited in N cells" line per step = how many cells the limiter is holding down
+; ===== PART C: solver-side evidence (no setup; keep the transcript of bisect_burst.jou running) ==================
+;  - iterations used per time step (hitting the cap right before the burst = pressure-velocity coupling failure)
+;  - which residual jumps first: continuity / velocity / vf-oil
+;  - "velocity limited in N cells" per step

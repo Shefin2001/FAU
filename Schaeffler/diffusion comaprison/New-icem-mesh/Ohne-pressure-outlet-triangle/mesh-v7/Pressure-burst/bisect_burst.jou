@@ -1,3 +1,4 @@
+/file/set-tui-version "25.2"
 ; bisect_burst.jou  [OPUS 2026-12-11]  catch the first bad time step of the mesh-v7 burst (0.41 -> 0.42 s)
 ; Start Fluent 25.2 (3d, double precision, same core count as the original run) IN THIS FOLDER (Pressure-burst).
 ; Make an empty sub-folder  bisect  here first.  Nothing in the case settings is changed by Part 1/2.
@@ -7,12 +8,12 @@
 /file/read-case "MESH-6-2.cas.h5"
 /file/read-data "MESH-6-2-0.410000.dat.h5"
 
-; ---- per-time-step monitors (written to bisect/burst_monitor.out, one line per time step)
-/solve/report-definitions/add rep-pmax volume-max field pressure zone-names fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1 () quit
-/solve/report-definitions/add rep-pmin volume-min field pressure zone-names fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1 () quit
-/solve/report-definitions/add rep-umax volume-max field velocity-magnitude zone-names fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1 () quit
-/solve/report-definitions/add rep-oil volume-integral field oil-vof zone-names fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1 () quit
-/solve/report-files/add burst-file report-defs rep-pmax rep-pmin rep-umax rep-oil () file-name "bisect/burst_monitor.out" frequency 1 frequency-of time-step quit
+; ---- per-time-step monitors: read trackers.jou now (File > Read > Journal) and do its PART B in the GUI
+; (replaced by trackers.jou) /solve/report-definitions/add rep-pmax volume-max field pressure zone-names fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1 () quit
+; (replaced by trackers.jou) /solve/report-definitions/add rep-pmin volume-min field pressure zone-names fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1 () quit
+; (replaced by trackers.jou) /solve/report-definitions/add rep-umax volume-max field velocity-magnitude zone-names fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1 () quit
+; (replaced by trackers.jou) /solve/report-definitions/add rep-oil volume-integral field oil-vof zone-names fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1 () quit
+; (replaced by trackers.jou) /solve/report-files/add burst-file report-defs rep-pmax rep-pmin rep-umax rep-oil () file-name "bisect/burst_monitor.out" frequency 1 frequency-of time-step quit
 ;   GUI fallback: Solution > Report Definitions > New > Volume Report > Maximum/Minimum/Volume Integral, tick "Report File".
 ;   If 'oil-vof' is not accepted, use the field name the oil volume fraction has in the field list (Phases... > oil).
 
