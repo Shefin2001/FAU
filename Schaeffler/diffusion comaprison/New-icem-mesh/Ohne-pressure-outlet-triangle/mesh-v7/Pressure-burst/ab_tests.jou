@@ -1,0 +1,32 @@
+; ab_tests.jou  [OPUS 2026-12-11]  restarts from 0.41 s with ONE change each, to 0.45 s (400 steps)
+; Run Part 1 of bisect_burst.jou first (B0 = baseline; that tells us if the burst reproduces at all).
+; For each test: fresh Fluent session in this folder, sub-folder ab/ must exist, paste ONE block.
+; A test "removes the burst" only if B0 reproduced it. Keep core count and max-iter/time step as in the original.
+; TUI lines marked (*) are not verified on 25.2 - GUI path given next to them.
+
+; ---------- B1: first-order implicit time (Sim2, v4e4 and your own ICEM run all used this)
+/file/read-case "MESH-6-2.cas.h5"
+/file/read-data "MESH-6-2-0.410000.dat.h5"
+/define/models/unsteady-1st-order? yes
+; (*) GUI: Solution > Methods > Transient Formulation = First Order Implicit
+/file/auto-save/root-name "ab/B1"
+/file/auto-save/data-frequency 100
+/solve/dual-time-iterate 400 20
+
+; ---------- B2: PISO neighbour correction 1 -> 3, skewness correction 1 (your own ICEM run used 3)
+; GUI: Solution > Methods > PISO: Skewness-Neighbor Coupling OFF, Skewness Correction 1, Neighbor Correction 3
+; then: read case/data as above, auto-save root "ab/B2", /solve/dual-time-iterate 400 20
+
+; ---------- B3: under-relaxation 0.5 on pressure, momentum, VOF (planned v7 setting)
+/file/read-case "MESH-6-2.cas.h5"
+/file/read-data "MESH-6-2-0.410000.dat.h5"
+/solve/set/under-relaxation/pressure 0.5
+/solve/set/under-relaxation/mom 0.5
+/solve/set/under-relaxation/mp 0.5
+; (*) GUI: Solution > Controls > Under-Relaxation Factors
+/file/auto-save/root-name "ab/B3"
+/file/auto-save/data-frequency 100
+/solve/dual-time-iterate 400 20
+
+; ---------- B4 (only if B1-B3 do not settle it): Green-Gauss Node Based gradient, as Sim2
+; GUI: Solution > Methods > Spatial Discretization > Gradient = Green-Gauss Node Based

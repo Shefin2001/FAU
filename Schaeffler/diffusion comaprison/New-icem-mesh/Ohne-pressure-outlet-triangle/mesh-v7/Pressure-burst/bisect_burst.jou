@@ -1,0 +1,39 @@
+; bisect_burst.jou  [OPUS 2026-12-11]  catch the first bad time step of the mesh-v7 burst (0.41 -> 0.42 s)
+; Start Fluent 25.2 (3d, double precision, same core count as the original run) IN THIS FOLDER (Pressure-burst).
+; Make an empty sub-folder  bisect  here first.  Nothing in the case settings is changed by Part 1/2.
+; TUI lines marked (*) are not yet verified on 25.2. If one fails, do that step in the GUI (noted next to it).
+
+/file/start-transcript "bisect/bisect_transcript.trn"
+/file/read-case "MESH-6-2.cas.h5"
+/file/read-data "MESH-6-2-0.410000.dat.h5"
+
+; ---- per-time-step monitors (written to bisect/burst_monitor.out, one line per time step)
+/solve/report-definitions/add rep-pmax volume-max field pressure zone-names fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1 () quit
+/solve/report-definitions/add rep-pmin volume-min field pressure zone-names fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1 () quit
+/solve/report-definitions/add rep-umax volume-max field velocity-magnitude zone-names fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1 () quit
+/solve/report-definitions/add rep-oil volume-integral field oil-vof zone-names fff-17-ohne-pressure-outlet-triangle_1/fff-17-ohne-pressure-outlet-triangle_fluid_1 () quit
+/solve/report-files/add burst-file report-defs rep-pmax rep-pmin rep-umax rep-oil () file-name "bisect/burst_monitor.out" frequency 1 frequency-of time-step quit
+;   GUI fallback: Solution > Report Definitions > New > Volume Report > Maximum/Minimum/Volume Integral, tick "Report File".
+;   If 'oil-vof' is not accepted, use the field name the oil volume fraction has in the field list (Phases... > oil).
+
+; ---- PART 1: 100 steps from 0.41 s, data every 10 steps
+/file/auto-save/root-name "bisect/p1"
+/file/auto-save/data-frequency 10
+; (*) GUI fallback: Calculation Activities > Autosave Every (Time Steps) = 10, file name bisect/p1
+/solve/dual-time-iterate 100 20
+; ^ replace 20 by the "Max Iterations/Time Step" the original run used (Run Calculation panel). Keep it identical.
+;   The transcript keeps the residuals and every "velocity limited in N cells" message.
+
+; ---- after Part 1: look at bisect/burst_monitor.out (or send it to Claude).
+; Did the burst come back? Find the first line where |pmax| or |pmin| > 1e6 Pa.
+;  * It came back at step S: read the last good 10-step file (step S rounded down to 10) and run Part 2.
+;  * It did not come back within 100 steps: run another 100 steps. If it still does not come back, that is a
+;    result too: the blow-up depends on round-off (partitioning), i.e. a marginal numerical instability.
+
+; ---- PART 2 (edit the file name, then paste these lines by hand): every step for the last 10 steps
+; /file/read-data "bisect/p1-0.41xx00.dat.h5"
+; /file/auto-save/root-name "bisect/p2"
+; /file/auto-save/data-frequency 1
+; /solve/dual-time-iterate 10 20
+
+; /file/stop-transcript
