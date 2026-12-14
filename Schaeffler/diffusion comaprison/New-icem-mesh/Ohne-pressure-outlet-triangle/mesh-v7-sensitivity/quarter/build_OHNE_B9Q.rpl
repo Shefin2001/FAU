@@ -1,0 +1,1012 @@
+# =====================================================================================================
+# build_OHNE_B9Q.rpl - ICEM CFD 2025 R2 replay script (agent B, mesh-v7 quarter-count sensitivity mesh, r 1.80, 5/3 layers), for ohne-pressure-outlet-triangle.prj
+# Builds the lattice H-grid blocking from scratch: splits, inlet blocks above y = 2.6 deleted, every vertex moved
+# to its designed position, vertices on CAD points associated (move_node), edge node counts / laws, boundary faces
+# associated to their families (interior level faces to the helper SHEET), edges on CAD / helper curves.
+# Expected cells: 49728 half (99456 mirrored about x = 3.54).
+# Run: File > Open Project > ohne-pressure-outlet-triangle_v7q.prj; File > Replay Scripts > Run from script file >
+#      build_OHNE_B9Q.rpl (run the whole file). Log: build_OHNE_B9Q_log.txt next to this script.
+# =====================================================================================================
+set ::OHNEB9Q_SCRIPT [info script]
+uplevel #0 {
+set WD [file dirname $::OHNEB9Q_SCRIPT]
+if {$WD eq "" || $WD eq "."} { set WD [pwd] }
+set PART {FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_1/FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_FLUID_1}
+set XSPLIT {-0.00026 0.00154 0.00294 0.00342}
+set ZSPLIT {0.00012 0.0006 0.0012 0.0018 0.0038}
+set YSPLIT {}
+set YTOP 0.003764
+# lattice index -> split coordinates
+set XL {0.00354 0.00342 0.00294 0.00154 -0.00026 -0.00046 -0.006}
+set YL {0.0019 0.0026 0.003764}
+set ZL {0 0.00012 0.0006 0.0012 0.0018 0.0038 0.004}
+# vertices: {i j k x y z} [m]
+set VERTS {
+{0 0 0 0.00354 0.0019 0}
+{0 0 1 0.00354 0.001901166667 0}
+{0 0 2 0.00354 0.001902 0}
+{0 1 0 0.00354 0.001900443083 0.00012}
+{0 1 1 0.00354 0.001901792772 0.000119988276}
+{0 1 2 0.00354 0.001902755651 0.0001199774027}
+{0 2 0 0.00354 0.001911080701 0.0006}
+{0 2 1 0.00354 0.001916828414 0.0005997415689}
+{0 2 2 0.00354 0.001920885266 0.0005995061809}
+{0 3 0 0.00354 0.001944368263 0.0012}
+{0 3 1 0.00354 0.001963764304 0.001198257088}
+{0 3 2 0.00354 0.001977469964 0.00119666499}
+{0 4 0 0.00354 0.002 0.0018}
+{0 4 1 0.00354 0.002041967812 0.001796153739}
+{0 4 2 0.00354 0.002071968096 0.001791369049}
+{0 5 0 0.00354 0.002 0.0038}
+{0 5 1 0.00354 0.002392015973 0.003751796307}
+{0 5 2 0.00354 0.002637578864 0.0036703816}
+{0 6 0 0.00354 0.002 0.004}
+{0 6 1 0.00354 0.002456517556 0.004}
+{0 6 2 0.00354 0.002782601525 0.004}
+{1 0 0 0.00342 0.0019 0}
+{1 0 1 0.003420005661 0.001901608042 0}
+{1 0 2 0.00342001693 0.001902755722 0}
+{1 1 0 0.00342 0.001900443083 0.00012}
+{1 1 1 0.003420006305 0.001902234139 0.0001199844416}
+{1 1 2 0.003420018847 0.001903511316 0.0001199700186}
+{1 2 0 0.00342 0.001911080701 0.0006}
+{1 2 1 0.003420021821 0.001917269503 0.0005997217279}
+{1 2 2 0.003420064801 0.001921639488 0.0005994681631}
+{1 3 0 0.00342 0.001944368263 0.0012}
+{1 3 1 0.003420070288 0.001964204568 0.00119821747}
+{1 3 2 0.003420208814 0.001978219711 0.001196589369}
+{1 4 0 0.00342 0.002 0.0018}
+{1 4 1 0.003420151525 0.002042410993 0.001796112947}
+{1 4 2 0.003420453368 0.00207271484 0.00179127964}
+{1 5 0 0.00342 0.002 0.0038}
+{1 5 1 0.003421480371 0.002392470029 0.003751736853}
+{1 5 2 0.003424026581 0.00263828275 0.003670234906}
+{1 6 0 0.00342 0.002 0.004}
+{1 6 1 0.003421764608 0.002456990252 0.004}
+{1 6 2 0.003425159027 0.00278336439 0.004}
+{2 0 0 0.00294 0.0019 0}
+{2 0 1 0.002940228002 0.001912209595 0}
+{2 0 2 0.00294066295 0.001920874601 0}
+{2 1 0 0.00294 0.001900443083 0.00012}
+{2 1 1 0.002940231432 0.001912835491 0.000119892273}
+{2 1 2 0.002940672849 0.001921628801 0.0001197928952}
+{2 2 0 0.00294 0.001911080701 0.0006}
+{2 2 1 0.002940313919 0.001927863804 0.0005992448122}
+{2 2 2 0.002940910132 0.001939721846 0.0005985562272}
+{2 3 0 0.00294 0.001944368263 0.0012}
+{2 3 1 0.002940571617 0.001974777941 0.001197265294}
+{2 3 2 0.002941653724 0.001996193142 0.001194775605}
+{2 4 0 0.00294 0.002 0.0018}
+{2 4 1 0.002941005533 0.002053052577 0.001795132407}
+{2 4 2 0.002942918386 0.002090613522 0.001789135566}
+{2 5 0 0.00294 0.002 0.0038}
+{2 5 1 0.002948072109 0.002403342128 0.003750312794}
+{2 5 2 0.002961412373 0.002655114014 0.003666725735}
+{2 6 0 0.00294 0.002 0.004}
+{2 6 1 0.002949595854 0.002468302219 0.004}
+{2 6 2 0.002967335615 0.002801590995 0.004}
+{3 0 0 0.00154 0.0019 0}
+{3 0 1 0.001549469005 0.002028338608 0}
+{3 0 2 0.001564029569 0.002109212395 0}
+{3 1 0 0.00154 0.001900443083 0.00012}
+{3 1 1 0.00154947806 0.00202895107 0.0001188859891}
+{3 1 2 0.001564059998 0.002109952766 0.0001179701191}
+{3 2 0 0.00154 0.001911080701 0.0006}
+{3 2 1 0.001549687247 0.002043623909 0.0005940587906}
+{3 2 2 0.001564779823 0.002127699029 0.0005891788388}
+{3 3 0 0.00154 0.001944368263 0.0012}
+{3 3 1 0.001550260093 0.002089333261 0.001187044751}
+{3 3 2 0.001566926101 0.002183124421 0.001176166943}
+{3 4 0 0.00154 0.002 0.0018}
+{3 4 1 0.001550997798 0.002166334364 0.001784876901}
+{3 4 2 0.001570228398 0.002276997951 0.001767225886}
+{3 5 0 0.00154 0.002 0.0038}
+{3 5 1 0.001553941378 0.002503308165 0.003741117021}
+{3 5 2 0.001600076461 0.002837920031 0.003631807669}
+{3 6 0 0.00154 0.002 0.004}
+{3 6 1 0.001550369491 0.002567202347 0.004}
+{3 6 2 0.001605844518 0.003001760088 0.004}
+{4 0 0 -0.00026 0.0019 0}
+{4 0 1 -0.0001548731943 0.002486685089 0}
+{4 0 2 -0.0001006041747 0.002625203238 0}
+{4 1 0 -0.00026 0.001900443083 0.00012}
+{4 1 1 -0.0001550350365 0.002486866949 0.0001171875769}
+{4 1 2 -0.000100571227 0.0026259558 0.0001161341371}
+{4 2 0 -0.00026 0.001911080701 0.0006}
+{4 2 1 -0.0001586975045 0.002491085616 0.0005860081071}
+{4 2 2 -9.955244709e-05 0.002643911115 0.0005802004984}
+{4 3 0 -0.00026 0.001944368263 0.0012}
+{4 3 1 -0.000170419279 0.00250370193 0.001173744344}
+{4 3 2 -9.727403238e-05 0.00270046366 0.001159062603}
+{4 4 0 -0.00026 0.002 0.0018}
+{4 4 1 -0.0001889971492 0.002522634745 0.001778877376}
+{4 4 2 -9.365906359e-05 0.002797673812 0.001748392506}
+{4 5 0 -0.00026 0.002 0.0038}
+{4 5 1 -0.0002300060811 0.002566923682 0.003795458518}
+{4 5 2 -2.092338704e-05 0.003369569189 0.00362260381}
+{4 6 0 -0.00026 0.002 0.004}
+{4 6 1 -0.0002352785584 0.002570655359 0.004}
+{4 6 2 7.098598314e-06 0.003537498578 0.004}
+{5 0 0 -0.00046 0.0019 0}
+{5 0 1 -0.00046 0.0026 0}
+{5 0 2 -0.00046 0.002782601525 0}
+{5 1 0 -0.00046 0.001900443083 0.00012}
+{5 1 1 -0.00046 0.0026 0.00012}
+{5 1 2 -0.00046 0.002783417765 0.000118790371}
+{5 2 0 -0.00046 0.001911080701 0.0006}
+{5 2 1 -0.00046 0.0026 0.0006}
+{5 2 2 -0.00046 0.002802986478 0.0005933091766}
+{5 3 0 -0.00046 0.001944368263 0.0012}
+{5 3 1 -0.00046 0.0026 0.0012}
+{5 3 2 -0.00046 0.002863879848 0.001182623469}
+{5 4 0 -0.00046 0.002 0.0018}
+{5 4 1 -0.00046 0.0026 0.0018}
+{5 4 2 -0.00046 0.002964509559 0.001764052306}
+{5 5 0 -0.00046 0.002 0.0038}
+{5 5 1 -0.00046 0.0026 0.0038}
+{5 5 2 -0.00046 0.003567530808 0.003599217833}
+{5 6 0 -0.00046 0.002 0.004}
+{5 6 1 -0.00046 0.0026 0.004}
+{5 6 2 -0.00046 0.003763735356 0.004}
+{6 0 0 -0.006 0.0019 0}
+{6 0 1 -0.006 0.0026 0}
+{6 1 0 -0.006 0.001900443083 0.00012}
+{6 1 1 -0.006 0.0026 0.00012}
+{6 2 0 -0.006 0.001911080701 0.0006}
+{6 2 1 -0.006 0.0026 0.0006}
+{6 3 0 -0.006 0.001944368263 0.0012}
+{6 3 1 -0.006 0.0026 0.0012}
+{6 4 0 -0.006 0.002 0.0018}
+{6 4 1 -0.006 0.0026 0.0018}
+{6 5 0 -0.006 0.002 0.0038}
+{6 5 1 -0.006 0.0026 0.0038}
+{6 6 0 -0.006 0.002 0.004}
+{6 6 1 -0.006 0.0026 0.004}
+}
+# vertices on CAD points: {i j k POINT}
+set VPOINTS {
+{0 0 0 VERT9}
+{0 0 2 VERT15}
+{0 4 0 VERT10}
+{0 6 0 VERT17}
+{0 6 2 VERT16}
+{5 0 2 VERT8}
+{5 6 2 VERT12}
+{5 0 1 VERT13}
+{5 6 1 VERT14}
+{6 0 0 VERT11}
+{6 0 1 VERT7}
+{6 4 0 VERT4}
+{6 6 0 VERT5}
+{6 6 1 VERT6}
+}
+# edges: {i1 j1 k1 i2 j2 k2 nodes law h1 r1 h2}  (h1 at the first vertex, metres)
+set EDGES {
+{0 0 0 1 0 0 9 uniform 0 2 0}
+{0 1 0 1 1 0 9 uniform 0 2 0}
+{0 0 1 1 0 1 9 uniform 0 2 0}
+{0 1 1 1 1 1 9 uniform 0 2 0}
+{0 0 0 0 1 0 9 uniform 0 2 0}
+{1 0 0 1 1 0 9 uniform 0 2 0}
+{0 0 1 0 1 1 9 uniform 0 2 0}
+{1 0 1 1 1 1 9 uniform 0 2 0}
+{0 0 0 0 0 1 6 hyperbolic 2.387668e-07 2 2.192927e-07}
+{1 0 0 1 0 1 6 hyperbolic 3.080868e-07 2 3.889854e-07}
+{0 1 0 0 1 1 6 hyperbolic 2.815212e-07 2 2.594429e-07}
+{1 1 0 1 1 1 6 hyperbolic 3.440563e-07 2 4.299437e-07}
+{0 0 2 1 0 2 9 uniform 0 2 0}
+{0 1 2 1 1 2 9 uniform 0 2 0}
+{0 0 2 0 1 2 9 uniform 0 2 0}
+{1 0 2 1 1 2 9 uniform 0 2 0}
+{0 0 1 0 0 2 4 hyperbolic 2.617194e-07 2 2.600498e-07}
+{1 0 1 1 0 2 4 hyperbolic 4.305090e-07 2 3.262662e-07}
+{0 1 1 0 1 2 4 hyperbolic 3.054365e-07 2 3.044083e-07}
+{1 1 1 1 1 2 4 hyperbolic 4.764997e-07 2 3.645809e-07}
+{0 2 0 1 2 0 9 uniform 0 2 0}
+{0 2 1 1 2 1 9 uniform 0 2 0}
+{0 1 0 0 2 0 26 hyperbolic 1.515001e-05 2 2.378961e-05}
+{1 1 0 1 2 0 26 hyperbolic 1.515001e-05 2 2.378961e-05}
+{0 1 1 0 2 1 26 hyperbolic 1.514594e-05 2 2.378321e-05}
+{1 1 1 1 2 1 26 hyperbolic 1.514543e-05 2 2.378242e-05}
+{0 2 0 0 2 1 6 hyperbolic 1.198094e-06 2 1.105114e-06}
+{1 2 0 1 2 1 6 hyperbolic 1.290470e-06 2 1.187051e-06}
+{0 2 2 1 2 2 9 uniform 0 2 0}
+{0 1 2 0 2 2 26 hyperbolic 1.514223e-05 2 2.377739e-05}
+{1 1 2 1 2 2 26 hyperbolic 1.514126e-05 2 2.377587e-05}
+{0 2 1 0 2 2 4 hyperbolic 1.290199e-06 2 1.289652e-06}
+{1 2 1 1 2 2 4 hyperbolic 1.389148e-06 2 1.386398e-06}
+{0 3 0 1 3 0 9 uniform 0 2 0}
+{0 3 1 1 3 1 9 uniform 0 2 0}
+{0 2 0 0 3 0 15 hyperbolic 2.986750e-05 2 5.366757e-05}
+{1 2 0 1 3 0 15 hyperbolic 2.986750e-05 2 5.366757e-05}
+{0 2 1 0 3 1 15 hyperbolic 2.983919e-05 2 5.361670e-05}
+{1 2 1 1 3 1 15 hyperbolic 2.983821e-05 2 5.361493e-05}
+{0 3 0 0 3 1 6 hyperbolic 3.739224e-06 2 4.668622e-06}
+{1 3 0 1 3 1 6 hyperbolic 3.824134e-06 2 4.774587e-06}
+{0 3 2 1 3 2 9 uniform 0 2 0}
+{0 2 2 0 3 2 15 hyperbolic 2.981338e-05 2 5.357031e-05}
+{1 2 2 1 3 2 15 hyperbolic 2.981150e-05 2 5.356693e-05}
+{0 3 1 0 3 2 4 hyperbolic 5.146793e-06 2 3.950651e-06}
+{1 3 1 1 3 2 4 hyperbolic 5.263260e-06 2 4.040244e-06}
+{0 4 0 1 4 0 9 uniform 0 2 0}
+{0 4 1 1 4 1 9 uniform 0 2 0}
+{0 3 0 0 4 0 11 hyperbolic 5.492072e-05 2 6.472501e-05}
+{1 3 0 1 4 0 11 hyperbolic 5.492072e-05 2 6.472501e-05}
+{0 3 1 0 4 1 11 hyperbolic 5.495862e-05 2 6.476967e-05}
+{1 3 1 1 4 1 11 hyperbolic 5.495855e-05 2 6.476959e-05}
+{0 4 0 0 4 1 6 hyperbolic 8.806203e-06 2 8.110275e-06}
+{1 4 0 1 4 1 6 hyperbolic 8.899129e-06 2 8.196166e-06}
+{0 4 2 1 4 2 9 uniform 0 2 0}
+{0 3 2 0 4 2 11 hyperbolic 5.488349e-05 2 6.468113e-05}
+{1 3 2 1 4 2 11 hyperbolic 5.488221e-05 2 6.467963e-05}
+{0 4 1 0 4 2 4 hyperbolic 9.627413e-06 2 9.568485e-06}
+{1 4 1 1 4 2 4 hyperbolic 9.725801e-06 2 9.667767e-06}
+{0 5 0 1 5 0 9 uniform 0 2 0}
+{0 5 1 1 5 1 9 uniform 0 2 0}
+{0 4 0 0 5 0 16 hyperbolic 6.848759e-05 2 1.955060e-04}
+{1 4 0 1 5 0 16 hyperbolic 6.848759e-05 2 1.955060e-04}
+{0 4 1 0 5 1 16 hyperbolic 6.803297e-05 2 1.942082e-04}
+{1 4 1 1 5 1 16 hyperbolic 6.803242e-05 2 1.942066e-04}
+{0 5 0 0 5 1 6 hyperbolic 2.375895e-05 2 1.820644e-04}
+{1 5 0 1 5 1 6 hyperbolic 2.375897e-05 2 1.822994e-04}
+{0 5 2 1 5 2 9 uniform 0 2 0}
+{0 4 2 0 5 2 16 hyperbolic 6.719645e-05 2 1.918202e-04}
+{1 4 2 1 5 2 16 hyperbolic 6.719426e-05 2 1.918140e-04}
+{0 5 1 0 5 2 4 hyperbolic 1.697888e-04 2 2.388702e-05}
+{1 5 1 1 5 2 4 hyperbolic 1.700035e-04 2 2.388712e-05}
+{0 6 0 1 6 0 9 uniform 0 2 0}
+{0 6 1 1 6 1 9 uniform 0 2 0}
+{0 5 0 0 6 0 3 uniform 0 2 0}
+{1 5 0 1 6 0 3 uniform 0 2 0}
+{0 5 1 0 6 1 3 uniform 0 2 0}
+{1 5 1 1 6 1 3 uniform 0 2 0}
+{0 6 0 0 6 1 6 hyperbolic 3.031724e-05 2 2.148810e-04}
+{1 6 0 1 6 1 6 hyperbolic 3.031727e-05 2 2.151285e-04}
+{0 6 2 1 6 2 9 uniform 0 2 0}
+{0 5 2 0 6 2 3 uniform 0 2 0}
+{1 5 2 1 6 2 3 uniform 0 2 0}
+{0 6 1 0 6 2 4 hyperbolic 2.135317e-04 2 3.047891e-05}
+{1 6 1 1 6 2 4 hyperbolic 2.137699e-04 2 3.047903e-05}
+{1 0 0 2 0 0 19 hyperbolic 1.556495e-05 2 3.710746e-05}
+{1 1 0 2 1 0 19 hyperbolic 1.556495e-05 2 3.710746e-05}
+{1 0 1 2 0 1 19 hyperbolic 1.556154e-05 2 3.709933e-05}
+{1 1 1 2 1 1 19 hyperbolic 1.556145e-05 2 3.709911e-05}
+{2 0 0 2 1 0 9 uniform 0 2 0}
+{2 0 1 2 1 1 9 uniform 0 2 0}
+{2 0 0 2 0 1 6 hyperbolic 2.344680e-06 2 2.928712e-06}
+{2 1 0 2 1 1 6 hyperbolic 2.379887e-06 2 2.972630e-06}
+{1 0 2 2 0 2 19 hyperbolic 1.555511e-05 2 3.708398e-05}
+{1 1 2 2 1 2 19 hyperbolic 1.555485e-05 2 3.708336e-05}
+{2 0 2 2 1 2 9 uniform 0 2 0}
+{2 0 1 2 0 2 4 hyperbolic 3.236386e-06 2 2.480174e-06}
+{2 1 1 2 1 2 4 hyperbolic 3.284509e-06 2 2.517278e-06}
+{1 2 0 2 2 0 19 hyperbolic 1.556495e-05 2 3.710746e-05}
+{1 2 1 2 2 1 19 hyperbolic 1.555928e-05 2 3.709394e-05}
+{2 1 0 2 2 0 26 hyperbolic 1.515001e-05 2 2.378961e-05}
+{2 1 1 2 2 1 26 hyperbolic 1.513329e-05 2 2.376336e-05}
+{2 2 0 2 2 1 6 hyperbolic 3.226443e-06 2 4.027800e-06}
+{1 2 2 2 2 2 19 hyperbolic 1.554863e-05 2 3.706855e-05}
+{2 1 2 2 2 2 26 hyperbolic 1.511805e-05 2 2.373943e-05}
+{2 2 1 2 2 2 4 hyperbolic 4.436176e-06 2 3.407482e-06}
+{1 3 0 2 3 0 19 hyperbolic 1.556495e-05 2 3.710746e-05}
+{1 3 1 2 3 1 19 hyperbolic 1.555251e-05 2 3.707779e-05}
+{2 2 0 2 3 0 15 hyperbolic 2.986750e-05 2 5.366757e-05}
+{2 2 1 2 3 1 15 hyperbolic 2.981458e-05 2 5.357247e-05}
+{2 3 0 2 3 1 6 hyperbolic 6.250420e-06 2 5.743786e-06}
+{1 3 2 2 3 2 19 hyperbolic 1.552915e-05 2 3.702211e-05}
+{2 2 2 2 3 2 15 hyperbolic 2.976638e-05 2 5.348587e-05}
+{2 3 1 2 3 2 4 hyperbolic 6.789198e-06 2 6.773453e-06}
+{1 4 0 2 4 0 19 hyperbolic 1.556495e-05 2 3.710746e-05}
+{1 4 1 2 4 1 19 hyperbolic 1.554113e-05 2 3.705065e-05}
+{2 3 0 2 4 0 11 hyperbolic 5.492072e-05 2 6.472501e-05}
+{2 3 1 2 4 1 11 hyperbolic 5.495680e-05 2 6.476754e-05}
+{2 4 0 2 4 1 6 hyperbolic 1.021388e-05 2 1.289674e-05}
+{1 4 2 2 4 2 19 hyperbolic 1.549605e-05 2 3.694319e-05}
+{2 3 2 2 4 2 11 hyperbolic 5.485153e-05 2 6.464346e-05}
+{2 4 1 2 4 2 4 hyperbolic 1.428542e-05 2 1.082476e-05}
+{1 5 0 2 5 0 19 hyperbolic 1.556495e-05 2 3.710746e-05}
+{1 5 1 2 5 1 19 hyperbolic 1.535532e-05 2 3.660769e-05}
+{2 4 0 2 5 0 16 hyperbolic 6.848759e-05 2 1.955060e-04}
+{2 4 1 2 5 1 16 hyperbolic 6.801927e-05 2 1.941691e-04}
+{2 5 0 2 5 1 6 hyperbolic 2.494118e-05 2 1.866673e-04}
+{1 5 2 2 5 2 19 hyperbolic 1.501154e-05 2 3.578811e-05}
+{2 4 2 2 5 2 16 hyperbolic 6.714184e-05 2 1.916644e-04}
+{2 5 1 2 5 2 4 hyperbolic 1.736417e-04 2 2.505938e-05}
+{1 6 0 2 6 0 19 hyperbolic 1.556495e-05 2 3.710746e-05}
+{1 6 1 2 6 1 19 hyperbolic 1.531540e-05 2 3.651252e-05}
+{2 5 0 2 6 0 3 uniform 0 2 0}
+{2 5 1 2 6 1 3 uniform 0 2 0}
+{2 6 0 2 6 1 6 hyperbolic 3.031924e-05 2 2.210623e-04}
+{1 6 2 2 6 2 19 hyperbolic 1.485760e-05 2 3.542109e-05}
+{2 5 2 2 6 2 3 uniform 0 2 0}
+{2 6 1 2 6 2 4 hyperbolic 2.194715e-04 2 3.048783e-05}
+{2 0 0 3 0 0 32 uniform 0 2 0}
+{2 1 0 3 1 0 32 uniform 0 2 0}
+{2 0 1 3 0 1 32 uniform 0 2 0}
+{2 1 1 3 1 1 32 uniform 0 2 0}
+{3 0 0 3 1 0 9 uniform 0 2 0}
+{3 0 1 3 1 1 9 uniform 0 2 0}
+{3 0 0 3 0 1 6 hyperbolic 1.198143e-05 2 4.891662e-05}
+{3 1 0 3 1 1 6 hyperbolic 1.198153e-05 2 4.899486e-05}
+{2 0 2 3 0 2 32 uniform 0 2 0}
+{2 1 2 3 1 2 32 uniform 0 2 0}
+{3 0 2 3 1 2 9 uniform 0 2 0}
+{3 0 1 3 0 2 4 hyperbolic 4.631668e-05 2 1.209961e-05}
+{3 1 1 3 1 2 4 hyperbolic 4.640846e-05 2 1.210021e-05}
+{2 2 0 3 2 0 32 uniform 0 2 0}
+{2 2 1 3 2 1 32 uniform 0 2 0}
+{3 1 0 3 2 0 26 hyperbolic 1.515001e-05 2 2.378961e-05}
+{3 1 1 3 2 1 26 hyperbolic 1.500112e-05 2 2.355581e-05}
+{3 2 0 3 2 1 6 hyperbolic 1.195059e-05 2 5.182188e-05}
+{2 2 2 3 2 2 32 uniform 0 2 0}
+{3 1 2 3 2 2 26 hyperbolic 1.487944e-05 2 2.336474e-05}
+{3 2 1 3 2 2 4 hyperbolic 4.909648e-05 2 1.206298e-05}
+{2 3 0 3 3 0 32 uniform 0 2 0}
+{2 3 1 3 3 1 32 uniform 0 2 0}
+{3 2 0 3 3 0 15 hyperbolic 2.986750e-05 2 5.366757e-05}
+{3 2 1 3 3 1 15 hyperbolic 2.956047e-05 2 5.311588e-05}
+{3 3 0 3 3 1 6 hyperbolic 1.197886e-05 2 6.005894e-05}
+{2 3 2 3 3 2 32 uniform 0 2 0}
+{3 2 2 3 3 2 15 hyperbolic 2.930488e-05 2 5.265662e-05}
+{3 3 1 3 3 2 4 hyperbolic 5.727408e-05 2 1.210902e-05}
+{2 4 0 3 4 0 32 uniform 0 2 0}
+{2 4 1 3 4 1 32 uniform 0 2 0}
+{3 3 0 3 4 0 11 hyperbolic 5.492072e-05 2 6.472501e-05}
+{3 3 1 3 4 1 11 hyperbolic 5.493872e-05 2 6.474623e-05}
+{3 4 0 3 4 1 6 hyperbolic 1.193709e-05 2 7.508421e-05}
+{2 4 2 3 4 2 32 uniform 0 2 0}
+{3 3 2 3 4 2 11 hyperbolic 5.454727e-05 2 6.428490e-05}
+{3 4 1 3 4 2 4 hyperbolic 7.211572e-05 2 1.205871e-05}
+{2 5 0 3 5 0 32 uniform 0 2 0}
+{2 5 1 3 5 1 32 uniform 0 2 0}
+{3 4 0 3 5 0 16 hyperbolic 6.848759e-05 2 1.955060e-04}
+{3 4 1 3 5 1 16 hyperbolic 6.797575e-05 2 1.940449e-04}
+{3 5 0 3 5 1 6 hyperbolic 3.341927e-05 2 2.369921e-04}
+{2 5 2 3 5 2 32 uniform 0 2 0}
+{3 4 2 3 5 2 16 hyperbolic 6.668481e-05 2 1.903597e-04}
+{3 5 1 3 5 2 4 hyperbolic 2.319761e-04 2 3.358160e-05}
+{2 6 0 3 6 0 32 uniform 0 2 0}
+{2 6 1 3 6 1 32 uniform 0 2 0}
+{3 5 0 3 6 0 3 uniform 0 2 0}
+{3 5 1 3 6 1 3 uniform 0 2 0}
+{3 6 0 3 6 1 6 hyperbolic 4.062120e-05 2 2.723563e-04}
+{2 6 2 3 6 2 32 uniform 0 2 0}
+{3 5 2 3 6 2 3 uniform 0 2 0}
+{3 6 1 3 6 2 4 hyperbolic 2.870048e-04 2 4.084508e-05}
+{3 0 0 4 0 0 16 hyperbolic 4.838830e-05 2 1.950783e-04}
+{3 1 0 4 1 0 16 hyperbolic 4.838830e-05 2 1.950783e-04}
+{3 0 1 4 0 1 16 hyperbolic 4.744467e-05 2 1.912741e-04}
+{3 1 1 4 1 1 16 hyperbolic 4.744612e-05 2 1.912799e-04}
+{4 0 0 4 1 0 9 uniform 0 2 0}
+{4 0 1 4 1 1 9 uniform 0 2 0}
+{4 0 0 4 0 1 6 hyperbolic 1.510212e-05 2 2.485657e-04}
+{4 1 0 4 1 1 6 hyperbolic 1.510461e-05 2 2.484293e-04}
+{3 0 2 4 0 2 16 hyperbolic 4.684986e-05 2 1.888761e-04}
+{3 1 2 4 1 2 16 hyperbolic 4.684992e-05 2 1.888763e-04}
+{4 0 2 4 1 2 9 uniform 0 2 0}
+{4 0 1 4 0 2 4 hyperbolic 9.659882e-05 2 1.455707e-05}
+{4 1 1 4 1 2 4 hyperbolic 9.707331e-05 2 1.455131e-05}
+{3 2 0 4 2 0 16 hyperbolic 4.838830e-05 2 1.950783e-04}
+{3 2 1 4 2 1 16 hyperbolic 4.747513e-05 2 1.913969e-04}
+{4 1 0 4 2 0 26 hyperbolic 1.515001e-05 2 2.378961e-05}
+{4 1 1 4 2 1 26 hyperbolic 1.479457e-05 2 2.323148e-05}
+{4 2 0 4 2 1 6 hyperbolic 1.594752e-05 2 2.297458e-04}
+{3 2 2 4 2 2 16 hyperbolic 4.684450e-05 2 1.888545e-04}
+{4 1 2 4 2 2 26 hyperbolic 1.465450e-05 2 2.301152e-05}
+{4 2 1 4 2 2 4 hyperbolic 1.077007e-04 2 1.507417e-05}
+{3 3 0 4 3 0 16 hyperbolic 4.838830e-05 2 1.950783e-04}
+{3 3 1 4 3 1 16 hyperbolic 4.757967e-05 2 1.918183e-04}
+{4 2 0 4 3 0 15 hyperbolic 2.986750e-05 2 5.366757e-05}
+{4 2 1 4 3 1 15 hyperbolic 2.922464e-05 2 5.251243e-05}
+{4 3 0 4 3 1 6 hyperbolic 2.158290e-05 2 2.241107e-04}
+{3 3 2 4 3 2 16 hyperbolic 4.685173e-05 2 1.888836e-04}
+{4 2 2 4 3 2 15 hyperbolic 2.890823e-05 2 5.194389e-05}
+{4 3 1 4 3 2 4 hyperbolic 1.372371e-04 2 1.994631e-05}
+{3 4 0 4 4 0 16 hyperbolic 4.838830e-05 2 1.950783e-04}
+{3 4 1 4 4 1 16 hyperbolic 4.774609e-05 2 1.924893e-04}
+{4 3 0 4 4 0 11 hyperbolic 5.492072e-05 2 6.472501e-05}
+{4 3 1 4 4 1 11 hyperbolic 5.520696e-05 2 6.506235e-05}
+{4 4 0 4 4 1 6 hyperbolic 3.575014e-05 2 1.932256e-04}
+{3 4 2 4 4 2 16 hyperbolic 4.687089e-05 2 1.889609e-04}
+{4 3 2 4 4 2 11 hyperbolic 5.444047e-05 2 6.415903e-05}
+{4 4 1 4 4 2 4 hyperbolic 1.705559e-04 2 3.265635e-05}
+{3 5 0 4 5 0 16 hyperbolic 4.838830e-05 2 1.950783e-04}
+{3 5 1 4 5 1 16 hyperbolic 4.800948e-05 2 1.935511e-04}
+{4 4 0 4 5 0 16 hyperbolic 6.848759e-05 2 1.955060e-04}
+{4 4 1 4 5 1 16 hyperbolic 6.908632e-05 2 1.972151e-04}
+{4 5 0 4 5 1 6 hyperbolic 1.911537e-05 2 3.276786e-04}
+{3 5 2 4 5 2 16 hyperbolic 4.586089e-05 2 1.848890e-04}
+{4 4 2 4 5 2 16 hyperbolic 6.714773e-05 2 1.916812e-04}
+{4 5 1 4 5 2 4 hyperbolic 4.938534e-04 2 9.441268e-05}
+{3 6 0 4 6 0 16 hyperbolic 4.838830e-05 2 1.950783e-04}
+{3 6 1 4 6 1 16 hyperbolic 4.800258e-05 2 1.935233e-04}
+{4 5 0 4 6 0 3 uniform 0 2 0}
+{4 5 1 4 6 1 3 uniform 0 2 0}
+{4 6 0 4 6 1 6 hyperbolic 2.075032e-05 2 3.270453e-04}
+{3 6 2 4 6 2 16 hyperbolic 4.532696e-05 2 1.827365e-04}
+{4 5 2 4 6 2 3 uniform 0 2 0}
+{4 6 1 4 6 2 4 hyperbolic 5.779732e-04 2 1.137061e-04}
+{4 0 0 5 0 0 3 uniform 0 2 0}
+{4 1 0 5 1 0 3 uniform 0 2 0}
+{4 0 1 5 0 1 3 uniform 0 2 0}
+{4 1 1 5 1 1 3 uniform 0 2 0}
+{5 0 0 5 1 0 9 uniform 0 2 0}
+{5 0 1 5 1 1 9 uniform 0 2 0}
+{5 0 0 5 0 1 6 hyperbolic 1.773651e-05 2 2.919252e-04}
+{5 1 0 5 1 1 6 hyperbolic 1.773651e-05 2 2.917169e-04}
+{4 0 2 5 0 2 3 uniform 0 2 0}
+{4 1 2 5 1 2 3 uniform 0 2 0}
+{5 0 2 5 1 2 9 uniform 0 2 0}
+{5 0 1 5 0 2 4 hyperbolic 1.185665e-04 2 1.786752e-05}
+{5 1 1 5 1 2 4 hyperbolic 1.191984e-04 2 1.786786e-05}
+{4 2 0 5 2 0 3 uniform 0 2 0}
+{4 2 1 5 2 1 3 uniform 0 2 0}
+{5 1 0 5 2 0 26 hyperbolic 1.515001e-05 2 2.378961e-05}
+{5 1 1 5 2 1 26 hyperbolic 1.514629e-05 2 2.378377e-05}
+{5 2 0 5 2 1 6 hyperbolic 1.865443e-05 2 2.687426e-04}
+{4 2 2 5 2 2 3 uniform 0 2 0}
+{5 1 2 5 2 2 26 hyperbolic 1.498606e-05 2 2.353216e-05}
+{5 2 1 5 2 2 4 hyperbolic 1.333971e-04 2 1.867072e-05}
+{4 3 0 5 3 0 3 uniform 0 2 0}
+{4 3 1 5 3 1 3 uniform 0 2 0}
+{5 2 0 5 3 0 15 hyperbolic 2.986750e-05 2 5.366757e-05}
+{5 2 1 5 3 1 15 hyperbolic 2.982164e-05 2 5.358516e-05}
+{5 3 0 5 3 1 6 hyperbolic 2.495360e-05 2 2.591110e-04}
+{4 3 2 5 3 2 3 uniform 0 2 0}
+{5 2 2 5 3 2 15 hyperbolic 2.944648e-05 2 5.291106e-05}
+{5 3 1 5 3 2 4 hyperbolic 1.724681e-04 2 2.506686e-05}
+{4 4 0 5 4 0 3 uniform 0 2 0}
+{4 4 1 5 4 1 3 uniform 0 2 0}
+{5 3 0 5 4 0 11 hyperbolic 5.492072e-05 2 6.472501e-05}
+{5 3 1 5 4 1 11 hyperbolic 5.468615e-05 2 6.444857e-05}
+{5 4 0 5 4 1 6 hyperbolic 4.063605e-05 2 2.196334e-04}
+{4 4 2 5 4 2 3 uniform 0 2 0}
+{5 3 2 5 4 2 11 hyperbolic 5.378135e-05 2 6.338224e-05}
+{5 4 1 5 4 2 4 hyperbolic 2.134397e-04 2 4.086732e-05}
+{4 5 0 5 5 0 3 uniform 0 2 0}
+{4 5 1 5 5 1 3 uniform 0 2 0}
+{5 4 0 5 5 0 16 hyperbolic 6.848759e-05 2 1.955060e-04}
+{5 4 1 5 5 1 16 hyperbolic 6.848759e-05 2 1.955060e-04}
+{5 5 0 5 5 1 6 hyperbolic 2.020173e-05 2 3.463011e-04}
+{4 5 2 5 5 2 3 uniform 0 2 0}
+{5 4 2 5 5 2 16 hyperbolic 6.614876e-05 2 1.888295e-04}
+{5 5 1 5 5 2 4 hyperbolic 5.759787e-04 2 1.101130e-04}
+{4 6 0 5 6 0 3 uniform 0 2 0}
+{4 6 1 5 6 1 3 uniform 0 2 0}
+{5 5 0 5 6 0 3 uniform 0 2 0}
+{5 5 1 5 6 1 3 uniform 0 2 0}
+{5 6 0 5 6 1 6 hyperbolic 2.179691e-05 2 3.435406e-04}
+{4 6 2 5 6 2 3 uniform 0 2 0}
+{5 5 2 5 6 2 3 uniform 0 2 0}
+{5 6 1 5 6 2 4 hyperbolic 6.747935e-04 2 1.327538e-04}
+{5 0 0 6 0 0 17 hyperbolic 1.445037e-04 2 5.360668e-04}
+{5 1 0 6 1 0 17 hyperbolic 1.445037e-04 2 5.360668e-04}
+{5 0 1 6 0 1 17 hyperbolic 1.445037e-04 2 5.360668e-04}
+{5 1 1 6 1 1 17 hyperbolic 1.445037e-04 2 5.360668e-04}
+{6 0 0 6 1 0 9 uniform 0 2 0}
+{6 0 1 6 1 1 9 uniform 0 2 0}
+{6 0 0 6 0 1 6 hyperbolic 1.773651e-05 2 2.919252e-04}
+{6 1 0 6 1 1 6 hyperbolic 1.773651e-05 2 2.917169e-04}
+{5 2 0 6 2 0 17 hyperbolic 1.445037e-04 2 5.360668e-04}
+{5 2 1 6 2 1 17 hyperbolic 1.445037e-04 2 5.360668e-04}
+{6 1 0 6 2 0 26 hyperbolic 1.515001e-05 2 2.378961e-05}
+{6 1 1 6 2 1 26 hyperbolic 1.514629e-05 2 2.378377e-05}
+{6 2 0 6 2 1 6 hyperbolic 1.865443e-05 2 2.687426e-04}
+{5 3 0 6 3 0 17 hyperbolic 1.445037e-04 2 5.360668e-04}
+{5 3 1 6 3 1 17 hyperbolic 1.445037e-04 2 5.360668e-04}
+{6 2 0 6 3 0 15 hyperbolic 2.986750e-05 2 5.366757e-05}
+{6 2 1 6 3 1 15 hyperbolic 2.982164e-05 2 5.358516e-05}
+{6 3 0 6 3 1 6 hyperbolic 2.495360e-05 2 2.591110e-04}
+{5 4 0 6 4 0 17 hyperbolic 1.445037e-04 2 5.360668e-04}
+{5 4 1 6 4 1 17 hyperbolic 1.445037e-04 2 5.360668e-04}
+{6 3 0 6 4 0 11 hyperbolic 5.492072e-05 2 6.472501e-05}
+{6 3 1 6 4 1 11 hyperbolic 5.468615e-05 2 6.444857e-05}
+{6 4 0 6 4 1 6 hyperbolic 4.063605e-05 2 2.196334e-04}
+{5 5 0 6 5 0 17 hyperbolic 1.445037e-04 2 5.360668e-04}
+{5 5 1 6 5 1 17 hyperbolic 1.445037e-04 2 5.360668e-04}
+{6 4 0 6 5 0 16 hyperbolic 6.848759e-05 2 1.955060e-04}
+{6 4 1 6 5 1 16 hyperbolic 6.848759e-05 2 1.955060e-04}
+{6 5 0 6 5 1 6 hyperbolic 2.020173e-05 2 3.463011e-04}
+{5 6 0 6 6 0 17 hyperbolic 1.445037e-04 2 5.360668e-04}
+{5 6 1 6 6 1 17 hyperbolic 1.445037e-04 2 5.360668e-04}
+{6 5 0 6 6 0 3 uniform 0 2 0}
+{6 5 1 6 6 1 3 uniform 0 2 0}
+{6 6 0 6 6 1 6 hyperbolic 2.179691e-05 2 3.435406e-04}
+}
+# boundary faces: {FAMILY i1 j1 k1 i2 j2 k2 i3 j3 k3 i4 j4 k4}
+set BFACES {
+{SYM-PLANE-YZ 0 0 0 0 1 0 0 0 1 0 1 1}
+{SYMMETRY-PLANE 0 0 0 1 0 0 0 0 1 1 0 1}
+{TRACK 0 0 0 1 0 0 0 1 0 1 1 0}
+{SHEET 0 0 1 1 0 1 0 1 1 1 1 1}
+{SYM-PLANE-YZ 0 0 1 0 1 1 0 0 2 0 1 2}
+{SYMMETRY-PLANE 0 0 1 1 0 1 0 0 2 1 0 2}
+{BALL 0 0 2 1 0 2 0 1 2 1 1 2}
+{SYM-PLANE-YZ 0 1 0 0 2 0 0 1 1 0 2 1}
+{TRACK 0 1 0 1 1 0 0 2 0 1 2 0}
+{SHEET 0 1 1 1 1 1 0 2 1 1 2 1}
+{SYM-PLANE-YZ 0 1 1 0 2 1 0 1 2 0 2 2}
+{BALL 0 1 2 1 1 2 0 2 2 1 2 2}
+{SYM-PLANE-YZ 0 2 0 0 3 0 0 2 1 0 3 1}
+{TRACK 0 2 0 1 2 0 0 3 0 1 3 0}
+{SHEET 0 2 1 1 2 1 0 3 1 1 3 1}
+{SYM-PLANE-YZ 0 2 1 0 3 1 0 2 2 0 3 2}
+{BALL 0 2 2 1 2 2 0 3 2 1 3 2}
+{SYM-PLANE-YZ 0 3 0 0 4 0 0 3 1 0 4 1}
+{TRACK 0 3 0 1 3 0 0 4 0 1 4 0}
+{SHEET 0 3 1 1 3 1 0 4 1 1 4 1}
+{SYM-PLANE-YZ 0 3 1 0 4 1 0 3 2 0 4 2}
+{BALL 0 3 2 1 3 2 0 4 2 1 4 2}
+{SYM-PLANE-YZ 0 4 0 0 5 0 0 4 1 0 5 1}
+{TRACK 0 4 0 1 4 0 0 5 0 1 5 0}
+{SHEET 0 4 1 1 4 1 0 5 1 1 5 1}
+{SYM-PLANE-YZ 0 4 1 0 5 1 0 4 2 0 5 2}
+{BALL 0 4 2 1 4 2 0 5 2 1 5 2}
+{SYM-PLANE-YZ 0 5 0 0 6 0 0 5 1 0 6 1}
+{SIDE 0 6 0 1 6 0 0 6 1 1 6 1}
+{TRACK 0 5 0 1 5 0 0 6 0 1 6 0}
+{SHEET 0 5 1 1 5 1 0 6 1 1 6 1}
+{SYM-PLANE-YZ 0 5 1 0 6 1 0 5 2 0 6 2}
+{SIDE 0 6 1 1 6 1 0 6 2 1 6 2}
+{BALL 0 5 2 1 5 2 0 6 2 1 6 2}
+{SYMMETRY-PLANE 1 0 0 2 0 0 1 0 1 2 0 1}
+{TRACK 1 0 0 2 0 0 1 1 0 2 1 0}
+{SHEET 1 0 1 2 0 1 1 1 1 2 1 1}
+{SYMMETRY-PLANE 1 0 1 2 0 1 1 0 2 2 0 2}
+{BALL 1 0 2 2 0 2 1 1 2 2 1 2}
+{TRACK 1 1 0 2 1 0 1 2 0 2 2 0}
+{SHEET 1 1 1 2 1 1 1 2 1 2 2 1}
+{BALL 1 1 2 2 1 2 1 2 2 2 2 2}
+{TRACK 1 2 0 2 2 0 1 3 0 2 3 0}
+{SHEET 1 2 1 2 2 1 1 3 1 2 3 1}
+{BALL 1 2 2 2 2 2 1 3 2 2 3 2}
+{TRACK 1 3 0 2 3 0 1 4 0 2 4 0}
+{SHEET 1 3 1 2 3 1 1 4 1 2 4 1}
+{BALL 1 3 2 2 3 2 1 4 2 2 4 2}
+{TRACK 1 4 0 2 4 0 1 5 0 2 5 0}
+{SHEET 1 4 1 2 4 1 1 5 1 2 5 1}
+{BALL 1 4 2 2 4 2 1 5 2 2 5 2}
+{SIDE 1 6 0 2 6 0 1 6 1 2 6 1}
+{TRACK 1 5 0 2 5 0 1 6 0 2 6 0}
+{SHEET 1 5 1 2 5 1 1 6 1 2 6 1}
+{SIDE 1 6 1 2 6 1 1 6 2 2 6 2}
+{BALL 1 5 2 2 5 2 1 6 2 2 6 2}
+{SYMMETRY-PLANE 2 0 0 3 0 0 2 0 1 3 0 1}
+{TRACK 2 0 0 3 0 0 2 1 0 3 1 0}
+{SHEET 2 0 1 3 0 1 2 1 1 3 1 1}
+{SYMMETRY-PLANE 2 0 1 3 0 1 2 0 2 3 0 2}
+{BALL 2 0 2 3 0 2 2 1 2 3 1 2}
+{TRACK 2 1 0 3 1 0 2 2 0 3 2 0}
+{SHEET 2 1 1 3 1 1 2 2 1 3 2 1}
+{BALL 2 1 2 3 1 2 2 2 2 3 2 2}
+{TRACK 2 2 0 3 2 0 2 3 0 3 3 0}
+{SHEET 2 2 1 3 2 1 2 3 1 3 3 1}
+{BALL 2 2 2 3 2 2 2 3 2 3 3 2}
+{TRACK 2 3 0 3 3 0 2 4 0 3 4 0}
+{SHEET 2 3 1 3 3 1 2 4 1 3 4 1}
+{BALL 2 3 2 3 3 2 2 4 2 3 4 2}
+{TRACK 2 4 0 3 4 0 2 5 0 3 5 0}
+{SHEET 2 4 1 3 4 1 2 5 1 3 5 1}
+{BALL 2 4 2 3 4 2 2 5 2 3 5 2}
+{SIDE 2 6 0 3 6 0 2 6 1 3 6 1}
+{TRACK 2 5 0 3 5 0 2 6 0 3 6 0}
+{SHEET 2 5 1 3 5 1 2 6 1 3 6 1}
+{SIDE 2 6 1 3 6 1 2 6 2 3 6 2}
+{BALL 2 5 2 3 5 2 2 6 2 3 6 2}
+{SYMMETRY-PLANE 3 0 0 4 0 0 3 0 1 4 0 1}
+{TRACK 3 0 0 4 0 0 3 1 0 4 1 0}
+{SHEET 3 0 1 4 0 1 3 1 1 4 1 1}
+{SYMMETRY-PLANE 3 0 1 4 0 1 3 0 2 4 0 2}
+{BALL 3 0 2 4 0 2 3 1 2 4 1 2}
+{TRACK 3 1 0 4 1 0 3 2 0 4 2 0}
+{SHEET 3 1 1 4 1 1 3 2 1 4 2 1}
+{BALL 3 1 2 4 1 2 3 2 2 4 2 2}
+{TRACK 3 2 0 4 2 0 3 3 0 4 3 0}
+{SHEET 3 2 1 4 2 1 3 3 1 4 3 1}
+{BALL 3 2 2 4 2 2 3 3 2 4 3 2}
+{TRACK 3 3 0 4 3 0 3 4 0 4 4 0}
+{SHEET 3 3 1 4 3 1 3 4 1 4 4 1}
+{BALL 3 3 2 4 3 2 3 4 2 4 4 2}
+{TRACK 3 4 0 4 4 0 3 5 0 4 5 0}
+{SHEET 3 4 1 4 4 1 3 5 1 4 5 1}
+{BALL 3 4 2 4 4 2 3 5 2 4 5 2}
+{SIDE 3 6 0 4 6 0 3 6 1 4 6 1}
+{TRACK 3 5 0 4 5 0 3 6 0 4 6 0}
+{SHEET 3 5 1 4 5 1 3 6 1 4 6 1}
+{SIDE 3 6 1 4 6 1 3 6 2 4 6 2}
+{BALL 3 5 2 4 5 2 3 6 2 4 6 2}
+{SYMMETRY-PLANE 4 0 0 5 0 0 4 0 1 5 0 1}
+{TRACK 4 0 0 5 0 0 4 1 0 5 1 0}
+{SHEET 4 0 1 5 0 1 4 1 1 5 1 1}
+{BALL-FRONT-PERIODIC-FACE 5 0 1 5 1 1 5 0 2 5 1 2}
+{SYMMETRY-PLANE 4 0 1 5 0 1 4 0 2 5 0 2}
+{BALL 4 0 2 5 0 2 4 1 2 5 1 2}
+{TRACK 4 1 0 5 1 0 4 2 0 5 2 0}
+{SHEET 4 1 1 5 1 1 4 2 1 5 2 1}
+{BALL-FRONT-PERIODIC-FACE 5 1 1 5 2 1 5 1 2 5 2 2}
+{BALL 4 1 2 5 1 2 4 2 2 5 2 2}
+{TRACK 4 2 0 5 2 0 4 3 0 5 3 0}
+{SHEET 4 2 1 5 2 1 4 3 1 5 3 1}
+{BALL-FRONT-PERIODIC-FACE 5 2 1 5 3 1 5 2 2 5 3 2}
+{BALL 4 2 2 5 2 2 4 3 2 5 3 2}
+{TRACK 4 3 0 5 3 0 4 4 0 5 4 0}
+{SHEET 4 3 1 5 3 1 4 4 1 5 4 1}
+{BALL-FRONT-PERIODIC-FACE 5 3 1 5 4 1 5 3 2 5 4 2}
+{BALL 4 3 2 5 3 2 4 4 2 5 4 2}
+{TRACK 4 4 0 5 4 0 4 5 0 5 5 0}
+{SHEET 4 4 1 5 4 1 4 5 1 5 5 1}
+{BALL-FRONT-PERIODIC-FACE 5 4 1 5 5 1 5 4 2 5 5 2}
+{BALL 4 4 2 5 4 2 4 5 2 5 5 2}
+{SIDE 4 6 0 5 6 0 4 6 1 5 6 1}
+{TRACK 4 5 0 5 5 0 4 6 0 5 6 0}
+{SHEET 4 5 1 5 5 1 4 6 1 5 6 1}
+{BALL-FRONT-PERIODIC-FACE 5 5 1 5 6 1 5 5 2 5 6 2}
+{SIDE 4 6 1 5 6 1 4 6 2 5 6 2}
+{BALL 4 5 2 5 5 2 4 6 2 5 6 2}
+{FRONT-INLET 6 0 0 6 1 0 6 0 1 6 1 1}
+{SYMMETRY-PLANE 5 0 0 6 0 0 5 0 1 6 0 1}
+{TRACK 5 0 0 6 0 0 5 1 0 6 1 0}
+{FRONT-TOP 5 0 1 6 0 1 5 1 1 6 1 1}
+{FRONT-INLET 6 1 0 6 2 0 6 1 1 6 2 1}
+{TRACK 5 1 0 6 1 0 5 2 0 6 2 0}
+{FRONT-TOP 5 1 1 6 1 1 5 2 1 6 2 1}
+{FRONT-INLET 6 2 0 6 3 0 6 2 1 6 3 1}
+{TRACK 5 2 0 6 2 0 5 3 0 6 3 0}
+{FRONT-TOP 5 2 1 6 2 1 5 3 1 6 3 1}
+{FRONT-INLET 6 3 0 6 4 0 6 3 1 6 4 1}
+{TRACK 5 3 0 6 3 0 5 4 0 6 4 0}
+{FRONT-TOP 5 3 1 6 3 1 5 4 1 6 4 1}
+{FRONT-INLET 6 4 0 6 5 0 6 4 1 6 5 1}
+{TRACK 5 4 0 6 4 0 5 5 0 6 5 0}
+{FRONT-TOP 5 4 1 6 4 1 5 5 1 6 5 1}
+{FRONT-INLET 6 5 0 6 6 0 6 5 1 6 6 1}
+{SIDE 5 6 0 6 6 0 5 6 1 6 6 1}
+{TRACK 5 5 0 6 5 0 5 6 0 6 6 0}
+{FRONT-TOP 5 5 1 6 5 1 5 6 1 6 6 1}
+}
+# boundary edges on CAD curves: {i1 j1 k1 i2 j2 k2 CURVE}
+set ECURVES {
+{0 0 0 1 0 0 EDGE39}
+{0 0 1 1 0 1 SHEET_Z0}
+{0 0 0 0 1 0 EDGE34}
+{0 0 1 0 1 1 SHEET_X354}
+{0 0 0 0 0 1 EDGE33}
+{0 0 2 1 0 2 EDGE38}
+{0 0 2 0 1 2 EDGE35}
+{0 0 1 0 0 2 EDGE33}
+{0 1 0 0 2 0 EDGE34}
+{0 1 1 0 2 1 SHEET_X354}
+{0 1 2 0 2 2 EDGE35}
+{0 2 0 0 3 0 EDGE34}
+{0 2 1 0 3 1 SHEET_X354}
+{0 2 2 0 3 2 EDGE35}
+{0 4 0 1 4 0 EDGE40}
+{0 3 0 0 4 0 EDGE34}
+{0 3 1 0 4 1 SHEET_X354}
+{0 3 2 0 4 2 EDGE35}
+{0 4 0 0 5 0 EDGE37}
+{0 4 1 0 5 1 SHEET_X354}
+{0 4 2 0 5 2 EDGE35}
+{0 6 0 1 6 0 EDGE42}
+{0 6 1 1 6 1 SHEET_Z4}
+{0 5 0 0 6 0 EDGE37}
+{0 5 1 0 6 1 SHEET_X354}
+{0 6 0 0 6 1 EDGE36}
+{0 6 2 1 6 2 EDGE41}
+{0 5 2 0 6 2 EDGE35}
+{0 6 1 0 6 2 EDGE36}
+{1 0 0 2 0 0 EDGE39}
+{1 0 1 2 0 1 SHEET_Z0}
+{1 0 2 2 0 2 EDGE38}
+{1 4 0 2 4 0 EDGE40}
+{1 6 0 2 6 0 EDGE42}
+{1 6 1 2 6 1 SHEET_Z4}
+{1 6 2 2 6 2 EDGE41}
+{2 0 0 3 0 0 EDGE39}
+{2 0 1 3 0 1 SHEET_Z0}
+{2 0 2 3 0 2 EDGE38}
+{2 4 0 3 4 0 EDGE40}
+{2 6 0 3 6 0 EDGE42}
+{2 6 1 3 6 1 SHEET_Z4}
+{2 6 2 3 6 2 EDGE41}
+{3 0 0 4 0 0 EDGE39}
+{3 0 1 4 0 1 SHEET_Z0}
+{3 0 2 4 0 2 EDGE38}
+{3 4 0 4 4 0 EDGE40}
+{3 6 0 4 6 0 EDGE42}
+{3 6 1 4 6 1 SHEET_Z4}
+{3 6 2 4 6 2 EDGE41}
+{4 0 0 5 0 0 EDGE39}
+{4 0 1 5 0 1 SHEET_Z0}
+{5 0 1 5 1 1 EDGE29}
+{4 0 2 5 0 2 EDGE38}
+{5 0 2 5 1 2 EDGE26}
+{5 0 1 5 0 2 EDGE27}
+{5 1 1 5 2 1 EDGE29}
+{5 1 2 5 2 2 EDGE26}
+{5 2 1 5 3 1 EDGE29}
+{5 2 2 5 3 2 EDGE26}
+{4 4 0 5 4 0 EDGE40}
+{5 3 1 5 4 1 EDGE29}
+{5 3 2 5 4 2 EDGE26}
+{5 4 1 5 5 1 EDGE29}
+{5 4 2 5 5 2 EDGE26}
+{4 6 0 5 6 0 EDGE42}
+{4 6 1 5 6 1 SHEET_Z4}
+{5 5 1 5 6 1 EDGE29}
+{4 6 2 5 6 2 EDGE41}
+{5 5 2 5 6 2 EDGE26}
+{5 6 1 5 6 2 EDGE28}
+{5 0 0 6 0 0 EDGE39}
+{5 0 1 6 0 1 EDGE31}
+{6 0 0 6 1 0 EDGE18}
+{6 0 1 6 1 1 EDGE21}
+{6 0 0 6 0 1 EDGE30}
+{6 1 0 6 2 0 EDGE18}
+{6 1 1 6 2 1 EDGE21}
+{6 2 0 6 3 0 EDGE18}
+{6 2 1 6 3 1 EDGE21}
+{5 4 0 6 4 0 EDGE40}
+{6 3 0 6 4 0 EDGE18}
+{6 3 1 6 4 1 EDGE21}
+{6 4 0 6 5 0 EDGE19}
+{6 4 1 6 5 1 EDGE21}
+{5 6 0 6 6 0 EDGE42}
+{5 6 1 6 6 1 EDGE32}
+{6 5 0 6 6 0 EDGE19}
+{6 5 1 6 6 1 EDGE21}
+{6 6 0 6 6 1 EDGE20}
+}
+
+set LOGF [open [file join $WD build_OHNE_B9Q_log.txt] w]
+proc log {s} { global LOGF; puts $LOGF $s; flush $LOGF; catch {mess "$s\n"} }
+proc run {cmd} {
+    log "  > $cmd"
+    if {[catch {uplevel #0 $cmd} res]} { log "  !! FAILED: $res"; error "step failed: $cmd -> $res" }
+    return $res
+}
+proc state {} {
+    global WD VX BLK FACES FAMS LV EDG
+    set f [file join $WD _ohneb9q_state.blk]
+    catch {file delete -force $f}
+    uplevel #0 [list ic_hex_save_blocking $f]
+    set fh [open $f r]; set t [read $fh]; close $fh
+    catch {unset VX}; array set VX {}
+    set i [string first "\nNODES" $t]; set j [string first "\nSUPERBLOCKS" $t]; set k [string first "\nSUPERFACES" $t]
+    set e [string first "\nEDGE_CURVES" $t]; if {$e < 0} { set e [string length $t] }
+    foreach line [split [string range $t $i $j] "\n"] {
+        if {[regexp {^\s*(\S+)\s+(\S+)\s+(\S+)\s+\S+\s+\S+\s+(\d+)\s+x\s} $line -> x y z id]} { set VX($id) [list $x $y $z] }
+    }
+    set BLK {}
+    foreach {all b mat vs} [regexp -all -inline {\{ (\d+) 2 2 2 (-?\d+) \S+ \S+ \S+ \{ ([\d\s]+)\}} [string range $t $j $k]] {
+        lappend BLK [list $b $mat [string trim $vs]]
+    }
+    set FAMS {}
+    set fi [string first "\nFAMILIES" $t]
+    if {$fi >= 0} {
+        set fb [string first "\{" $t $fi]; set fe [string first "\}" $t $fb]
+        foreach line [split [string range $t [expr {$fb+1}] [expr {$fe-1}]] "\n"] {
+            set line [string trim $line]; if {$line ne ""} { lappend FAMS [lindex $line 0] }
+        }
+    }
+    set FACES {}
+    foreach {all fam vs} [regexp -all -inline {\{ 2 2 (-?\d+)\s+([\d\s]+)\}} [string range $t $k $e]] {
+        lappend FACES [list $fam [string trim $vs]]
+    }
+    catch {unset LV}; array set LV {}
+    catch {unset EDG}; array set EDG {}
+    global DEADMAT
+    foreach b $BLK {
+        foreach {id mat vs} $b break
+        if {$mat == -1 || [lsearch -exact $DEADMAT $mat] >= 0} continue
+        foreach v $vs { if {[info exists VX($v)]} { set LV($v) 1 } }
+        foreach {i j} {0 1 2 3 4 5 6 7 0 2 1 3 4 6 5 7 0 4 1 5 2 6 3 7} {
+            set a [lindex $vs $i]; set c [lindex $vs $j]
+            if {$a != $c} { set EDG($a,$c) 1; set EDG($c,$a) 1 }
+        }
+    }
+    return $t
+}
+proc bcent {vs} {
+    global VX
+    set sx 0; set sy 0; set sz 0
+    foreach v $vs { foreach {a b c} $VX($v) break; set sx [expr {$sx+$a}]; set sy [expr {$sy+$b}]; set sz [expr {$sz+$c}] }
+    return [list [expr {$sx/8.0}] [expr {$sy/8.0}] [expr {$sz/8.0}]]
+}
+set DEADMAT {}
+proc kill {pred} {
+    global BLK DEADMAT
+    state
+    set ids {}
+    foreach b $BLK {
+        foreach {id mat vs} $b break
+        if {$mat == -1 || [lsearch -exact $DEADMAT $mat] >= 0} continue
+        foreach {cx cy cz} [bcent $vs] break
+        if {[expr $pred]} { lappend ids $id }
+    }
+    if {[llength $ids] == 0} { log "  (no blocks to delete for $pred)"; return }
+    run "ic_hex_mark_blocks unmark"
+    foreach id $ids { run "ic_hex_mark_blocks superblock $id" }
+    run "ic_hex_change_element_id VORFN"
+    run "ic_hex_mark_blocks unmark"
+    state
+    foreach b $BLK { foreach {id mat vs} $b break; if {[lsearch -exact $ids $id] >= 0 && [lsearch -exact $DEADMAT $mat] < 0} { lappend DEADMAT $mat } }
+    log "  deleted [llength $ids] blocks (dead material ids: $DEADMAT)"
+}
+proc split_at {axis val} {
+    global VX PART EDG
+    state
+    set ax [lsearch {x y z} $axis]
+    set o1 [expr {($ax+1)%3}]; set o2 [expr {($ax+2)%3}]
+    set best ""
+    foreach key [array names EDG] {
+        foreach {a b} [split $key ,] break
+        set pa $VX($a); set pb $VX($b)
+        if {abs([lindex $pa $o1]-[lindex $pb $o1]) > 1e-9 || abs([lindex $pa $o2]-[lindex $pb $o2]) > 1e-9} continue
+        set ca [lindex $pa $ax]; set cb [lindex $pb $ax]
+        if {$ca < $val && $cb > $val} { set best [list $a $b $ca $cb]; break }
+    }
+    if {$best eq ""} { error "no edge crosses $axis = $val" }
+    foreach {a b ca cb} $best break
+    run "ic_hex_split_grid $a $b [expr {($val-$ca)/($cb-$ca)}] m {$PART} VORFN"
+}
+
+# ------------------------------------------------------------------------------- 1. initial block on the box
+log "=== 1. initialize blocking on part $PART"
+run "ic_hex_initialize_mesh new_numbering new_blocking {$PART}"
+catch {run "ic_hex_unblank_blocks"}
+state
+set xs {}; set ys {}; set zs {}
+foreach id [array names LV] { foreach {a b c} $VX($id) break; lappend xs $a; lappend ys $b; lappend zs $c }
+set xs [lsort -real $xs]; set ys [lsort -real $ys]; set zs [lsort -real $zs]
+set xlo [lindex $xs 0]; set xhi [lindex $xs end]; set ylo [lindex $ys 0]; set yhi [lindex $ys end]
+set zlo [lindex $zs 0]; set zhi [lindex $zs end]
+foreach id [array names LV] {
+    foreach {a b c} $VX($id) break
+    set nx [expr {abs($a-$xlo) < abs($a-$xhi) ? -0.006 : 0.00354}]
+    set ny [expr {abs($b-$ylo) < abs($b-$yhi) ? 0.0019 : $YTOP}]
+    set nz [expr {abs($c-$zlo) < abs($c-$zhi) ? 0.0 : 0.004}]
+    run "ic_hex_set_node_location x $nx y $ny z $nz $id"
+}
+log "=== 2. splits x = -0.46, y = 2.6; delete the inlet blocks above y = 2.6; lattice splits"
+split_at x -0.00046
+split_at y 0.0026
+kill {$cx < -0.00046 && $cy > 0.0026}
+foreach x $XSPLIT { split_at x $x }
+foreach z $ZSPLIT { split_at z $z }
+foreach y $YSPLIT { split_at y $y }
+
+# ------------------------------------------------------------------- 3. lattice index -> vertex id
+log "=== 3. identify the lattice vertices"
+state
+array set KEY {}
+foreach id [array names LV] {
+    foreach {a b c} $VX($id) break
+    set KEY([expr {round($a*1e6)}],[expr {round($b*1e6)}],[expr {round($c*1e6)}]) $id
+}
+array set ID {}
+set nmiss 0
+foreach r $VERTS {
+    foreach {i j k} $r break
+    set k0 [expr {round([lindex $XL $i]*1e6)}],[expr {round([lindex $YL $k]*1e6)}],[expr {round([lindex $ZL $j]*1e6)}]
+    if {[info exists KEY($k0)]} { set ID($i,$j,$k) $KEY($k0) } else { incr nmiss; log "  !! no vertex at lattice $i $j $k ($k0)" }
+}
+log "  live vertices [array size LV] (expected 140), identified [array size ID], missing $nmiss"
+if {$nmiss > 0 || [array size LV] != 140} { error "lattice vertices do not match the design" }
+
+# ------------------------------------------------------------------- 4. move the vertices
+log "=== 4. move [llength $VERTS] vertices to their designed positions"
+foreach r $VERTS {
+    foreach {i j k x y z} $r break
+    if {[catch {uplevel #0 "ic_hex_set_node_location x $x y $y z $z $ID($i,$j,$k)"} res]} { log "  !! move $i $j $k: $res" }
+}
+log "=== 4b. vertices on CAD points (ic_hex_move_node ID POINT)"
+foreach r $VPOINTS {
+    foreach {i j k p} $r break
+    if {[catch {uplevel #0 "ic_hex_move_node $ID($i,$j,$k) $p"} res]} { log "  !! move_node $i $j $k -> $p: $res" } else { log "  vertex $ID($i,$j,$k) -> point $p" }
+}
+
+# ------------------------------------------------------------------- 5. edge parameters
+log "=== 5. edge parameters ([llength $EDGES] edges)"
+set NFAIL 0
+foreach e $EDGES {
+    foreach {i1 j1 k1 i2 j2 k2 n law h1 r1 h2} $e break
+    set a $ID($i1,$j1,$k1); set b $ID($i2,$j2,$k2)
+    if {$law eq "uniform"} { set rest "n $n h1 0.0 h2 0.0 r1 2 r2 2 lmax 0 uniform unlocked" } else {
+        set rest "n $n h1 $h1 h2 $h2 r1 2 r2 2 lmax 0 hyperbolic unlocked" }
+    if {[catch {uplevel #0 "ic_hex_set_mesh $a $b $rest"} res]} { incr NFAIL; log "  !! set_mesh $a $b: $res" }
+}
+log "  edge parameter failures: $NFAIL"
+
+# ------------------------------------------------------------------- 6. boundary faces -> families
+log "=== 6. boundary faces -> families"
+set t [state]
+log "  blocking families: $FAMS"
+array set FKEY {}
+foreach e $FACES { set FKEY([join [lsort -integer [lindex $e 1]] ,]) [lindex $e 1] }
+proc stored_order {f} {
+    global FKEY
+    set k [join [lsort -integer $f] ,]
+    if {[info exists FKEY($k)]} { return $FKEY($k) }
+    return ""
+}
+array set NOK {}; array set NTOT {}
+foreach r $BFACES {
+    set fam [lindex $r 0]
+    set f {}
+    foreach {i j k} [lrange $r 1 end] { lappend f $ID($i,$j,$k) }
+    set fi [lsearch -exact $FAMS $fam]
+    if {$fi < 0} { log "  !! family $fam not in the blocking FAMILIES list"; continue }
+    set o [stored_order $f]
+    if {$o eq ""} { log "  !! face {$f} not found in SUPERFACES"; continue }
+    if {![info exists NTOT($fam)]} { set NTOT($fam) 0; set NOK($fam) 0 }
+    incr NTOT($fam)
+    if {[catch {uplevel #0 [list ic_hex_project_face node_numbers $o [expr {$fi+1}] $fam]} res]} { log "  !! project_face {$o} $fam: $res" } else { incr NOK($fam) }
+}
+foreach fam [array names NTOT] { log "  $fam: $NOK($fam) / $NTOT($fam) faces associated" }
+
+# ------------------------------------------------------------------- 7. boundary edges -> CAD curves
+log "=== 7. boundary edges -> CAD curves"
+proc edge_curve_ok {t a b} {
+    set i [string first "\nEDGE_CURVES" $t]; set j [string first "\nDEFAULT_BUNCHING" $t]
+    if {$i < 0} { return 0 }
+    if {$j < 0} { set j [string length $t] }
+    set sec [string range $t $i $j]
+    return [expr {[regexp "\n$a $b " $sec] || [regexp "\n$b $a " $sec]}]
+}
+set EC_FORM ""
+set ecforms {
+    {ic_hex_set_edge_projection $a $b 0 1 $c}
+    {ic_hex_set_edge_projection $a $b $c}
+    {ic_hex_set_edge_projection [list $a $b] 0 1 $c}
+}
+set nok 0; set ntot 0
+foreach r $ECURVES {
+    foreach {i1 j1 k1 i2 j2 k2 c} $r break
+    set a $ID($i1,$j1,$k1); set b $ID($i2,$j2,$k2)
+    incr ntot
+    set forms [expr {$EC_FORM ne "" ? [list $EC_FORM] : $ecforms}]
+    foreach f $forms {
+        set cmd [subst $f]
+        if {[catch {uplevel #0 $cmd} res]} { log "    ($cmd failed: $res)"; continue }
+        if {$EC_FORM eq ""} {
+            set t [state]
+            if {![edge_curve_ok $t $a $b]} { log "    ($cmd ran, but the edge shows no curve)"; continue }
+            set EC_FORM $f; log "  edge association form: $f"
+        }
+        incr nok; break
+    }
+}
+set t [state]
+set nver 0
+foreach r $ECURVES { foreach {i1 j1 k1 i2 j2 k2 c} $r break; if {[edge_curve_ok $t $ID($i1,$j1,$k1) $ID($i2,$j2,$k2)]} { incr nver } }
+log "  edges associated to curves: $nver / $ntot (verified in the blocking file)"
+
+# ------------------------------------------------------------------- 8. finish
+log "=== 8. association audit (saved blocking)"
+set t [state]
+array set FCNT {}
+foreach e $FACES { set fc [lindex $e 0]; if {$fc > 0} { set fn [lindex $FAMS [expr {$fc-1}]]; if {![info exists FCNT($fn)]} { set FCNT($fn) 0 }; incr FCNT($fn) } }
+foreach fam [array names NTOT] { set c 0; if {[info exists FCNT($fam)]} { set c $FCNT($fam) }; log "  faces $fam: $c / $NTOT($fam) in SUPERFACES" }
+set nfree 0
+foreach e $FACES { if {[lindex $e 0] > 0} { set fn [lindex $FAMS [expr {[lindex $e 0]-1}]]; if {![info exists NTOT($fn)]} { incr nfree } } }
+log "  faces carrying a family not in the design (should be 0): $nfree"
+log "  edges on curves: $nver / $ntot"
+set npt 0
+array set VTYPE {}
+foreach line [split $t "
+"] {
+    if {[regexp {^\s*\S+\s+\S+\s+\S+\s+(\S+)\s+(\S+)\s+(\d+)\s+x\s} $line -> ty tg id]} { set VTYPE($id) [list $ty $tg] }
+}
+foreach r $VPOINTS {
+    foreach {i j k p} $r break
+    set id $ID($i,$j,$k)
+    if {[info exists VTYPE($id)]} { log "  vertex $id ($p): projection type/target $VTYPE($id)"; if {[lindex $VTYPE($id) 0] eq "0"} { incr npt } }
+}
+log "  vertices on points (type 0): $npt / [llength $VPOINTS]"
+catch {run "ic_hex_save_blocking [file join $WD OHNE_B9Q.blk]"}
+log "=== done. Blocking saved as OHNE_B9Q.blk."
+log "    Next: Blocking > Pre-Mesh (Recompute). Expected cells (half): 49728."
+catch {file delete -force [file join $WD _ohneb9q_state.blk]}
+close $LOGF
+}

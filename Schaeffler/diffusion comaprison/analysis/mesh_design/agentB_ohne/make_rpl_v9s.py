@@ -6,12 +6,13 @@ import design_v9s as M, design_v4 as D, design_v7 as D7
 import make_rpl_v9 as R
 
 nm, out = sys.argv[1], sys.argv[2]
-P = json.load(open("v9s_%s_params.json" % nm))
+sfx = sys.argv[3] if len(sys.argv) > 3 else ""
+P = json.load(open("v9s_%s%s_params.json" % (nm, sfx)))
 M.RING_LAYER_SCALE = P.get("ring", False); M.JUNCTION = P.get("junction", False)
 tag = {"half": "B9H", "quarter": "B9Q"}[nm]
 S0 = M.configure(P["r"], tuple(P["nk"]), P["core"], m_wall=P.get("m_wall", 2))
 R.D2 = types.SimpleNamespace(setup=lambda: M.configure(P["r"], tuple(P["nk"]), P["core"], m_wall=P.get("m_wall", 2)), make_FK=D7.make_FK, mesh=D7.mesh)
-tmp = os.path.join(out, "_tmp"); stats = R.main("V_v9s_%s.npy" % nm, tmp)
+tmp = os.path.join(out, "_tmp"); stats = R.main("V_v9s_%s%s.npy" % (nm, sfx), tmp)
 t = open(os.path.join(tmp, "build_OHNE_B9.rpl")).read()
 t = t.replace("mesh-v7 = v6 with 8 um wall cells", "mesh-v7 %s-count sensitivity mesh, r %.2f, %d/%d layers" % (nm, P["r"], *P["nk"]))
 t = t.replace("ohne-pressure-outlet-triangle_v7.prj", "ohne-pressure-outlet-triangle_v7%s.prj" % tag[-1].lower())
