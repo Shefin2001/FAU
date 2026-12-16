@@ -1,0 +1,36 @@
+# Written by ICEM CFD 25.2, user sg750101, Wed Dec 16 13:46:10 Mitteleuropäische Zeit 2026
+
+begin family SYMMETRY_PLANE_-_GAP
+    begin solver "Ansys"
+    end solver "Ansys"
+end family SYMMETRY_PLANE_-_GAP
+
+begin family SIDE-GAP
+    begin solver "Ansys"
+    end solver "Ansys"
+end family SIDE-GAP
+
+begin family FRONT-GAP
+    begin solver "Ansys"
+    end solver "Ansys"
+end family FRONT-GAP
+
+begin family TRACK-GAP
+    begin solver "Ansys"
+    end solver "Ansys"
+end family TRACK-GAP
+
+begin family BALL-GAP
+    begin solver "Ansys"
+    end solver "Ansys"
+end family BALL-GAP
+
+begin family YZ_SYM_PLANE
+    begin solver "Ansys"
+    end solver "Ansys"
+end family YZ_SYM_PLANE
+
+begin family GAP_1/GAP_HEXAMESH_REGION_11_1
+    begin solver "Ansys"
+    end solver "Ansys"
+end family GAP_1/GAP_HEXAMESH_REGION_11_1

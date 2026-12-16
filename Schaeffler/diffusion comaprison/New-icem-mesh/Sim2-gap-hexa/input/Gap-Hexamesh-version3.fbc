@@ -1,0 +1,10 @@
+# family_boco file written by ICEM CFD by sg750101 on Wed Dec 16 13:46:09 Mitteleuropäische Zeit 2026
+## solver Ansys
+"SYMMETRY_PLANE_-_GAP"
+"SIDE-GAP"
+"FRONT-GAP"
+"TRACK-GAP"
+"BALL-GAP"
+"YZ_SYM_PLANE"
+"GAP_1/GAP_HEXAMESH_REGION_11_1"
+
