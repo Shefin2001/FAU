@@ -1,0 +1,50 @@
+vertex  21 (0, 0, 0) type 0 VERT12       |stored-ref|   0.0000 um  Sim2 node off exact curve nan um
+vertex  22 (0, 0, 3) type 0 VERT4        |stored-ref|   0.0000 um  Sim2 node off exact curve nan um
+vertex  25 (0, 1, 0) type 0 VERT7        |stored-ref|   0.0000 um  Sim2 node off exact curve nan um
+vertex  26 (0, 1, 3) type 0 VERT8        |stored-ref|   0.0000 um  Sim2 node off exact curve nan um
+vertex  37 (2, 0, 0) type 0 VERT11       |stored-ref|   0.0000 um  Sim2 node off exact curve nan um
+vertex  38 (2, 0, 3) type 0 VERT10       |stored-ref|   0.0000 um  Sim2 node off exact curve nan um
+vertex  41 (2, 1, 0) type 0 VERT9        |stored-ref|   0.0000 um  Sim2 node off exact curve nan um
+vertex  42 (2, 1, 3) type 0 VERT5        |stored-ref|   0.0000 um  Sim2 node off exact curve nan um
+vertex  69 (1, 0, 0) type 1 EDGE28       |stored-ref|   0.0000 um  Sim2 node off exact curve 0.0000 um
+vertex  70 (1, 1, 0) type 1 EDGE27       |stored-ref|   0.0001 um  Sim2 node off exact curve 0.2504 um
+vertex  73 (1, 0, 3) type 1 EDGE26       |stored-ref|   0.0001 um  Sim2 node off exact curve 0.0000 um
+vertex  74 (1, 1, 3) type 1 EDGE25       |stored-ref|   1.1876 um  Sim2 node off exact curve 0.2456 um
+vertex  86 (0, 0, 1) type 1 EDGE35       |stored-ref|   0.0002 um  Sim2 node off exact curve 0.2249 um
+vertex  87 (1, 0, 1) type 2 (surface, stored xyz) |stored-ref|   0.0001 um  Sim2 node off exact curve nan um
+vertex  88 (2, 0, 1) type 1 EDGE24       |stored-ref|   0.1511 um  Sim2 node off exact curve 0.2249 um
+vertex  91 (0, 1, 1) type 1 EDGE33       |stored-ref|   0.1520 um  Sim2 node off exact curve 0.0854 um
+vertex  92 (1, 1, 1) type 2 (surface, stored xyz) |stored-ref|   1.5012 um  Sim2 node off exact curve nan um
+vertex  93 (2, 1, 1) type 1 EDGE21       |stored-ref|   0.5636 um  Sim2 node off exact curve 0.0841 um
+vertex 106 (0, 0, 2) type 0 VERT13       |stored-ref|   0.0000 um  Sim2 node off exact curve nan um
+vertex 107 (1, 0, 2) type 1 EDGE29       |stored-ref|   1.4133 um  Sim2 node off exact curve 0.0000 um
+vertex 108 (2, 0, 2) type 0 VERT6        |stored-ref|   0.0000 um  Sim2 node off exact curve nan um
+vertex 111 (0, 1, 2) type 1 EDGE33       |stored-ref|   0.0001 um  Sim2 node off exact curve 0.1327 um
+vertex 112 (1, 1, 2) type 2 (surface, stored xyz) |stored-ref|   7.1636 um  Sim2 node off exact curve nan um
+vertex 113 (2, 1, 2) type 1 EDGE21       |stored-ref|   0.0001 um  Sim2 node off exact curve 0.1377 um
+edge  21- 69 (0, 0, 0)-(1, 0, 0) -> EDGE28 (composite 12 ['EDGE28']) d 0.0000 um
+edge  21- 25 (0, 0, 0)-(0, 1, 0) -> EDGE34 (composite 7 ['EDGE34']) d 0.0001 um
+edge  21- 86 (0, 0, 0)-(0, 0, 1) -> EDGE35 (composite 8 ['EDGE35', 'EDGE36']) d 0.1133 um
+edge  69- 37 (1, 0, 0)-(2, 0, 0) -> EDGE28 (composite 12 ['EDGE28']) d 0.0000 um
+edge  37- 41 (2, 0, 0)-(2, 1, 0) -> EDGE23 (composite 2 ['EDGE23']) d 0.0001 um
+edge  37- 88 (2, 0, 0)-(2, 0, 1) -> EDGE24 (composite 1 ['EDGE24', 'EDGE22']) d 0.1133 um
+edge  25- 70 (0, 1, 0)-(1, 1, 0) -> EDGE27 (composite 13 ['EDGE27']) d 0.0052 um
+edge  25- 91 (0, 1, 0)-(0, 1, 1) -> EDGE33 (composite 6 ['EDGE33']) d 0.1209 um
+edge  70- 41 (1, 1, 0)-(2, 1, 0) -> EDGE27 (composite 13 ['EDGE27']) d 0.2449 um
+edge  41- 93 (2, 1, 0)-(2, 1, 1) -> EDGE21 (composite 3 ['EDGE21']) d 0.1188 um
+edge  86-106 (0, 0, 1)-(0, 0, 2) -> EDGE35 (composite 8 ['EDGE35', 'EDGE36']) d 0.0341 um
+edge  88-108 (2, 0, 1)-(2, 0, 2) -> EDGE24 (composite 1 ['EDGE24', 'EDGE22']) d 0.0341 um
+edge  91-111 (0, 1, 1)-(0, 1, 2) -> EDGE33 (composite 6 ['EDGE33']) d 0.0931 um
+edge  93-113 (2, 1, 1)-(2, 1, 2) -> EDGE21 (composite 3 ['EDGE21']) d 0.0924 um
+edge 106-107 (0, 0, 2)-(1, 0, 2) -> EDGE29 (composite 14 ['EDGE29']) d 0.0000 um
+edge 106- 22 (0, 0, 2)-(0, 0, 3) -> EDGE36 (composite 8 ['EDGE35', 'EDGE36']) d 0.0000 um
+edge 107-108 (1, 0, 2)-(2, 0, 2) -> EDGE29 (composite 14 ['EDGE29']) d 0.0000 um
+edge 108- 38 (2, 0, 2)-(2, 0, 3) -> EDGE22 (composite 1 ['EDGE24', 'EDGE22']) d 0.0000 um
+edge 111- 26 (0, 1, 2)-(0, 1, 3) -> EDGE33 (composite 6 ['EDGE33']) d 0.2778 um
+edge 113- 42 (2, 1, 2)-(2, 1, 3) -> EDGE21 (composite 3 ['EDGE21']) d 0.2712 um
+edge  22- 73 (0, 0, 3)-(1, 0, 3) -> EDGE26 (composite 10 ['EDGE26']) d 0.0000 um
+edge  22- 26 (0, 0, 3)-(0, 1, 3) -> EDGE14 (composite 5 ['EDGE14']) d 0.0001 um
+edge  73- 38 (1, 0, 3)-(2, 0, 3) -> EDGE26 (composite 10 ['EDGE26']) d 0.0000 um
+edge  38- 42 (2, 0, 3)-(2, 1, 3) -> EDGE30 (composite 4 ['EDGE30']) d 0.0001 um
+edge  26- 74 (0, 1, 3)-(1, 1, 3) -> EDGE25 (composite 11 ['EDGE25']) d 0.0045 um
+edge  74- 42 (1, 1, 3)-(2, 1, 3) -> EDGE25 (composite 11 ['EDGE25']) d 0.2552 um

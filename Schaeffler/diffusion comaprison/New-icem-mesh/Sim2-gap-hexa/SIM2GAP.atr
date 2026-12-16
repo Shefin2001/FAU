@@ -1,0 +1,61 @@
+# attributes for SIM2GAP
+
+begin family GAP-FRONT
+    begin solver "Ansys"
+    end solver "Ansys"
+end family GAP-FRONT
+
+begin family GAP-BALL-FRONT
+    begin solver "Ansys"
+    end solver "Ansys"
+end family GAP-BALL-FRONT
+
+begin family GAP-SYMPLANE-FRONT
+    begin solver "Ansys"
+    end solver "Ansys"
+end family GAP-SYMPLANE-FRONT
+
+begin family GAP-SIDE-FRONT
+    begin solver "Ansys"
+    end solver "Ansys"
+end family GAP-SIDE-FRONT
+
+begin family GAP-TRACK-FRONT
+    begin solver "Ansys"
+    end solver "Ansys"
+end family GAP-TRACK-FRONT
+
+begin family GAP-HEXAMESH_1/GAP-HEXAMESH_HEXAMESH-GAP1_1
+    begin solver "Ansys"
+    end solver "Ansys"
+end family GAP-HEXAMESH_1/GAP-HEXAMESH_HEXAMESH-GAP1_1
+
+begin family SOLID
+    begin solver "Ansys"
+    end solver "Ansys"
+end family SOLID
+
+begin family GAP-BALL_REAR
+    begin solver "Ansys"
+    end solver "Ansys"
+end family GAP-BALL_REAR
+
+begin family GAP-REAR
+    begin solver "Ansys"
+    end solver "Ansys"
+end family GAP-REAR
+
+begin family GAP-SIDE_REAR
+    begin solver "Ansys"
+    end solver "Ansys"
+end family GAP-SIDE_REAR
+
+begin family GAP-SYMPLANE_REAR
+    begin solver "Ansys"
+    end solver "Ansys"
+end family GAP-SYMPLANE_REAR
+
+begin family GAP-TRACK_REAR
+    begin solver "Ansys"
+    end solver "Ansys"
+end family GAP-TRACK_REAR
