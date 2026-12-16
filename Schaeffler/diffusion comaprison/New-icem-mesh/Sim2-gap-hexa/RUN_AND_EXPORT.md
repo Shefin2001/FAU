@@ -68,9 +68,12 @@ Selection reminders:
     * If the `_REAR` parts already exist, use Add to Part instead.
 17. Delete Empty Parts. Save as `SIM2GAP_full.uns`.
 
+17b. Zone type: Output → Boundary Conditions → Volumes → SOLID → **Fluid**. Without this, SOLID is written as a *solid* cell zone, as in the Sim2 gap file. If it still arrives as solid, change it in Fluent: Cell Zone Conditions → SOLID → Type fluid.
+
 ## Part 6: Export and check
 18. Output → Select solver **ANSYS Fluent** → Write input.
     * 3D, scale 1, file `SIM2GAP_full.msh`.
-19. Run `python compare_sim2gap.py SIM2GAP_full.msh` (or send me the file).
+19. Run `python compare_sim2gap.py SIM2GAP_full.msh` and `python oq_structured.py SIM2GAP_full.msh` (or send me the file).
+    * Sim2 orthogonal quality, Fluent definition: min 0.7705 (4 contact cells < 0.8), median 0.989.
     * Pass: max node offset **< 0.01 µm**, 183,600 hexa, 205,073 nodes.
     * Sim2 zones for reference: 1,020 / 9,180 / 900 / 900 / 9,180 faces for FRONT / BALL / SYMPLANE / SIDE / TRACK on each side.
