@@ -1,0 +1,37 @@
+Cells inside the box (half model): Sim2 183600, v7 97296, v8 112140
+Layers across the gap: Sim2 10, v7 12, v8 12
+Whole emulated mesh (mirrored): v7 395064 cells, v8 448632 cells
+
+== across-gap layer law per region (medians over columns; wall/h = first cell / gap height)
+Sim2  wedge x 2.0-2.9, z<1.2       n   2736 | wall/h 0.090 | max layer/h 0.105 (p95 0.117) | nbr ratio med 1.090 p95 1.097 max 1.098 | thickest cell um med 7.9 max 16.5
+Sim2  wedge x 2.0-2.9, z 1.2-1.8   n    792 | wall/h 0.090 | max layer/h 0.106 (p95 0.107) | nbr ratio med 1.076 p95 1.091 max 1.093 | thickest cell um med 12.1 max 21.2
+Sim2  contact x 2.94-3.54, z<1.2   n   9652 | wall/h 0.095 | max layer/h 0.103 (p95 0.115) | nbr ratio med 1.048 p95 1.099 max 1.100 | thickest cell um med 2.8 max 24.2
+Sim2  box edge x 1.61-2.0, z<1.2   n   1216 | wall/h 0.089 | max layer/h 0.106 (p95 0.118) | nbr ratio med 1.099 p95 1.100 max 1.100 | thickest cell um med 18.3 max 24.2
+v7    wedge x 2.0-2.9, z<1.2       n   2520 | wall/h 0.041 | max layer/h 0.141 (p95 0.146) | nbr ratio med 1.359 p95 1.389 max 1.411 | thickest cell um med 10.3 max 23.4
+v7    wedge x 2.0-2.9, z 1.2-1.8   n    648 | wall/h 0.045 | max layer/h 0.143 (p95 0.157) | nbr ratio med 1.378 p95 1.463 max 1.489 | thickest cell um med 16.2 max 31.4
+v7    contact x 2.94-3.54, z<1.2   n   2520 | wall/h 0.083 | max layer/h 0.084 (p95 0.084) | nbr ratio med 1.005 p95 1.005 max 1.006 | thickest cell um med 1.1 max 4.2
+v7    box edge x 1.61-2.0, z<1.2   n   1050 | wall/h 0.037 | max layer/h 0.143 (p95 0.152) | nbr ratio med 1.372 p95 1.417 max 1.436 | thickest cell um med 24.1 max 34.7
+v8    wedge x 2.0-2.9, z<1.2       n   2844 | wall/h 0.075 | max layer/h 0.093 (p95 0.094) | nbr ratio med 1.079 p95 1.090 max 1.091 | thickest cell um med 6.9 max 14.4
+v8    wedge x 2.0-2.9, z 1.2-1.8   n    792 | wall/h 0.075 | max layer/h 0.091 (p95 0.092) | nbr ratio med 1.056 p95 1.071 max 1.075 | thickest cell um med 10.4 max 18.1
+v8    contact x 2.94-3.54, z<1.2   n   2844 | wall/h 0.083 | max layer/h 0.084 (p95 0.084) | nbr ratio med 1.005 p95 1.005 max 1.006 | thickest cell um med 1.1 max 4.3
+v8    box edge x 1.61-2.0, z<1.2   n   1185 | wall/h 0.072 | max layer/h 0.093 (p95 0.094) | nbr ratio med 1.085 p95 1.088 max 1.088 | thickest cell um med 15.7 max 21.1
+
+== z spacing Lz on the track row, at x = 2.5 (um)
+z 0.06: Sim2  14.0 | v7  12.0 | v8  12.0
+z 0.30: Sim2  14.0 | v7  13.8 | v8  12.7
+z 0.60: Sim2  14.0 | v7  16.3 | v8  14.2
+z 0.90: Sim2  18.5 | v7  24.6 | v8  19.6
+z 1.20: Sim2  23.3 | v7  30.3 | v8  23.6
+z 1.50: Sim2  27.5 | v7  33.8 | v8  27.5
+z 1.75: Sim2  31.6 | v7  35.8 | v8  31.1
+z 1.90: Sim2  31.6 | v7  41.9 | v8  31.6
+
+== emulator check: v7 emulated vs v7 Fluent case, layer/h from the track (column nearest)
+x 2.0 z 0.05: Fluent (12 layers) 0.038 0.050 0.064 0.080 0.099 0.118 0.135 0.136 0.101 0.078 0.058 0.043
+           emulator (12 layers) 0.036 0.048 0.063 0.081 0.100 0.121 0.139 0.138 0.102 0.076 0.056 0.041   max |diff| 0.0041 h
+x 2.5 z 0.05: Fluent (12 layers) 0.045 0.054 0.067 0.081 0.097 0.113 0.129 0.129 0.099 0.077 0.061 0.048
+           emulator (12 layers) 0.034 0.047 0.062 0.080 0.100 0.121 0.140 0.138 0.102 0.076 0.056 0.042   max |diff| 0.0117 h
+x 2.9 z 0.05: Fluent (12 layers) 0.073 0.076 0.079 0.083 0.087 0.092 0.096 0.095 0.087 0.081 0.077 0.074
+           emulator (12 layers) 0.072 0.075 0.078 0.083 0.088 0.093 0.097 0.096 0.088 0.081 0.077 0.074   max |diff| 0.0014 h
+x 2.5 z 1.0: Fluent (12 layers) 0.047 0.055 0.065 0.078 0.095 0.113 0.132 0.130 0.098 0.076 0.061 0.050
+           emulator (12 layers) 0.041 0.051 0.063 0.078 0.096 0.117 0.139 0.135 0.100 0.075 0.058 0.046   max |diff| 0.0074 h
