@@ -1,0 +1,487 @@
+# =====================================================================================================
+# build_SIM2GAP.rpl - ICEM CFD 2025 R2 replay script: the Simulation 2 gap hexa blocking, rebuilt from scratch
+# Source: Hexamesh-blocked_testttt.blk + Hexamesh-blocked_testttt.tin (24 Nov 2026). Half domain x 1.6135-3.54 mm,
+# mirrored later about x = 3.54. 6 blocks, 24 vertices, 46 edges, 26 edge->curve, 6 ball faces projected.
+# Expected after Pre-Mesh: 91,800 hexa / 103,103 nodes (half); mirrored 183,600 hexa / 205,073 nodes.
+# Run: File > Open Project > SIM2GAP.prj (loads Hexamesh-blocked_testttt.tin); File > Replay Scripts >
+#      Run from script file > build_SIM2GAP.rpl. Log: build_STAGE1_log.txt, state: build_STAGE1_sim2part_state.blk.
+# =====================================================================================================
+set ::STAGE1_SCRIPT [info script]
+uplevel #0 {
+set WD [file dirname $::STAGE1_SCRIPT]
+if {$WD eq "" || $WD eq "."} { set WD [pwd] }
+set PART SOLID
+# vertices: {i j k type assoc x y z}  i: x 1.6135|3.1539|3.54, j: track|ball, k: z 0|0.6023|1.8|1.9265 (metres)
+#   type 0 = on CAD point, 1 = on CAD curve, 2 = face vertex (projected to the surface at meshing)
+set VERTS {
+{0 0 0 0 {VERT12} 0.00161349994596 0.00190000003204 0}
+{0 0 3 0 {VERT4} 0.00161349994596 0.00200000009499 0.00192650000099}
+{0 1 0 0 {VERT7} 0.00161349994596 0.00209885858931 0}
+{0 1 3 0 {VERT8} 0.00161349994596 0.00229996209964 0.00192650000099}
+{2 0 0 0 {VERT11} 0.00353999994695 0.00190000003204 0}
+{2 0 3 0 {VERT10} 0.00353999994695 0.00200000009499 0.00192650000099}
+{2 1 0 0 {VERT9} 0.00353999994695 0.00190200004727 0}
+{2 1 3 0 {VERT5} 0.00353999994695 0.00209885858931 0.00192650000099}
+{1 0 0 1 {EDGE28} 0.00315393645 0.0019 0}
+{1 1 0 1 {EDGE27} 0.00315389129964 0.00191007954113 0}
+{1 0 3 1 {EDGE26} 0.0031499999306 0.002 0.0019265}
+{1 1 3 1 {EDGE25} 0.0031499536623 0.00210726267073 0.0019265}
+{0 0 1 1 {EDGE35} 0.0016135 0.0019113925836 0.00060234463637}
+{1 0 1 2 {} 0.00315393645 0.00191139267 0.000602344633}
+{2 0 1 1 {EDGE24} 0.00354 0.00191139281159 0.000602350500167}
+{0 1 1 1 {EDGE33} 0.0016135 0.00211841132243 0.000602334368771}
+{1 1 1 2 {} 0.00315393645 0.001930927966 0.000602344633}
+{2 1 1 1 {EDGE21} 0.00354 0.00192115136767 0.000602381893306}
+{0 0 2 0 {VERT13} 0.00161349994596 0.00200000009499 0.00179999996908}
+{1 0 2 1 {EDGE29} 0.00315393645 0.002 0.0018}
+{2 0 2 0 {VERT6} 0.00353999994695 0.00200000009499 0.00179999996908}
+{0 1 2 1 {EDGE33} 0.0016135 0.00227497699022 0.00180339174025}
+{1 1 2 2 {} 0.00315393645 0.00207467377 0.00180141333}
+{2 1 2 1 {EDGE21} 0.00354 0.00207467373687 0.00180471468015}
+}
+# edges: {i1 j1 k1 i2 j2 k2 nodes h1 r1 h2 r2 lawcode lmax}  h1 at the first vertex; law codes as stored in the .blk
+set EDGES {
+{0 0 0 0 1 0 11 1.63062e-05 1.1 1.63062e-05 1.1 0 0}
+{0 0 0 1 0 0 63 4e-05 2 1.4e-05 2 4 0}
+{0 0 0 0 0 1 44 1.38975e-05 2 1.38975e-05 2 1 1.38975e-05}
+{0 0 3 0 1 3 11 2.45966e-05 1.1 2.45966e-05 1.1 0 0}
+{0 0 3 1 0 3 63 4e-05 2 1.4e-05 2 4 0}
+{0 0 2 0 0 3 5 3.14362e-05 2 3.14362e-05 2 1 3.14363e-05}
+{0 1 0 1 1 0 63 4e-05 2 1.4e-05 2 4 0}
+{0 1 0 0 1 1 44 1.39532e-05 2 1.39532e-05 2 1 1.39532e-05}
+{0 1 3 1 1 3 63 4e-05 2 1.4e-05 2 4 0}
+{0 1 2 0 1 3 5 3.16071e-05 2 3.16071e-05 2 1 3.16071e-05}
+{2 0 0 2 1 0 11 1.64e-07 1.1 1.64e-07 1.1 0 0}
+{1 0 0 2 0 0 29 1.3828e-05 2 1.3828e-05 2 1 1.3828e-05}
+{2 0 0 2 0 1 44 1.38975e-05 2 1.38975e-05 2 1 1.38975e-05}
+{2 0 3 2 1 3 11 8.10632e-06 1.1 8.10632e-06 1.1 0 0}
+{1 0 3 2 0 3 29 1.3828e-05 2 1.3828e-05 2 1 1.3828e-05}
+{2 0 2 2 0 3 5 3.14362e-05 2 3.14362e-05 2 1 3.14363e-05}
+{1 1 0 2 1 0 29 1.39e-05 2 1.39e-05 2 1 1.39e-05}
+{2 1 0 2 1 1 44 1.395e-05 2 1.395e-05 2 1 1.395e-05}
+{1 1 3 2 1 3 29 1.39031e-05 2 1.39031e-05 2 1 1.39031e-05}
+{2 1 2 2 1 3 5 3.15999e-05 2 3.15999e-05 2 1 3.16e-05}
+{1 0 0 1 1 0 11 3.43183e-06 1.1 3.43183e-06 1.1 0 0}
+{1 0 0 1 0 1 44 1.38953e-05 2 1.38953e-05 2 1 1.38953e-05}
+{1 1 0 1 1 1 44 1.39495e-05 2 1.39495e-05 2 1 1.39495e-05}
+{1 0 3 1 1 3 11 1.14446e-05 1.1 1.14446e-05 1.1 0 0}
+{1 0 2 1 0 3 5 3.14786e-05 2 3.14786e-05 2 1 3.14786e-05}
+{1 1 2 1 1 3 5 3.16014e-05 2 3.16014e-05 2 1 3.16014e-05}
+{0 0 1 1 0 1 63 4e-05 2 1.4e-05 2 4 0}
+{0 0 1 0 1 1 11 1.88882e-05 1.1 1.88882e-05 1.1 0 0}
+{0 0 1 0 0 2 56 1.4e-05 2 3.2e-05 2 4 0}
+{1 0 1 2 0 1 29 1.3828e-05 2 1.3828e-05 2 1 1.3828e-05}
+{1 0 1 1 1 1 11 5.92737e-06 1.1 5.92737e-06 1.1 0 0}
+{1 0 1 1 0 2 56 1.4e-05 2 3.2e-05 2 4 0}
+{2 0 1 2 1 1 11 2.6376e-06 1.1 2.6376e-06 1.1 0 0}
+{2 0 1 2 0 2 56 1.4e-05 2 3.2e-05 2 4 0}
+{0 1 1 1 1 1 63 4e-05 2 1.4e-05 2 4 0}
+{0 1 1 0 1 2 56 1.4e-05 2 3.2e-05 2 4 0}
+{1 1 1 2 1 1 29 1.3901e-05 2 1.3901e-05 2 1 1.3901e-05}
+{1 1 1 1 1 2 56 1.4e-05 2 3.2e-05 2 4 0}
+{2 1 1 2 1 2 56 1.4e-05 2 3.2e-05 2 4 0}
+{0 0 2 1 0 2 63 4e-05 2 1.4e-05 2 4 0}
+{0 0 2 0 1 2 11 2.35138e-05 1.1 2.35138e-05 1.1 0 0}
+{1 0 2 2 0 2 29 1.38299e-05 2 1.38299e-05 2 1 1.383e-05}
+{1 0 2 1 1 2 11 1.09185e-05 1.1 1.09185e-05 1.1 0 0}
+{2 0 2 2 1 2 11 7.04636e-06 1.1 7.04636e-06 1.1 0 0}
+{0 1 2 1 1 2 63 4e-05 2 1.4e-05 2 4 0}
+{1 1 2 2 1 2 29 1.39029e-05 2 1.39029e-05 2 1 1.39029e-05}
+}
+# edges on CAD curves: {i1 j1 k1 i2 j2 k2 CURVE}
+set ECURVES {
+{0 0 0 1 0 0 EDGE28}
+{0 0 0 0 1 0 EDGE34}
+{0 0 0 0 0 1 EDGE35}
+{1 0 0 2 0 0 EDGE28}
+{2 0 0 2 1 0 EDGE23}
+{2 0 0 2 0 1 EDGE24}
+{0 1 0 1 1 0 EDGE27}
+{0 1 0 0 1 1 EDGE33}
+{1 1 0 2 1 0 EDGE27}
+{2 1 0 2 1 1 EDGE21}
+{0 0 1 0 0 2 EDGE35}
+{2 0 1 2 0 2 EDGE24}
+{0 1 1 0 1 2 EDGE33}
+{2 1 1 2 1 2 EDGE21}
+{0 0 2 1 0 2 EDGE29}
+{0 0 2 0 0 3 EDGE36}
+{1 0 2 2 0 2 EDGE29}
+{2 0 2 2 0 3 EDGE22}
+{0 1 2 0 1 3 EDGE33}
+{2 1 2 2 1 3 EDGE21}
+{0 0 3 1 0 3 EDGE26}
+{0 0 3 0 1 3 EDGE14}
+{1 0 3 2 0 3 EDGE26}
+{2 0 3 2 1 3 EDGE30}
+{0 1 3 1 1 3 EDGE25}
+{1 1 3 2 1 3 EDGE25}
+}
+# outline edges of the unsplit block -> curve (corners only, before splitting)
+set OUTLINE {
+{0 0 0 0 0 3 EDGE35}
+{0 0 0 0 1 0 EDGE34}
+{0 0 0 2 0 0 EDGE28}
+{0 0 3 0 1 3 EDGE14}
+{0 0 3 2 0 3 EDGE26}
+{0 1 0 0 1 3 EDGE33}
+{0 1 0 2 1 0 EDGE27}
+{0 1 3 2 1 3 EDGE25}
+{2 0 0 2 0 3 EDGE24}
+{2 0 0 2 1 0 EDGE23}
+{2 0 3 2 1 3 EDGE30}
+{2 1 0 2 1 3 EDGE21}
+}
+# projected faces: {FAMILY i1 j1 k1 ... i4 j4 k4}
+set BFACES {
+{GAP-BALL-FRONT 0 1 0 0 1 1 1 1 0 1 1 1}
+{GAP-BALL-FRONT 2 1 0 2 1 1 1 1 0 1 1 1}
+{GAP-BALL-FRONT 0 1 1 0 1 2 1 1 1 1 1 2}
+{GAP-BALL-FRONT 1 1 1 1 1 2 2 1 1 2 1 2}
+{GAP-BALL-FRONT 0 1 3 0 1 2 1 1 3 1 1 2}
+{GAP-BALL-FRONT 2 1 3 2 1 2 1 1 3 1 1 2}
+}
+
+set LOGF [open [file join $WD build_STAGE1_log.txt] w]
+proc log {s} { global LOGF; puts $LOGF $s; flush $LOGF; catch {mess "$s\n"} }
+proc run {cmd} {
+    log "  > $cmd"
+    if {[catch {uplevel #0 $cmd} res]} { log "  !! FAILED: $res"; error "step failed: $cmd -> $res" }
+    return $res
+}
+proc tryc {cmd} {
+    if {[catch {uplevel #0 $cmd} res]} { log "  !! $cmd -> $res"; return 0 }
+    log "  > $cmd"; return 1
+}
+# ---- read the blocking state back from a saved .blk
+proc state {{f ""}} {
+    global WD VX VT LIVE FACES FAMS RAT EC BLK BMAT
+    if {$f eq ""} { set f [file join $WD _stage1_tmp.blk] }
+    catch {file delete -force $f}
+    uplevel #0 [list ic_hex_save_blocking $f]
+    set fh [open $f r]; set t [read $fh]; close $fh
+    catch {unset VX}; catch {unset VT}; array set VX {}; array set VT {}
+    set i [string first "\nNODES" $t]; set j [string first "\nSUPERBLOCKS" $t]; set k [string first "\nSUPERFACES" $t]
+    foreach line [split [string range $t $i $j] "\n"] {
+        if {[regexp {^\s*(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+(\d+)\s+x\s} $line -> x y z ty tg id]} {
+            set VX($id) [list $x $y $z]; set VT($id) "$ty $tg"
+        }
+    }
+    set LIVE {}; global BLK BMAT; catch {unset BLK}; catch {unset BMAT}; array set BLK {}; array set BMAT {}
+    foreach {all b mat vs} [regexp -all -inline {\{ (\d+) 2 2 2 (-?\d+) \S+ \S+ \S+ \{ ([\d\s]+)\}} [string range $t $j $k]] {
+        if {$mat != -1} { set BLK($b) [string trim $vs]; set BMAT($b) $mat; foreach v [string trim $vs] { if {[lsearch -exact $LIVE $v] < 0} { lappend LIVE $v } } }
+    }
+    set FAMS {}
+    set fi [string first "\nFAMILIES" $t]
+    set fb [string first "\{" $t $fi]; set fe [string first "\}" $t $fb]
+    foreach line [split [string range $t [expr {$fb+1}] [expr {$fe-1}]] "\n"] {
+        set line [string trim $line]; if {$line ne ""} { lappend FAMS [lindex $line 0] }
+    }
+    set e [string first "\nEDGE_CURVES" $t]; if {$e < 0} { set e [string length $t] }
+    set FACES {}
+    foreach {all fam vs} [regexp -all -inline {\{ 2 2 (-?\d+)\s+([\d\s]+)\}} [string range $t $k $e]] {
+        lappend FACES [list $fam [string trim $vs]]
+    }
+    catch {unset RAT}; array set RAT {}
+    set r [string first "\nEDGE_RATIOS" $t]
+    if {$r >= 0} {
+        foreach line [lrange [split [string range $t $r end] "\n"] 2 end] {
+            if {[string trim $line] eq "\}"} break
+            if {[regexp {^\s*(\d+)\s+(\d+)((\s+\S+){7})} $line -> a b rest]} { set RAT($a,$b) [string trim $rest] }
+        }
+    }
+    set EC [string range $t $e end]
+    return $t
+}
+# vertex at lattice (i j k): the column nearest in (x, z), then track (j = 0, lower y) or ball (j = 1, higher y).
+# Columns are >= 126 um apart in z and >= 386 um in x; track and ball can be only 2 um apart in y.
+foreach r $VERTS { foreach {i j k ty as x y z} $r break; set P($i,$j,$k) [list $x $y $z]; set TY($i,$j,$k) $ty; set AS($i,$j,$k) $as }
+proc pick {i j k} {
+    global P ID VX LIVE
+    foreach {x y z} $P($i,$j,$k) break
+    set c {}
+    foreach v $LIVE { foreach {a b cz} $VX($v) break; lappend c [list [expr {hypot($a-$x, $cz-$z)}] $b $v] }
+    set c [lsort -real -index 0 $c]
+    set two [lsort -real -index 1 [lrange $c 0 1]]
+    if {[lindex $c 1 0] > 5e-5 || [lindex $c 2 0] < 5e-5} { log "  !! column ($i,$k) not clean: [lrange $c 0 2]" }
+    set ID($i,$j,$k) [lindex $two $j 2]
+    foreach {a b cz} $VX($ID($i,$j,$k)) break
+    return [expr {sqrt(($a-$x)*($a-$x)+($b-$y)*($b-$y)+($cz-$z)*($cz-$z))}]
+}
+
+# ------------------------------------------------------------------- 1. one block on the part
+log "=== 1. initialize the blocking (part $PART)"
+run "ic_hex_initialize_mesh new_numbering new_blocking $PART"
+state
+log "  live vertices after initialize: [llength $LIVE]"
+if {[llength $LIVE] != 8} { error "expected 8 live vertices after initialize, got [llength $LIVE]" }
+
+# ------------------------------------------------------------------- 2. corners onto the domain
+log "=== 2. the 8 block corners onto the domain corners"
+set xs {}; set ys {}; set zs {}
+foreach v $LIVE { foreach {a b c} $VX($v) break; lappend xs $a; lappend ys $b; lappend zs $c }
+set xm [expr {([tcl::mathfunc::min {*}$xs]+[tcl::mathfunc::max {*}$xs])/2.0}]
+set ym [expr {([tcl::mathfunc::min {*}$ys]+[tcl::mathfunc::max {*}$ys])/2.0}]
+set zm [expr {([tcl::mathfunc::min {*}$zs]+[tcl::mathfunc::max {*}$zs])/2.0}]
+foreach v $LIVE {
+    foreach {a b c} $VX($v) break
+    set i [expr {$a < $xm ? 0 : 2}]; set j [expr {$b < $ym ? 0 : 1}]; set k [expr {$c < $zm ? 0 : 3}]
+    set ID($i,$j,$k) $v
+    foreach {x y z} $P($i,$j,$k) break
+    run "ic_hex_set_node_location x $x y $y z $z $v"
+}
+log "=== 2b. corners -> CAD points"
+foreach i {0 2} { foreach j {0 1} { foreach k {0 3} { run "ic_hex_move_node $ID($i,$j,$k) $AS($i,$j,$k)" } } }
+
+# ------------------------------------------------------------------- 3. outline edges -> curves (before splitting,
+#                                                                       so split vertices land on the curves)
+proc edge_curve_ok {a b} {
+    global EC
+    return [expr {[regexp "\n$a $b " $EC] || [regexp "\n$b $a " $EC]}]
+}
+set EC_FORM ""
+proc assoc_edge {a b c} {
+    global EC_FORM
+    set forms [expr {$EC_FORM ne "" ? [list $EC_FORM] : {
+        {ic_hex_set_edge_projection $a $b 0 1 $c}
+        {ic_hex_set_edge_projection $a $b $c}
+        {ic_hex_set_edge_projection [list $a $b] 0 1 $c}}}]
+    foreach f $forms {
+        set cmd [subst $f]
+        if {[catch {uplevel #0 $cmd} res]} { log "    ($cmd failed: $res)"; continue }
+        state
+        if {[edge_curve_ok $a $b]} { if {$EC_FORM eq ""} { set EC_FORM $f; log "  edge->curve form: $f" }; log "  > $cmd"; return 1 }
+        log "    ($cmd ran but the edge is not in EDGE_CURVES)"
+    }
+    log "  !! edge $a-$b -> $c not associated"; return 0
+}
+log "=== 3. outline edges -> curves"
+foreach r $OUTLINE {
+    foreach {i1 j1 k1 i2 j2 k2 c} $r break
+    assoc_edge $ID($i1,$j1,$k1) $ID($i2,$j2,$k2) $c
+}
+
+# ------------------------------------------------------------------- 4. splits
+log "=== 4. splits: x at 3.1539, z at 0.6023 and 1.8"
+run "ic_hex_split_grid $ID(0,0,0) $ID(2,0,0) 0.799603687125 m $PART VORFN"
+state
+run "ic_hex_split_grid $ID(0,0,0) $ID(0,0,3) 0.312662671197 m $PART VORFN"
+state
+pick 0 0 1
+run "ic_hex_split_grid $ID(0,0,1) $ID(0,0,3) 0.904467379515 m $PART VORFN"
+state
+log "  live vertices: [llength $LIVE] (expected 24)"
+if {[llength $LIVE] != 24} { error "expected 24 live vertices, got [llength $LIVE]" }
+
+# ------------------------------------------------------------------- 5. identify, place and associate all vertices
+log "=== 5. vertices: place at the Sim2 positions, associate"
+set worst 0
+foreach r $VERTS {
+    foreach {i j k ty as x y z} $r break
+    set d [pick $i $j $k]
+    if {$d > $worst} { set worst $d }
+}
+log "  identification: worst distance [format %.3e $worst] m"
+set ids {}; foreach r $VERTS { foreach {i j k} $r break; lappend ids $ID($i,$j,$k) }
+if {[llength [lsort -unique $ids]] != 24} { error "vertex identification is not unique: $ids" }
+foreach r $VERTS {
+    foreach {i j k ty as x y z} $r break
+    set v $ID($i,$j,$k)
+    run "ic_hex_set_node_location x $x y $y z $z $v"
+    if {$ty == 0} { run "ic_hex_move_node $v $as" } elseif {$ty == 1} { tryc "ic_hex_move_node $v $as" }
+}
+
+# ------------------------------------------------------------------- 6. remaining edge -> curve associations
+log "=== 6. all 26 edges -> curves"
+state
+set nok 0
+foreach r $ECURVES {
+    foreach {i1 j1 k1 i2 j2 k2 c} $r break
+    set a $ID($i1,$j1,$k1); set b $ID($i2,$j2,$k2)
+    incr nok [assoc_edge $a $b $c]
+}
+log "  edges on curves: $nok / [llength $ECURVES]"
+# vertices may be moved by the edge association: put them back and re-associate
+foreach r $VERTS {
+    foreach {i j k ty as x y z} $r break
+    set v $ID($i,$j,$k)
+    run "ic_hex_set_node_location x $x y $y z $z $v"
+    if {$ty == 0} { run "ic_hex_move_node $v $as" } elseif {$ty == 1} { tryc "ic_hex_move_node $v $as" }
+}
+
+# ------------------------------------------------------------------- 7. ball faces -> GAP-BALL-FRONT
+log "=== 7. ball faces -> family"
+state
+array set FKEY {}
+foreach e $FACES { set FKEY([join [lsort -integer [lindex $e 1]] ,]) [lindex $e 1] }
+set nf 0
+foreach r $BFACES {
+    set fam [lindex $r 0]
+    set f {}
+    foreach {i j k} [lrange $r 1 end] { lappend f $ID($i,$j,$k) }
+    set fi [lsearch -exact $FAMS $fam]
+    if {$fi < 0} { log "  !! family $fam not in FAMILIES ($FAMS)"; continue }
+    set key [join [lsort -integer $f] ,]
+    if {![info exists FKEY($key)]} { log "  !! face {$f} not in SUPERFACES"; continue }
+    if {[tryc [list ic_hex_project_face node_numbers $FKEY($key) [expr {$fi+1}] $fam]]} { incr nf }
+}
+log "  ball faces projected: $nf / [llength $BFACES]"
+
+# ------------------------------------------------------------------- 8. edge parameters
+log "=== 8. edge parameters (46 edges)"
+# law code (as stored in the .blk) -> Tcl law name; each name is confirmed by reading the code back
+set LAWNAMES(0) {default bigeometric BiGeometric}
+set LAWNAMES(1) {uniform Uniform}
+set LAWNAMES(4) {geo1 Geometric1 exp1}
+array set LAWOK {}
+set NFAIL 0
+foreach r $EDGES {
+    foreach {i1 j1 k1 i2 j2 k2 n h1 r1 h2 r2 law lmax} $r break
+    set a $ID($i1,$j1,$k1); set b $ID($i2,$j2,$k2)
+    set names [expr {[info exists LAWOK($law)] ? [list $LAWOK($law)] : $LAWNAMES($law)}]
+    set done 0
+    foreach nm $names {
+        set cmd "ic_hex_set_mesh $a $b n $n h1 $h1 h2 $h2 r1 $r1 r2 $r2 lmax 0 $nm unlocked"
+        if {[catch {uplevel #0 $cmd} res]} { log "    ($cmd failed: $res)"; continue }
+        if {[info exists LAWOK($law)]} { log "  > $cmd"; set done 1; break }
+        state
+        set got ""
+        if {[info exists RAT($a,$b)]} { set got [lindex $RAT($a,$b) 5] } elseif {[info exists RAT($b,$a)]} { set got [lindex $RAT($b,$a) 5] }
+        if {$got == $law} { set LAWOK($law) $nm; log "  > $cmd   (law $nm = code $law confirmed)"; set done 1; break }
+        log "    ($nm gave law code '$got', want $law)"
+    }
+    if {!$done} { incr NFAIL; log "  !! edge $a-$b: no law name gives code $law" }
+}
+log "  edge parameter failures: $NFAIL"
+
+# ------------------------------------------------------------------- 9. save the state for the offline check
+set t [state [file join $WD build_STAGE1_sim2part_state.blk]]
+log "=== 9. saved build_STAGE1_sim2part_state.blk"
+set n0 0; set n1 0; set n2 0
+foreach r $VERTS { foreach {i j k ty} $r break; set got [lindex $VT($ID($i,$j,$k)) 0]; if {$got == $ty} { incr n$ty } else { log "  !! vertex $ID($i,$j,$k) ($i $j $k) type $got, want $ty" } }
+log "  vertex types as in the original: point $n0 / 10, curve $n1 / 11, surface $n2 / 3"
+log "  laws: [array get LAWOK]"
+
+# =============================== STAGE 1 TEST STEPS (mesh-v9 feasibility) ===============================
+set T9 {
+{3 0 0 0.00330560425237 0.0019 0}
+{3 1 0 0.00330553643618 0.00190514934898 0}
+{3 0 1 0.00330560427321 0.00191139264757 0.000602346944237}
+{3 1 1 0.00330552755276 0.00192446523594 0.000602413787362}
+{3 0 2 0.00330560425237 0.002 0.0018}
+{3 1 2 0.00330574276257 0.00207715424792 0.00180185552761}
+{3 0 3 0.00330321422274 0.002 0.0019265}
+{3 1 3 0.00330314288781 0.00210213059911 0.0019265}
+}
+set T13 {
+{3 m 0 0.00330557036512 0.00190257467449 0}
+{3 m 1 0.00330556589211 0.0019179289473 0.000602380365828}
+{3 m 2 0.003305673497 0.00203857709417 0.00180092776324}
+{3 m 3 0.00330317857612 0.00205106529955 0.00192650000099}
+{2 m 0 0.00354 0.00190100003965 0}
+{2 m 1 0.00353999994695 0.00191627208963 0.000602366196737}
+{2 m 2 0.00353999994695 0.00203733691593 0.00180235732393}
+{2 m 3 0.00354 0.00204942934215 0.0019265}
+}
+proc newverts {known} {
+    global LIVE; set out {}
+    foreach v $LIVE { if {[lsearch -exact $known $v] < 0} { lappend out $v } }
+    return $out
+}
+proc assign {targets known} {
+    # each target -> nearest NEW live vertex; returns list of {tag id dist}
+    global VX; set nv [newverts $known]; set res {}; set used {}
+    foreach r $targets {
+        set tag [lrange $r 0 2]; foreach {x y z} [lrange $r 3 5] break
+        set best ""; set bd 1e9
+        foreach v $nv { if {[lsearch -exact $used $v] >= 0} continue
+            foreach {a b c} $VX($v) break; set d [expr {sqrt(($a-$x)**2+($b-$y)**2+($c-$z)**2)}]
+            if {$d < $bd} { set bd $d; set best $v } }
+        lappend used $best; lappend res [list $tag $best $bd]
+    }
+    return $res
+}
+set KNOWN {}; foreach r $VERTS { foreach {i j k} $r break; lappend KNOWN $ID($i,$j,$k) }
+
+log "=== 9. split the rear column at Sim2 x node line 73 (x 3.3056 mm)"
+state; set n0 [llength $LIVE]
+run "ic_hex_split_grid $ID(1,0,0) $ID(2,0,0) [expr {11.0/28.0}] m $PART VORFN"
+state; log "  live vertices $n0 -> [llength $LIVE] (expected +8)"
+if {[llength $LIVE] != $n0 + 8} { error "x split gave [expr {[llength $LIVE]-$n0}] new vertices, expected 8" }
+foreach r [assign $T9 $KNOWN] { foreach {tag v d} $r break; foreach {i j k} $tag break; set ID($i,$j,$k) $v
+    log "  vertex ($tag) = $v, [format %.3e $d] m from its Sim2 node"; lappend KNOWN $v }
+log "=== 10. place the new vertices on the Sim2 nodes; edge parameters"
+foreach r $T9 { set tag [lrange $r 0 2]; foreach {i j k} $tag break; foreach {x y z} [lrange $r 3 5] break
+    run "ic_hex_set_node_location x $x y $y z $z $ID($i,$j,$k)" }
+# curve of each new vertex = curve of the rear x edge it sits on
+foreach {j k c} {0 0 EDGE28  1 0 EDGE27  0 3 EDGE26  1 3 EDGE25  0 2 EDGE29} { tryc "ic_hex_move_node $ID(3,$j,$k) $c" }
+proc setm {a b n h1 h2 r law} { global LAWOK
+    set nm $LAWOK($law)
+    if {[catch {uplevel #0 "ic_hex_set_mesh $a $b n $n h1 $h1 h2 $h2 r1 $r r2 $r lmax 0 $nm unlocked"} res]} { log "  !! set_mesh $a $b: $res"; return 0 }
+    log "  > ic_hex_set_mesh $a $b n $n h1 $h1 h2 $h2 r1 $r r2 $r lmax 0 $nm unlocked"; return 1 }
+foreach k {0 1 2 3} { foreach j {0 1} {
+    setm $ID(1,$j,$k) $ID(3,$j,$k) 12 0 0 2 1
+    setm $ID(3,$j,$k) $ID(2,$j,$k) 18 0 0 2 1 } }
+
+setm $ID(3,0,0) $ID(3,1,0) 11 5.04432e-07 5.04432e-07 1.1 0
+setm $ID(3,0,1) $ID(3,1,1) 11 1.3073e-06 1.3073e-06 1.1 0
+setm $ID(3,0,2) $ID(3,1,2) 11 7.55042e-06 7.55042e-06 1.1 0
+setm $ID(3,0,3) $ID(3,1,3) 11 9.52627e-06 9.52627e-06 1.1 0
+foreach {k1 k2 n law h1 h2} {0 1 44 1 1.38975e-05 1.38975e-05  1 2 56 4 1.4e-05 3.2e-05  2 3 5 1 3.14362e-05 3.14362e-05} {
+    foreach j {0 1} { setm $ID(3,$j,$k1) $ID(3,$j,$k2) $n $h1 $h2 2 $law } }
+
+log "=== 11. box (x 1.6135-3.1539) and buffer (3.1539-3.3056) blocks -> part GAPBOX"
+catch {ic_geo_new_family GAPBOX}
+state
+set xo [lindex $VX($ID(3,0,0)) 0]; set mark {}
+# a block is box or buffer when its centroid lies upstream of the x = 3.3056 node line (vertices on the tilted
+# columns differ by up to 0.2 um in x, so a vertex-wise test is not robust)
+foreach b [array names BLK] { set sx 0.0
+    foreach v $BLK($b) { set sx [expr {$sx + [lindex $VX($v) 0]}] }
+    if {$sx / [llength $BLK($b)] < $xo} { lappend mark $b } }
+log "  blocks to GAPBOX: $mark (expected 6)"
+run "ic_hex_mark_blocks unmark"
+foreach b $mark { run "ic_hex_mark_blocks superblock $b" }
+run "ic_hex_change_element_id GAPBOX"
+state
+set gi [expr {[lsearch -exact $FAMS GAPBOX]}]; set si [expr {[lsearch -exact $FAMS $PART]}]
+foreach b [lsort -integer [array names BLK]] { log "  block $b material index $BMAT($b) ([lindex $FAMS [expr {$BMAT($b)-1}]])" }
+
+log "=== 12. across-gap split with m $PART VORFN only (GAPBOX not listed)"
+set n0 [llength $LIVE]
+run "ic_hex_split_grid $ID(2,0,0) $ID(2,1,0) 0.5 m $PART VORFN"
+state; set dn [expr {[llength $LIVE]-$n0}]
+log "  live vertices $n0 -> [llength $LIVE]: +$dn (restricted split: +8; split through the box too: +16)"
+if {$dn != 8} { log "  !! the split was NOT restricted to the outside blocks (+$dn). Stop here and send this log." }
+foreach r [assign $T13 $KNOWN] { foreach {tag v d} $r break; set ID([join $tag ,]) $v
+    log "  mid vertex ($tag) = $v, [format %.3e $d] m from its Sim2 node"; lappend KNOWN $v }
+
+log "=== 13. mid vertices on Sim2 layer-5 nodes; sub-edge parameters"
+foreach r $T13 { set tag [lrange $r 0 2]; foreach {x y z} [lrange $r 3 5] break
+    run "ic_hex_set_node_location x $x y $y z $z $ID([join $tag ,])" }
+
+setm $ID(3,0,0) $ID(3,m,0) 6 5.04432e-07 5.26371e-07 1.1 0
+setm $ID(3,m,0) $ID(3,1,0) 6 5.26371e-07 5.04433e-07 1.1 0
+setm $ID(3,0,1) $ID(3,m,1) 6 1.3073e-06 1.3073e-06 1.1 0
+setm $ID(3,m,1) $ID(3,1,1) 6 1.3073e-06 1.3073e-06 1.1 0
+setm $ID(3,0,2) $ID(3,m,2) 6 7.55042e-06 7.75948e-06 1.1 0
+setm $ID(3,m,2) $ID(3,1,2) 6 7.75948e-06 7.55044e-06 1.1 0
+setm $ID(3,0,3) $ID(3,m,3) 6 9.52627e-06 1.09548e-05 1.1 0
+setm $ID(3,m,3) $ID(3,1,3) 6 1.09548e-05 9.52627e-06 1.1 0
+setm $ID(2,0,0) $ID(2,m,0) 6 1.64e-07 2.38885e-07 1.1 0
+setm $ID(2,m,0) $ID(2,1,0) 6 2.38885e-07 1.64e-07 1.1 0
+setm $ID(2,0,1) $ID(2,m,1) 6 9.75861e-07 9.75861e-07 1.1 0
+setm $ID(2,m,1) $ID(2,1,1) 6 9.75861e-07 9.75861e-07 1.1 0
+setm $ID(2,0,2) $ID(2,m,2) 6 7.04636e-06 7.5912e-06 1.1 0
+setm $ID(2,m,2) $ID(2,1,2) 6 7.5912e-06 7.04636e-06 1.1 0
+setm $ID(2,0,3) $ID(2,m,3) 6 8.10632e-06 1.18078e-05 1.1 0
+setm $ID(2,m,3) $ID(2,1,3) 6 1.18078e-05 8.10632e-06 1.1 0
+foreach k {0 1 2 3} { setm $ID(3,m,$k) $ID(2,m,$k) 18 0 0 2 1 }
+foreach li {3 2} { foreach {k1 k2 n law h1 h2} {0 1 44 1 1.38975e-05 1.38975e-05  1 2 56 4 1.4e-05 3.2e-05  2 3 5 1 3.14362e-05 3.14362e-05} {
+    setm $ID($li,m,$k1) $ID($li,m,$k2) $n $h1 $h2 2 $law } }
+
+state [file join $WD build_STAGE1_state.blk]
+log "=== 14. saved build_STAGE1_state.blk. Live vertices [llength $LIVE] (expected 24 + 8 + 8 = 40)"
+log "Done. Next: Pre-Mesh (Project faces on), expect 91,800 hexa and 103,103 nodes; export the HALF mesh (no mirror) to Fluent as STAGE1_half.msh"
+close $LOGF
+}
