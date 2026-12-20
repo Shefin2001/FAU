@@ -40,8 +40,9 @@
   > ic_hex_change_element_id {GAPBOX}
   > ic_hex_mark_blocks unmark
 === 4. SHEET split y = 2.6 listing only the fluid part (GAPBOX must stay whole), inlet blocks above y = 2.6 deleted
-  > ic_hex_split_grid 0 2 0.3755364806866952 m {FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_1/FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_FLUID_1} VORFN
+  > ic_hex_split_grid 0 2 0.3755364806866952 m {FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_1/FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_FLUID_1}
   live vertices 98 -> 135: +37 (restricted split: +37; through GAPBOX too: +49)
+  vertices at y = 2.6: outside columns 37 (expected 37), on box columns 0 (expected 0)
   > ic_hex_mark_blocks unmark
   > ic_hex_mark_blocks superblock 6
   > ic_hex_mark_blocks superblock 7

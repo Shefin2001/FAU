@@ -54,7 +54,10 @@ The worst values hold. Below the worst value, more cells sit between 75° and 80
 **Trade-off:** with 5 lower layers, an 8 µm first cell over the 0.7 mm step column needs a volume change of 3.74, which is 33 % worse than v8. A 20 µm first cell keeps the 1 % rule. The thicker first cells along the feed lane come from that choice and from 5 instead of 7 lower layers.
 
 ## Not yet proven in ICEM
-1. **The restricted SHEET split** (step 4 of the script) must leave the box whole. The log checks this (+37 vertices; +49 means it also cut the box) and stops if it fails. Stage 1 (`../../mesh-v9-stage1`) tests exactly this.
+1. **The restricted SHEET split** (step 4 of the script) must leave the box whole.
+   - First ICEM run (20 Dec 2026): ICEM split all 37 outside columns and left the 6 inner box columns whole. It writes each box block as one superblock `2 3 2` with virtual middle vertices; the old block reader missed these, so the log showed +13.
+   - The same run also split ICEM's outer frame blocks (VORFN was listed), which put a real vertex on 6 box edges at z = 0 and x = 3.54. Step 4 now lists only the fluid part.
+   - The log now checks every node at y = 2.6: 37 outside columns, 0 on box columns, and stops otherwise.
 2. **The buffer faces:** a full-height buffer face meets two half-height outside faces. ICEM must join them node for node (10 = 5 + 5). Check Mesh (Part 6) shows it: uncovered faces and single edges must be 0.
 3. **`project_bspline 0` outside the box:** this is needed for the box to match Sim2. Outside, ICEM then projects onto the triangulated surfaces. The tin tolerance is 0.001 mm, the same as v8.
 

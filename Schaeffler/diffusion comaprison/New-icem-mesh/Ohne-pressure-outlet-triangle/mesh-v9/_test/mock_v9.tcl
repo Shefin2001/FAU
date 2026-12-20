@@ -110,12 +110,12 @@ proc ic_hex_split_grid {a b frac m args} {
     }
 }
 proc ic_hex_save_blocking {f} {
-    global VID XYZ TYP ECV FPROJ RAT NX NY NZ FAMILIES
+    global VID XYZ TYP ECV FPROJ RAT NX NY NZ FAMILIES VIRT
     set o [open $f w]
     puts $o "# mock blk\nFAMILIES\n\{"; foreach fm $FAMILIES { puts $o "$fm 1" }; puts $o "\}"
-    puts $o "NODES new_numbering\n\{"
-    foreach k [lsort [array names VID]] { set v $VID($k); foreach {x y z} $XYZ($v) break; puts $o "$x $y $z $TYP($v) 0 $v x 0 \{ [split $k ,] \}" }
-    puts $o "\}\nSUPERBLOCKS\n\{"
+    # ICEM format (seen in the 20 Dec 2026 run): a block left whole by a restricted split is one superblock
+    # "ni nj nk" > 2 listing every lattice id in its range, i fastest; ids only used inside such blocks are virtual (not in NODES)
+    set SB ""; array set REAL {}; global VIRT; if {![info exists VIRT]} { set VIRT 100000 }
     global MAT MERGED BIDCELL; catch {unset BIDCELL}; array set BIDCELL {}
     set bid 0
     foreach c [lsort [array names MAT]] {
@@ -129,11 +129,23 @@ proc ic_hex_save_blocking {f} {
                 set ca [split $a ,]; set cb [split $b ,]
                 if {$a eq $cur && [lindex $ca $n] != [lindex $cb $n]} { set lst [set [lindex {NX NY NZ} $n]]; set hi [lreplace $hi $n $n [lindex $lst [expr {[lsearch $lst [lindex $cb $n]]+1}]]]; set cur $b; set more 1 } } } }
         foreach {i2 j2 k2} $hi break
+        set rg {}
+        foreach n {0 1 2} lo [list $i $j $k] hi [list $i2 $j2 $k2] { set lst [set [lindex {NX NY NZ} $n]]
+            lappend rg [lrange $lst [lsearch $lst $lo] [lsearch $lst $hi]] }
+        foreach {ri rj rk} $rg break
         set vs {}
-        foreach cc [list "$i,$j,$k" "$i2,$j,$k" "$i,$j2,$k" "$i2,$j2,$k" "$i,$j,$k2" "$i2,$j,$k2" "$i,$j2,$k2" "$i2,$j2,$k2"] { lappend vs $VID($cc) }
+        foreach kk $rk { foreach jj $rj { foreach ii $ri {
+            if {[info exists VID($ii,$jj,$kk)]} { lappend vs $VID($ii,$jj,$kk); continue }
+            global VVID; if {![info exists VVID($ii,$jj,$kk)]} { set VVID($ii,$jj,$kk) [incr VIRT] }
+            lappend vs $VVID($ii,$jj,$kk) } } }
+        foreach cc [list "$i,$j,$k" "$i2,$j,$k" "$i,$j2,$k" "$i2,$j2,$k" "$i,$j,$k2" "$i2,$j,$k2" "$i,$j2,$k2" "$i2,$j2,$k2"] { set REAL($VID($cc)) 1 }
         set BIDCELL($bid) $c
-        puts $o "\{ $bid 2 2 2 $MAT($c) 0:0:0 1:0:0 2:0:0 \{ $vs \} $bid 0 0 \}"; incr bid
+        append SB "\{ $bid [llength $ri] [llength $rj] [llength $rk] $MAT($c) 0:0:0\n1:0:0 1:1:0\n\n2:0:0\n\{ $vs \}\n $bid 0 0 \}\n"; incr bid
     }
+    puts $o "NODES new_numbering\n\{"
+    foreach k [lsort [array names VID]] { set v $VID($k); if {![info exists REAL($v)]} continue; foreach {x y z} $XYZ($v) break; puts $o "$x $y $z $TYP($v) 0 $v x 0 \{ [split $k ,] \}" }
+    puts $o "\}\nSUPERBLOCKS\n\{"
+    puts -nonewline $o $SB
     puts $o "\}\nSUPERFACES\n\{"
     # boundary faces normal to y (ball/track) and all others with family 0
     foreach i [lrange $NX 0 end-1] i2 [lrange $NX 1 end] {

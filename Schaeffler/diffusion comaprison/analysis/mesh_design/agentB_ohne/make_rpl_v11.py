@@ -85,7 +85,7 @@ proc tryc {cmd} {
     log "  > $cmd"; return 1
 }
 proc state {{f ""}} {
-    global WD VX VT BLK FACES FAMS LV EDG RAT ECT DEADMAT
+    global WD VX VT BLK BFULL FACES FAMS LV EDG RAT ECT DEADMAT
     if {$f eq ""} { set f [file join $WD _ohneb11_state.blk] }
     catch {file delete -force $f}
     uplevel #0 [list ic_hex_save_blocking $f]
@@ -96,9 +96,18 @@ proc state {{f ""}} {
     foreach line [split [string range $t $i $j] "\n"] {
         if {[regexp {^\s*(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+(\d+)\s+x\s} $line -> x y z ty tg id]} { set VX($id) [list $x $y $z]; set VT($id) "$ty $tg" }
     }
-    set BLK {}
-    foreach {all b mat vs} [regexp -all -inline {\{ (\d+) 2 2 2 (-?\d+) \S+ \S+ \S+ \{ ([\d\s]+)\}} [string range $t $j $k]] {
-        lappend BLK [list $b $mat [string trim $vs]]
+    # superblocks: "{ id ni nj nk mat <index ranges> { ni*nj*nk vertex ids, i fastest } ... }".
+    # A block that a part-restricted split left whole is written by ICEM as e.g. 2 3 2 with 12 ids;
+    # its middle ids that no other block uses are virtual (not in NODES). BLK keeps the 8 corners.
+    set BLK {}; catch {unset BFULL}; array set BFULL {}
+    foreach {all b ni nj nk mat rng vs} [regexp -all -inline {\{ (\d+) (\d+) (\d+) (\d+) (-?\d+)\s+((?:\d+:\d+:\d+\s+)+)\{([\d\s]+)\}} [string range $t $j $k]] {
+        set vs [string trim $vs]
+        if {[llength $vs] != $ni*$nj*$nk} { log "  !! superblock $b: [llength $vs] ids for $ni x $nj x $nk"; continue }
+        set cs {}
+        foreach kk [list 0 [expr {$nk-1}]] { foreach jj [list 0 [expr {$nj-1}]] { foreach ii [list 0 [expr {$ni-1}]] {
+            lappend cs [lindex $vs [expr {$ii + $ni*($jj + $nj*$kk)}]] } } }
+        lappend BLK [list $b $mat $cs]
+        set BFULL($b) [list $ni $nj $nk $vs]
     }
     set FAMS {}
     set fi [string first "\nFAMILIES" $t]
@@ -126,10 +135,19 @@ proc state {{f ""}} {
     foreach b $BLK {
         foreach {id mat vs} $b break
         if {$mat == -1 || [lsearch -exact $DEADMAT $mat] >= 0} continue
-        foreach v $vs { if {[info exists VX($v)]} { set LV($v) 1 } }
-        foreach {i j} {0 1 2 3 4 5 6 7 0 2 1 3 4 6 5 7 0 4 1 5 2 6 3 7} {
-            set a [lindex $vs $i]; set c [lindex $vs $j]
-            if {$a != $c} { set EDG($a,$c) 1; set EDG($c,$a) 1 }
+        foreach {ni nj nk all} $BFULL($id) break
+        foreach v $all { if {[info exists VX($v)]} { set LV($v) 1 } }
+        # edges: along every index line of the superblock, between consecutive real vertices
+        foreach {d n1 n2 n3} [list 0 $ni $nj $nk 1 $nj $ni $nk 2 $nk $ni $nj] {
+            for {set p 0} {$p < $n2} {incr p} { for {set q 0} {$q < $n3} {incr q} {
+                set line {}
+                for {set r 0} {$r < $n1} {incr r} {
+                    if {$d == 0} { set ix [expr {$r + $ni*($p + $nj*$q)}] } elseif {$d == 1} { set ix [expr {$p + $ni*($r + $nj*$q)}] } else { set ix [expr {$p + $ni*($q + $nj*$r)}] }
+                    set v [lindex $all $ix]; if {[info exists VX($v)]} { lappend line $v }
+                }
+                if {!(($p == 0 || $p == $n2-1) && ($q == 0 || $q == $n3-1))} continue
+                foreach a [lrange $line 0 end-1] c [lrange $line 1 end] { if {$a != $c} { set EDG($a,$c) 1; set EDG($c,$a) 1 } }
+            } }
         }
     }
     return $t
@@ -226,11 +244,26 @@ if {[llength $gb] != @@NGB@@} { error "GAPBOX selection does not match the desig
 to_part $gb GAPBOX
 
 log "=== 4. SHEET split y = 2.6 listing only the fluid part (GAPBOX must stay whole), inlet blocks above y = 2.6 deleted"
-split_at y 0.0026 {$mx < -0.00046}
+# only the fluid part: listing VORFN too splits ICEM's outer frame blocks next to the box (z < 0, x > 3.54)
+# and puts a real vertex on the box's own edges on the symmetry and mirror planes (run of 20 Dec 2026)
+split_at y 0.0026 {$mx < -0.00046} "{$PART}"
 state
 set NV1 [array size LV]
 log "  live vertices $NV0 -> $NV1: +[expr {$NV1-$NV0}] (restricted split: +@@DSPLIT@@; through GAPBOX too: +@@DSPLITALL@@)"
-if {$NV1 - $NV0 != @@DSPLIT@@} { log "  !! the y split was NOT restricted to the fluid part: the box would not be Sim2's. Stop and send this log." ; error "split not restricted" }
+# column check on every node ICEM wrote at y = 2.6 (live or not)
+set nbox 0; set nout 0; set badc {}
+array set SEEN {}
+foreach id [array names VX] {
+    foreach {a b c} $VX($id) break
+    if {abs($b-0.0026) > 1e-8} continue
+    if {$a < -0.006 - 1e-8 || $a > 0.00354 + 1e-8 || $c < -1e-8 || $c > 0.004 + 1e-8} continue   ;# ICEM's outer frame
+    set inbox [expr {$a > $XBUF + 1e-8 && $c < $ZBUF - 1e-8}]
+    if {$inbox} { incr nbox; lappend badc "$id ([format %.6f $a], [format %.6f $c])" } else { set SEEN([expr {round($a*1e7)}],[expr {round($c*1e7)}]) 1 }
+}
+set nout [array size SEEN]
+log "  vertices at y = 2.6: outside columns [set nout] (expected @@DSPLIT@@), on box columns $nbox (expected 0)"
+if {$nbox > 0} { log "  !! split vertices on box columns: $badc"; log "  !! the box edges would be cut: Stop and send this log."; error "split reached the box" }
+if {$nout != @@DSPLIT@@ || $NV1 - $NV0 != @@DSPLIT@@} { log "  !! the y split did not reach every outside column. Stop and send this log."; error "split incomplete" }
 kill {$cx < -0.00046 && $cy > 0.0026}
 
 # ------------------------------------------------------------------- 5. lattice index -> vertex id
