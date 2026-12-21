@@ -1,0 +1,6 @@
+# Libraries for oil_plots.py. Tested with Python 3.13.7, numpy 2.4.6, h5py 3.14.0,
+# plotly 6.3.1, matplotlib 3.10.6. Ranges allow older Pythons (>= 3.9) to get wheels.
+numpy>=1.22,<3
+h5py>=3.7
+plotly>=5.10,<7
+matplotlib>=3.5
