@@ -114,7 +114,9 @@ def plot_map(x, z, h, gap, ball, title, out, thr, plot_step, mirror):
     hov = ("x = %{x:.3f} mm<br>z = %{y:.3f} mm<br>oil height = %{z:.4f} mm"
            "<br>gap height = %{customdata[0]:.4f} mm<br>gap filled with oil = %{customdata[1]:.1f} %<extra></extra>")
     s = slice(None, None, plot_step)
-    cd = np.stack([gf[s, s].T, fill[s, s].T], axis=-1)
+    # plotly surface quirk: z is indexed [z-row][x-col], but hover customdata is looked up as
+    # customdata[x-col][z-row] (handlePick sets index = [col, row]) -> NOT transposed here.
+    cd = np.stack([gf[s, s], fill[s, s]], axis=-1)
     fig.add_trace(go.Surface(x=x[s], y=zf[s], z=_r(hf[s, s].T, 4), customdata=_r(cd, 4),
                              colorscale="Viridis", cmin=0, cmax=vmax, hovertemplate=hov,
                              colorbar=dict(title="oil height (mm)", len=0.55, y=0.73)), row=1, col=1)
