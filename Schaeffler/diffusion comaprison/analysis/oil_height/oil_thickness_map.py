@@ -175,6 +175,27 @@ def cast_rays(mesh, face, i0, i1, i2, xg, zg, chunk=250_000):
     return cell, col, y, np.concatenate(bnd_y), np.concatenate(bnd_col), np.concatenate(bnd_zone)
 
 
+def chord_segments(cell, col, y, ncol):
+    """Every inside segment of every (cell, column): returns cell, col, y_in, y_out.
+
+    Same de-duplication and pairing as column_lengths, but keeps each segment
+    instead of summing, so a cross-section can be drawn.
+    """
+    key = cell * np.int64(ncol) + col
+    yq = np.round(y * 1e10).astype(np.int64)
+    o = np.lexsort((yq, key))
+    key, yq, y = key[o], yq[o], y[o]
+    keep = np.r_[True, (key[1:] != key[:-1]) | (yq[1:] != yq[:-1])]
+    key, y = key[keep], y[keep]
+    start = np.r_[True, key[1:] != key[:-1]]
+    gid = np.cumsum(start) - 1
+    rank = np.arange(len(key)) - np.flatnonzero(start)[gid]
+    cnt = np.bincount(gid)
+    lo = (rank % 2 == 0) & (rank + 1 < cnt[gid])           # first of each pair
+    i = np.flatnonzero(lo)
+    return key[i] // ncol, key[i] % ncol, y[i], y[i + 1]
+
+
 def column_lengths(cell, col, y, ncol):
     """Length of each (cell, column) chord.
 
