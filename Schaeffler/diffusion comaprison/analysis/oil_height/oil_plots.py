@@ -22,6 +22,7 @@ import time
 
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # find oil_core.py next to this file
 import oil_core as C
 
 MM = 1e3          # m -> mm
