@@ -1,0 +1,105 @@
+
+=== sim2
+  feed lane x0.5-1.6 z<0.6: none
+  inlet wedge x1.6-3.0 z<0.6: 2408 cols, layers 10, h p50 85.1 um
+     law: bigeometric (symmetric) 100%
+     wall cell track/ball p50 7.5/7.5 um | thickest cell p50/p95 9.5/20.8 um | max/min frac p50 1.25 | nbr ratio p50/p95/max 1.095/1.100/1.100
+     lean in x-y plane p50/p95 |deg| 2.6/4.3 | lean in z-y plane p50/p95 0.1/0.3
+  contact x3.0-3.54 z<0.6: 1462 cols, layers 10, h p50 8.3 um
+     law: uniform 76% | bigeometric (symmetric) 24%
+     wall cell track/ball p50 0.8/0.8 um | thickest cell p50/p95 0.8/1.9 um | max/min frac p50 1.01 | nbr ratio p50/p95/max 1.004/1.053/1.087
+     lean in x-y plane p50/p95 |deg| 0.5/2.8 | lean in z-y plane p50/p95 0.7/1.4
+  side x1.6-3.54 z0.6-1.9: 5310 cols, layers 10, h p50 77.2 um
+     law: asymmetric two-sided 66% | uniform 28% | bigeometric (symmetric) 6%
+     wall cell track/ball p50 7.2/7.2 um | thickest cell p50/p95 8.0/22.8 um | max/min frac p50 1.13 | nbr ratio p50/p95/max 1.068/1.099/1.100
+     lean in x-y plane p50/p95 |deg| 0.9/3.0 | lean in z-y plane p50/p95 0.4/2.1
+
+=== v4
+  feed lane x0.5-1.6 z<0.6: 631 cols, layers 12, h p50 323.6 um
+     law: asymmetric two-sided 100%
+     wall cell track/ball p50 17.4/19.8 um | thickest cell p50/p95 46.4/79.2 um | max/min frac p50 2.67 | nbr ratio p50/p95/max 1.423/1.691/1.692
+     lean in x-y plane p50/p95 |deg| 8.0/17.0 | lean in z-y plane p50/p95 0.7/2.3
+  inlet wedge x1.6-3.0 z<0.6: 936 cols, layers 12, h p50 56.7 um
+     law: uniform 54% | asymmetric two-sided 46%
+     wall cell track/ball p50 4.6/4.7 um | thickest cell p50/p95 4.8/15.8 um | max/min frac p50 1.05 | nbr ratio p50/p95/max 1.041/1.054/1.054
+     lean in x-y plane p50/p95 |deg| 3.6/9.2 | lean in z-y plane p50/p95 1.0/3.2
+  contact x3.0-3.54 z<0.6: 2132 cols, layers 12, h p50 5.2 um
+     law: uniform 100%
+     wall cell track/ball p50 0.4/0.4 um | thickest cell p50/p95 0.4/1.3 um | max/min frac p50 1.01 | nbr ratio p50/p95/max 1.003/1.005/1.006
+     lean in x-y plane p50/p95 |deg| 0.4/2.2 | lean in z-y plane p50/p95 1.1/2.7
+  side x1.6-3.54 z0.6-1.9: 1490 cols, layers 12, h p50 42.5 um
+     law: uniform 80% | asymmetric two-sided 14% | bigeometric (symmetric) 5%
+     wall cell track/ball p50 3.6/3.5 um | thickest cell p50/p95 3.6/15.5 um | max/min frac p50 1.01 | nbr ratio p50/p95/max 1.007/1.066/1.143
+     lean in x-y plane p50/p95 |deg| 0.6/7.2 | lean in z-y plane p50/p95 5.0/8.6
+
+=== v6
+  feed lane x0.5-1.6 z<0.6: 1035 cols, layers 12, h p50 285.0 um
+     law: asymmetric two-sided 100%
+     wall cell track/ball p50 15.4/17.5 um | thickest cell p50/p95 35.4/77.0 um | max/min frac p50 2.35 | nbr ratio p50/p95/max 1.282/1.621/1.655
+     lean in x-y plane p50/p95 |deg| 7.9/16.2 | lean in z-y plane p50/p95 1.1/2.6
+  inlet wedge x1.6-3.0 z<0.6: 2477 cols, layers 12, h p50 85.5 um
+     law: asymmetric two-sided 76% | uniform 24%
+     wall cell track/ball p50 7.0/7.1 um | thickest cell p50/p95 7.4/16.7 um | max/min frac p50 1.06 | nbr ratio p50/p95/max 1.042/1.051/1.051
+     lean in x-y plane p50/p95 |deg| 3.8/9.6 | lean in z-y plane p50/p95 1.6/3.4
+  contact x3.0-3.54 z<0.6: 1496 cols, layers 12, h p50 7.6 um
+     law: uniform 100%
+     wall cell track/ball p50 0.6/0.6 um | thickest cell p50/p95 0.6/1.5 um | max/min frac p50 1.01 | nbr ratio p50/p95/max 1.004/1.005/1.006
+     lean in x-y plane p50/p95 |deg| 0.5/2.3 | lean in z-y plane p50/p95 1.6/2.9
+  side x1.6-3.54 z0.6-1.9: 4230 cols, layers 12, h p50 76.2 um
+     law: uniform 52% | asymmetric two-sided 36% | bigeometric (symmetric) 12%
+     wall cell track/ball p50 6.2/6.3 um | thickest cell p50/p95 6.6/19.1 um | max/min frac p50 1.05 | nbr ratio p50/p95/max 1.026/1.071/1.131
+     lean in x-y plane p50/p95 |deg| 2.5/9.1 | lean in z-y plane p50/p95 5.1/8.3
+
+=== v7
+  feed lane x0.5-1.6 z<0.6: 1035 cols, layers 12, h p50 284.2 um
+     law: asymmetric two-sided 100%
+     wall cell track/ball p50 6.6/8.1 um | thickest cell p50/p95 48.1/97.7 um | max/min frac p50 7.26 | nbr ratio p50/p95/max 1.638/2.031/2.077
+     lean in x-y plane p50/p95 |deg| 7.7/15.8 | lean in z-y plane p50/p95 1.1/2.6
+  inlet wedge x1.6-3.0 z<0.6: 2478 cols, layers 12, h p50 85.5 um
+     law: asymmetric two-sided 95% | uniform 4% | bigeometric (symmetric) 2%
+     wall cell track/ball p50 3.6/3.9 um | thickest cell p50/p95 11.6/27.0 um | max/min frac p50 3.26 | nbr ratio p50/p95/max 1.331/1.371/1.385
+     lean in x-y plane p50/p95 |deg| 3.8/9.6 | lean in z-y plane p50/p95 1.6/3.4
+  contact x3.0-3.54 z<0.6: 1496 cols, layers 12, h p50 7.6 um
+     law: uniform 100%
+     wall cell track/ball p50 0.6/0.6 um | thickest cell p50/p95 0.6/1.5 um | max/min frac p50 1.01 | nbr ratio p50/p95/max 1.004/1.005/1.006
+     lean in x-y plane p50/p95 |deg| 0.5/2.3 | lean in z-y plane p50/p95 1.6/2.9
+  side x1.6-3.54 z0.6-1.9: 4230 cols, layers 12, h p50 76.2 um
+     law: asymmetric two-sided 62% | uniform 37% | bigeometric (symmetric) 1%
+     wall cell track/ball p50 4.6/4.7 um | thickest cell p50/p95 8.7/33.5 um | max/min frac p50 2.08 | nbr ratio p50/p95/max 1.254/1.475/1.600
+     lean in x-y plane p50/p95 |deg| 2.4/9.0 | lean in z-y plane p50/p95 5.1/8.3
+
+=== v8
+  feed lane x0.5-1.6 z<0.6: 1104 cols, layers 12, h p50 283.9 um
+     law: asymmetric two-sided 97% | bigeometric (symmetric) 3%
+     wall cell track/ball p50 8.0/11.0 um | thickest cell p50/p95 45.8/98.1 um | max/min frac p50 5.75 | nbr ratio p50/p95/max 1.536/1.992/2.044
+     lean in x-y plane p50/p95 |deg| 8.0/15.7 | lean in z-y plane p50/p95 1.1/2.5
+  inlet wedge x1.6-3.0 z<0.6: 2644 cols, layers 12, h p50 85.6 um
+     law: asymmetric two-sided 86% | bigeometric (symmetric) 9% | uniform 5%
+     wall cell track/ball p50 6.1/6.5 um | thickest cell p50/p95 8.1/17.8 um | max/min frac p50 1.32 | nbr ratio p50/p95/max 1.086/1.091/1.111
+     lean in x-y plane p50/p95 |deg| 3.4/9.0 | lean in z-y plane p50/p95 1.3/2.7
+  contact x3.0-3.54 z<0.6: 1598 cols, layers 12, h p50 7.7 um
+     law: uniform 100%
+     wall cell track/ball p50 0.6/0.6 um | thickest cell p50/p95 0.6/1.5 um | max/min frac p50 1.01 | nbr ratio p50/p95/max 1.005/1.005/1.006
+     lean in x-y plane p50/p95 |deg| 0.5/2.2 | lean in z-y plane p50/p95 1.7/2.9
+  side x1.6-3.54 z0.6-1.9: 5219 cols, layers 12, h p50 76.4 um
+     law: uniform 40% | asymmetric two-sided 35% | bigeometric (symmetric) 25%
+     wall cell track/ball p50 6.0/6.1 um | thickest cell p50/p95 6.8/20.6 um | max/min frac p50 1.18 | nbr ratio p50/p95/max 1.046/1.084/1.329
+     lean in x-y plane p50/p95 |deg| 2.5/8.5 | lean in z-y plane p50/p95 4.9/8.2
+
+=== v9
+  feed lane x0.5-1.6 z<0.6: 946 cols, layers 10, h p50 286.4 um
+     law: asymmetric two-sided 100%
+     wall cell track/ball p50 14.4/16.9 um | thickest cell p50/p95 55.0/121.7 um | max/min frac p50 3.80 | nbr ratio p50/p95/max 1.527/2.096/2.132
+     lean in x-y plane p50/p95 |deg| 3.0/12.1 | lean in z-y plane p50/p95 0.1/0.7
+  inlet wedge x1.6-3.0 z<0.6: 2408 cols, layers 10, h p50 85.3 um
+     law: bigeometric (symmetric) 100%
+     wall cell track/ball p50 7.2/7.4 um | thickest cell p50/p95 9.6/20.9 um | max/min frac p50 1.33 | nbr ratio p50/p95/max 1.110/1.135/1.141
+     lean in x-y plane p50/p95 |deg| 0.2/7.4 | lean in z-y plane p50/p95 0.1/3.7
+  contact x3.0-3.54 z<0.6: 1462 cols, layers 10, h p50 8.1 um
+     law: uniform 73% | bigeometric (symmetric) 17% | asymmetric two-sided 9%
+     wall cell track/ball p50 0.8/0.8 um | thickest cell p50/p95 0.8/1.9 um | max/min frac p50 1.02 | nbr ratio p50/p95/max 1.007/1.075/1.103
+     lean in x-y plane p50/p95 |deg| 0.3/3.4 | lean in z-y plane p50/p95 0.8/4.8
+  side x1.6-3.54 z0.6-1.9: 5310 cols, layers 10, h p50 77.7 um
+     law: asymmetric two-sided 78% | uniform 16% | bigeometric (symmetric) 6% | geometric one-sided 0%
+     wall cell track/ball p50 7.1/7.3 um | thickest cell p50/p95 8.1/23.1 um | max/min frac p50 1.17 | nbr ratio p50/p95/max 1.081/1.106/1.114
+     lean in x-y plane p50/p95 |deg| 0.2/6.5 | lean in z-y plane p50/p95 1.6/9.5

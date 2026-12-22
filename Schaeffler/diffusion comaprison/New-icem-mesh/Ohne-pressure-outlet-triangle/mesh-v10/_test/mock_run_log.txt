@@ -1,0 +1,313 @@
+=== 1. initialize blocking on part FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_1/FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_FLUID_1
+  > ic_hex_initialize_mesh new_numbering new_blocking {FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_1/FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_FLUID_1}
+  > ic_hex_unblank_blocks
+  !! FAILED: invalid command name "ic_hex_unblank_blocks"
+  > ic_hex_set_node_location x 0.00354 y 0.0019 z 0.0 4
+  > ic_hex_set_node_location x -0.006 y 0.0019 z 0.0 0
+  > ic_hex_set_node_location x 0.00354 y 0.0019 z 0.004 5
+  > ic_hex_set_node_location x -0.006 y 0.0019 z 0.004 1
+  > ic_hex_set_node_location x 0.00354 y 0.003764 z 0.0 6
+  > ic_hex_set_node_location x -0.006 y 0.003764 z 0.0 2
+  > ic_hex_set_node_location x 0.00354 y 0.003764 z 0.004 7
+  > ic_hex_set_node_location x -0.006 y 0.003764 z 0.004 3
+=== 2. splits x = -0.46 and the lattice x / z lines (full height, no y split yet)
+  > ic_hex_split_grid 0 4 0.5807127882599581 m {FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_1/FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_FLUID_1} VORFN
+  > ic_hex_split_grid 10 6 0.050000000000000086 m {FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_1/FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_FLUID_1} VORFN
+  > ic_hex_split_grid 12 4 0.4736842105263157 m {FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_1/FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_FLUID_1} VORFN
+  > ic_hex_split_grid 16 4 0.03675 m {FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_1/FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_FLUID_1} VORFN
+  > ic_hex_split_grid 20 4 0.7996036594861146 m {FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_1/FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_FLUID_1} VORFN
+  > ic_hex_split_grid 0 1 0.15058625 m {FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_1/FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_FLUID_1} VORFN
+  > ic_hex_split_grid 28 1 0.35249458817920004 m {FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_1/FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_FLUID_1} VORFN
+  > ic_hex_split_grid 42 1 0.05750000000000004 m {FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_1/FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_FLUID_1} VORFN
+  > ic_hex_split_grid 56 1 0.035447311309380274 m {FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_1/FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_FLUID_1} VORFN
+  > ic_hex_split_grid 70 1 0.8999999999999999 m {FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_1/FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_FLUID_1} VORFN
+  live vertices after the x / z splits: 98 (expected 98)
+=== 3. box + buffer ring (x > 1.5399999999999998 mm, z < 2.0 mm) -> part GAPBOX
+  GAPBOX blocks: 12 (expected 12)
+  > ic_hex_mark_blocks unmark
+  > ic_hex_mark_blocks superblock 18
+  > ic_hex_mark_blocks superblock 19
+  > ic_hex_mark_blocks superblock 20
+  > ic_hex_mark_blocks superblock 21
+  > ic_hex_mark_blocks superblock 24
+  > ic_hex_mark_blocks superblock 25
+  > ic_hex_mark_blocks superblock 26
+  > ic_hex_mark_blocks superblock 27
+  > ic_hex_mark_blocks superblock 30
+  > ic_hex_mark_blocks superblock 31
+  > ic_hex_mark_blocks superblock 32
+  > ic_hex_mark_blocks superblock 33
+  > ic_hex_change_element_id {GAPBOX}
+  > ic_hex_mark_blocks unmark
+=== 4. SHEET split y = 2.6 listing only the fluid part (GAPBOX must stay whole), inlet blocks above y = 2.6 deleted
+  > ic_hex_split_grid 0 2 0.3755364806866952 m {FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_1/FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_FLUID_1}
+  live vertices 98 -> 135: +37 (restricted split: +37; through GAPBOX too: +49)
+  vertices at y = 2.6: outside columns 37 (expected 37), on box columns 0 (expected 0)
+  > ic_hex_mark_blocks unmark
+  > ic_hex_mark_blocks superblock 6
+  > ic_hex_mark_blocks superblock 7
+  > ic_hex_mark_blocks superblock 8
+  > ic_hex_mark_blocks superblock 9
+  > ic_hex_mark_blocks superblock 10
+  > ic_hex_mark_blocks superblock 11
+  > ic_hex_change_element_id {VORFN}
+  > ic_hex_mark_blocks unmark
+  deleted 6 blocks (dead material ids: 2)
+=== 5. identify the lattice vertices
+  live vertices 128 (expected 128), identified 128, missing 0
+=== 6. move 128 vertices to their designed positions (box: Sim2's .blk coordinates)
+=== 6b. box vertices -> Sim2 points / curves
+  > ic_hex_set_node_location x 0.00161349994596 y 0.00190000003204 z 0 20
+  > ic_hex_move_node 20 S2_VERT12
+  > ic_hex_set_node_location x 0.00161349994596 y 0.00200000009499 z 0.00192650000099 64
+  > ic_hex_move_node 64 S2_VERT4
+  > ic_hex_set_node_location x 0.00161349994596 y 0.00209885858931 z 0 22
+  > ic_hex_move_node 22 S2_VERT7
+  > ic_hex_set_node_location x 0.00161349994596 y 0.00229996209964 z 0.00192650000099 65
+  > ic_hex_move_node 65 S2_VERT8
+  > ic_hex_set_node_location x 0.00353999994695 y 0.00190000003204 z 0 4
+  > ic_hex_move_node 4 S2_VERT11
+  > ic_hex_set_node_location x 0.00353999994695 y 0.00200000009499 z 0.00192650000099 68
+  > ic_hex_move_node 68 S2_VERT10
+  > ic_hex_set_node_location x 0.00353999994695 y 0.00190200004727 z 0 6
+  > ic_hex_move_node 6 S2_VERT9
+  > ic_hex_set_node_location x 0.00353999994695 y 0.00209885858931 z 0.00192650000099 69
+  > ic_hex_move_node 69 S2_VERT5
+  > ic_hex_set_node_location x 0.00315393645 y 0.0019 z 0 24
+  > ic_hex_move_node 24 S2_EDGE28
+  > ic_hex_set_node_location x 0.00315389129964 y 0.00191007954113 z 0 26
+  > ic_hex_move_node 26 S2_EDGE27
+  > ic_hex_set_node_location x 0.0031499999306 y 0.002 z 0.0019265 66
+  > ic_hex_move_node 66 S2_EDGE26
+  > ic_hex_set_node_location x 0.0031499536623 y 0.00210726267073 z 0.0019265 67
+  > ic_hex_move_node 67 S2_EDGE25
+  > ic_hex_set_node_location x 0.0016135 y 0.0019113925836 z 0.00060234463637 36
+  > ic_hex_move_node 36 S2_EDGE35
+  > ic_hex_set_node_location x 0.00315393645 y 0.00191139267 z 0.000602344633 38
+  > ic_hex_set_node_location x 0.00354 y 0.00191139281159 z 0.000602350500167 40
+  > ic_hex_move_node 40 S2_EDGE24
+  > ic_hex_set_node_location x 0.0016135 y 0.00211841132243 z 0.000602334368771 37
+  > ic_hex_move_node 37 S2_EDGE33
+  > ic_hex_set_node_location x 0.00315393645 y 0.001930927966 z 0.000602344633 39
+  > ic_hex_set_node_location x 0.00354 y 0.00192115136767 z 0.000602381893306 41
+  > ic_hex_move_node 41 S2_EDGE21
+  > ic_hex_set_node_location x 0.00161349994596 y 0.00200000009499 z 0.00179999996908 50
+  > ic_hex_move_node 50 S2_VERT13
+  > ic_hex_set_node_location x 0.00315393645 y 0.002 z 0.0018 52
+  > ic_hex_move_node 52 S2_EDGE29
+  > ic_hex_set_node_location x 0.00353999994695 y 0.00200000009499 z 0.00179999996908 54
+  > ic_hex_move_node 54 S2_VERT6
+  > ic_hex_set_node_location x 0.0016135 y 0.00227497699022 z 0.00180339174025 51
+  > ic_hex_move_node 51 S2_EDGE33
+  > ic_hex_set_node_location x 0.00315393645 y 0.00207467377 z 0.00180141333 53
+  > ic_hex_set_node_location x 0.00354 y 0.00207467373687 z 0.00180471468015 55
+  > ic_hex_move_node 55 S2_EDGE21
+=== 6c. other vertices on CAD points
+  vertex 5 -> point VERT17
+  vertex 7 -> point VERT16
+  vertex 10 -> point VERT8
+  vertex 11 -> point VERT12
+  vertex 105 -> point VERT13
+  vertex 111 -> point VERT14
+  vertex 0 -> point VERT11
+  vertex 98 -> point VERT7
+  vertex 42 -> point VERT4
+  vertex 1 -> point VERT5
+  vertex 104 -> point VERT6
+=== 7. edges -> curves
+  edge association form: ic_hex_set_edge_projection $a $b 0 1 $c
+  edges on curves: 94 / 94 (box: 26 / 26, expected 26)
+=== 7b. box vertices back to their Sim2 positions after the edge association
+  > ic_hex_set_node_location x 0.00161349994596 y 0.00190000003204 z 0 20
+  > ic_hex_move_node 20 S2_VERT12
+  > ic_hex_set_node_location x 0.00161349994596 y 0.00200000009499 z 0.00192650000099 64
+  > ic_hex_move_node 64 S2_VERT4
+  > ic_hex_set_node_location x 0.00161349994596 y 0.00209885858931 z 0 22
+  > ic_hex_move_node 22 S2_VERT7
+  > ic_hex_set_node_location x 0.00161349994596 y 0.00229996209964 z 0.00192650000099 65
+  > ic_hex_move_node 65 S2_VERT8
+  > ic_hex_set_node_location x 0.00353999994695 y 0.00190000003204 z 0 4
+  > ic_hex_move_node 4 S2_VERT11
+  > ic_hex_set_node_location x 0.00353999994695 y 0.00200000009499 z 0.00192650000099 68
+  > ic_hex_move_node 68 S2_VERT10
+  > ic_hex_set_node_location x 0.00353999994695 y 0.00190200004727 z 0 6
+  > ic_hex_move_node 6 S2_VERT9
+  > ic_hex_set_node_location x 0.00353999994695 y 0.00209885858931 z 0.00192650000099 69
+  > ic_hex_move_node 69 S2_VERT5
+  > ic_hex_set_node_location x 0.00315393645 y 0.0019 z 0 24
+  > ic_hex_move_node 24 S2_EDGE28
+  > ic_hex_set_node_location x 0.00315389129964 y 0.00191007954113 z 0 26
+  > ic_hex_move_node 26 S2_EDGE27
+  > ic_hex_set_node_location x 0.0031499999306 y 0.002 z 0.0019265 66
+  > ic_hex_move_node 66 S2_EDGE26
+  > ic_hex_set_node_location x 0.0031499536623 y 0.00210726267073 z 0.0019265 67
+  > ic_hex_move_node 67 S2_EDGE25
+  > ic_hex_set_node_location x 0.0016135 y 0.0019113925836 z 0.00060234463637 36
+  > ic_hex_move_node 36 S2_EDGE35
+  > ic_hex_set_node_location x 0.00315393645 y 0.00191139267 z 0.000602344633 38
+  > ic_hex_set_node_location x 0.00354 y 0.00191139281159 z 0.000602350500167 40
+  > ic_hex_move_node 40 S2_EDGE24
+  > ic_hex_set_node_location x 0.0016135 y 0.00211841132243 z 0.000602334368771 37
+  > ic_hex_move_node 37 S2_EDGE33
+  > ic_hex_set_node_location x 0.00315393645 y 0.001930927966 z 0.000602344633 39
+  > ic_hex_set_node_location x 0.00354 y 0.00192115136767 z 0.000602381893306 41
+  > ic_hex_move_node 41 S2_EDGE21
+  > ic_hex_set_node_location x 0.00161349994596 y 0.00200000009499 z 0.00179999996908 50
+  > ic_hex_move_node 50 S2_VERT13
+  > ic_hex_set_node_location x 0.00315393645 y 0.002 z 0.0018 52
+  > ic_hex_move_node 52 S2_EDGE29
+  > ic_hex_set_node_location x 0.00353999994695 y 0.00200000009499 z 0.00179999996908 54
+  > ic_hex_move_node 54 S2_VERT6
+  > ic_hex_set_node_location x 0.0016135 y 0.00227497699022 z 0.00180339174025 51
+  > ic_hex_move_node 51 S2_EDGE33
+  > ic_hex_set_node_location x 0.00315393645 y 0.00207467377 z 0.00180141333 53
+  > ic_hex_set_node_location x 0.00354 y 0.00207467373687 z 0.00180471468015 55
+  > ic_hex_move_node 55 S2_EDGE21
+=== 8. boundary faces -> families
+  !! face {4 40 6 41} (SYM-PLANE-YZ) not found in SUPERFACES
+  !! face {4 24 6 26} (SYMMETRY-PLANE) not found in SUPERFACES
+  !! face {40 54 41 55} (SYM-PLANE-YZ) not found in SUPERFACES
+  !! face {54 68 55 69} (SYM-PLANE-YZ) not found in SUPERFACES
+  !! face {68 82 69 83} (SYM-PLANE-YZ) not found in SUPERFACES
+  !! face {82 96 132 133} (SYM-PLANE-YZ) not found in SUPERFACES
+  !! face {132 129 133 130} (SHEET) not found in SUPERFACES
+  !! face {132 133 83 97} (SYM-PLANE-YZ) not found in SUPERFACES
+  !! face {96 5 133 134} (SYM-PLANE-YZ) not found in SUPERFACES
+  !! face {5 25 134 131} (SIDE) not found in SUPERFACES
+  !! face {133 130 134 131} (SHEET) not found in SUPERFACES
+  !! face {133 134 97 7} (SYM-PLANE-YZ) not found in SUPERFACES
+  !! face {134 131 7 27} (SIDE) not found in SUPERFACES
+  !! face {24 20 26 22} (SYMMETRY-PLANE) not found in SUPERFACES
+  !! face {129 126 130 127} (SHEET) not found in SUPERFACES
+  !! face {25 21 131 128} (SIDE) not found in SUPERFACES
+  !! face {130 127 131 128} (SHEET) not found in SUPERFACES
+  !! face {131 128 27 23} (SIDE) not found in SUPERFACES
+  !! face {20 16 22 18} (SYMMETRY-PLANE) not found in SUPERFACES
+  !! face {126 123 127 124} (SHEET) not found in SUPERFACES
+  !! face {21 17 128 125} (SIDE) not found in SUPERFACES
+  !! face {127 124 128 125} (SHEET) not found in SUPERFACES
+  !! face {128 125 23 19} (SIDE) not found in SUPERFACES
+  !! face {16 12 119 112} (SYMMETRY-PLANE) not found in SUPERFACES
+  !! face {119 112 120 113} (SHEET) not found in SUPERFACES
+  !! face {119 112 18 14} (SYMMETRY-PLANE) not found in SUPERFACES
+  !! face {120 113 121 114} (SHEET) not found in SUPERFACES
+  !! face {121 114 122 115} (SHEET) not found in SUPERFACES
+  !! face {122 115 123 116} (SHEET) not found in SUPERFACES
+  !! face {123 116 124 117} (SHEET) not found in SUPERFACES
+  !! face {17 13 125 118} (SIDE) not found in SUPERFACES
+  !! face {124 117 125 118} (SHEET) not found in SUPERFACES
+  !! face {125 118 19 15} (SIDE) not found in SUPERFACES
+  !! face {12 8 112 105} (SYMMETRY-PLANE) not found in SUPERFACES
+  !! face {112 105 113 106} (SHEET) not found in SUPERFACES
+  !! face {105 106 10 31} (BALL-FRONT-PERIODIC-FACE) not found in SUPERFACES
+  !! face {112 105 14 10} (SYMMETRY-PLANE) not found in SUPERFACES
+  !! face {113 106 114 107} (SHEET) not found in SUPERFACES
+  !! face {106 107 31 45} (BALL-FRONT-PERIODIC-FACE) not found in SUPERFACES
+  !! face {114 107 115 108} (SHEET) not found in SUPERFACES
+  !! face {107 108 45 59} (BALL-FRONT-PERIODIC-FACE) not found in SUPERFACES
+  !! face {115 108 116 109} (SHEET) not found in SUPERFACES
+  !! face {108 109 59 73} (BALL-FRONT-PERIODIC-FACE) not found in SUPERFACES
+  !! face {116 109 117 110} (SHEET) not found in SUPERFACES
+  !! face {109 110 73 87} (BALL-FRONT-PERIODIC-FACE) not found in SUPERFACES
+  !! face {13 9 118 111} (SIDE) not found in SUPERFACES
+  !! face {117 110 118 111} (SHEET) not found in SUPERFACES
+  !! face {110 111 87 11} (BALL-FRONT-PERIODIC-FACE) not found in SUPERFACES
+  !! face {118 111 15 11} (SIDE) not found in SUPERFACES
+  !! face {0 28 98 99} (FRONT-INLET) not found in SUPERFACES
+  !! face {8 0 105 98} (SYMMETRY-PLANE) not found in SUPERFACES
+  !! face {105 98 106 99} (FRONT-TOP) not found in SUPERFACES
+  !! face {28 42 99 100} (FRONT-INLET) not found in SUPERFACES
+  !! face {106 99 107 100} (FRONT-TOP) not found in SUPERFACES
+  !! face {42 56 100 101} (FRONT-INLET) not found in SUPERFACES
+  !! face {107 100 108 101} (FRONT-TOP) not found in SUPERFACES
+  !! face {56 70 101 102} (FRONT-INLET) not found in SUPERFACES
+  !! face {108 101 109 102} (FRONT-TOP) not found in SUPERFACES
+  !! face {70 84 102 103} (FRONT-INLET) not found in SUPERFACES
+  !! face {109 102 110 103} (FRONT-TOP) not found in SUPERFACES
+  !! face {84 1 103 104} (FRONT-INLET) not found in SUPERFACES
+  !! face {9 1 111 104} (SIDE) not found in SUPERFACES
+  !! face {110 103 111 104} (FRONT-TOP) not found in SUPERFACES
+  BALL: 24 / 24 faces associated
+  BALL-FRONT-PERIODIC-FACE: 0 / 6 faces associated
+  FRONT-INLET: 0 / 6 faces associated
+  FRONT-TOP: 0 / 6 faces associated
+  S2-BALL: 6 / 6 faces associated
+  S2-TRACK: 6 / 6 faces associated
+  SHEET: 0 / 18 faces associated
+  SIDE: 0 / 11 faces associated
+  SYM-PLANE-YZ: 0 / 8 faces associated
+  SYMMETRY-PLANE: 0 / 8 faces associated
+  TRACK: 30 / 30 faces associated
+=== 9. box edges: Sim2 laws (46 edges)
+  > ic_hex_set_mesh 24 4 n 29 h1 1.3828e-05 h2 1.3828e-05 r1 2 r2 2 lmax 0 uniform unlocked   (law uniform = code 1 confirmed)
+  > ic_hex_set_mesh 4 6 n 11 h1 1.64e-07 h2 1.64e-07 r1 1.1 r2 1.1 lmax 0 default unlocked   (law default = code 0 confirmed)
+  > ic_hex_set_mesh 40 54 n 56 h1 1.4e-05 h2 3.2e-05 r1 2 r2 2 lmax 0 geo1 unlocked   (law geo1 = code 4 confirmed)
+  box edge failures: 0; laws: 4 geo1 0 default 1 uniform
+=== 9b. other edges (248)
+  other edge failures: 0
+=== 9c. box edges once more (a node count set on a parallel edge must not have changed a box law)
+  > ic_hex_set_mesh 24 4 n 29 h1 1.3828e-05 h2 1.3828e-05 r1 2 r2 2 lmax 0 uniform unlocked
+  > ic_hex_set_mesh 38 40 n 29 h1 1.3828e-05 h2 1.3828e-05 r1 2 r2 2 lmax 0 uniform unlocked
+  > ic_hex_set_mesh 4 40 n 44 h1 1.38975e-05 h2 1.38975e-05 r1 2 r2 2 lmax 0 uniform unlocked
+  > ic_hex_set_mesh 24 38 n 44 h1 1.38953e-05 h2 1.38953e-05 r1 2 r2 2 lmax 0 uniform unlocked
+  > ic_hex_set_mesh 26 6 n 29 h1 1.39e-05 h2 1.39e-05 r1 2 r2 2 lmax 0 uniform unlocked
+  > ic_hex_set_mesh 39 41 n 29 h1 1.3901e-05 h2 1.3901e-05 r1 2 r2 2 lmax 0 uniform unlocked
+  > ic_hex_set_mesh 6 41 n 44 h1 1.395e-05 h2 1.395e-05 r1 2 r2 2 lmax 0 uniform unlocked
+  > ic_hex_set_mesh 26 39 n 44 h1 1.39495e-05 h2 1.39495e-05 r1 2 r2 2 lmax 0 uniform unlocked
+  > ic_hex_set_mesh 4 6 n 11 h1 1.64e-07 h2 1.64e-07 r1 1.1 r2 1.1 lmax 0 default unlocked
+  > ic_hex_set_mesh 40 41 n 11 h1 2.6376e-06 h2 2.6376e-06 r1 1.1 r2 1.1 lmax 0 default unlocked
+  > ic_hex_set_mesh 24 26 n 11 h1 3.43183e-06 h2 3.43183e-06 r1 1.1 r2 1.1 lmax 0 default unlocked
+  > ic_hex_set_mesh 38 39 n 11 h1 5.92737e-06 h2 5.92737e-06 r1 1.1 r2 1.1 lmax 0 default unlocked
+  > ic_hex_set_mesh 52 54 n 29 h1 1.38299e-05 h2 1.38299e-05 r1 2 r2 2 lmax 0 uniform unlocked
+  > ic_hex_set_mesh 40 54 n 56 h1 1.4e-05 h2 3.2e-05 r1 2 r2 2 lmax 0 geo1 unlocked
+  > ic_hex_set_mesh 38 52 n 56 h1 1.4e-05 h2 3.2e-05 r1 2 r2 2 lmax 0 geo1 unlocked
+  > ic_hex_set_mesh 53 55 n 29 h1 1.39029e-05 h2 1.39029e-05 r1 2 r2 2 lmax 0 uniform unlocked
+  > ic_hex_set_mesh 41 55 n 56 h1 1.4e-05 h2 3.2e-05 r1 2 r2 2 lmax 0 geo1 unlocked
+  > ic_hex_set_mesh 39 53 n 56 h1 1.4e-05 h2 3.2e-05 r1 2 r2 2 lmax 0 geo1 unlocked
+  > ic_hex_set_mesh 54 55 n 11 h1 7.04636e-06 h2 7.04636e-06 r1 1.1 r2 1.1 lmax 0 default unlocked
+  > ic_hex_set_mesh 52 53 n 11 h1 1.09185e-05 h2 1.09185e-05 r1 1.1 r2 1.1 lmax 0 default unlocked
+  > ic_hex_set_mesh 66 68 n 29 h1 1.3828e-05 h2 1.3828e-05 r1 2 r2 2 lmax 0 uniform unlocked
+  > ic_hex_set_mesh 54 68 n 5 h1 3.14362e-05 h2 3.14362e-05 r1 2 r2 2 lmax 0 uniform unlocked
+  > ic_hex_set_mesh 52 66 n 5 h1 3.14786e-05 h2 3.14786e-05 r1 2 r2 2 lmax 0 uniform unlocked
+  > ic_hex_set_mesh 67 69 n 29 h1 1.39031e-05 h2 1.39031e-05 r1 2 r2 2 lmax 0 uniform unlocked
+  > ic_hex_set_mesh 55 69 n 5 h1 3.15999e-05 h2 3.15999e-05 r1 2 r2 2 lmax 0 uniform unlocked
+  > ic_hex_set_mesh 53 67 n 5 h1 3.16014e-05 h2 3.16014e-05 r1 2 r2 2 lmax 0 uniform unlocked
+  > ic_hex_set_mesh 68 69 n 11 h1 8.10632e-06 h2 8.10632e-06 r1 1.1 r2 1.1 lmax 0 default unlocked
+  > ic_hex_set_mesh 66 67 n 11 h1 1.14446e-05 h2 1.14446e-05 r1 1.1 r2 1.1 lmax 0 default unlocked
+  > ic_hex_set_mesh 20 24 n 63 h1 4e-05 h2 1.4e-05 r1 2 r2 2 lmax 0 geo1 unlocked
+  > ic_hex_set_mesh 36 38 n 63 h1 4e-05 h2 1.4e-05 r1 2 r2 2 lmax 0 geo1 unlocked
+  > ic_hex_set_mesh 20 36 n 44 h1 1.38975e-05 h2 1.38975e-05 r1 2 r2 2 lmax 0 uniform unlocked
+  > ic_hex_set_mesh 22 26 n 63 h1 4e-05 h2 1.4e-05 r1 2 r2 2 lmax 0 geo1 unlocked
+  > ic_hex_set_mesh 37 39 n 63 h1 4e-05 h2 1.4e-05 r1 2 r2 2 lmax 0 geo1 unlocked
+  > ic_hex_set_mesh 22 37 n 44 h1 1.39532e-05 h2 1.39532e-05 r1 2 r2 2 lmax 0 uniform unlocked
+  > ic_hex_set_mesh 20 22 n 11 h1 1.63062e-05 h2 1.63062e-05 r1 1.1 r2 1.1 lmax 0 default unlocked
+  > ic_hex_set_mesh 36 37 n 11 h1 1.88882e-05 h2 1.88882e-05 r1 1.1 r2 1.1 lmax 0 default unlocked
+  > ic_hex_set_mesh 50 52 n 63 h1 4e-05 h2 1.4e-05 r1 2 r2 2 lmax 0 geo1 unlocked
+  > ic_hex_set_mesh 36 50 n 56 h1 1.4e-05 h2 3.2e-05 r1 2 r2 2 lmax 0 geo1 unlocked
+  > ic_hex_set_mesh 51 53 n 63 h1 4e-05 h2 1.4e-05 r1 2 r2 2 lmax 0 geo1 unlocked
+  > ic_hex_set_mesh 37 51 n 56 h1 1.4e-05 h2 3.2e-05 r1 2 r2 2 lmax 0 geo1 unlocked
+  > ic_hex_set_mesh 50 51 n 11 h1 2.35138e-05 h2 2.35138e-05 r1 1.1 r2 1.1 lmax 0 default unlocked
+  > ic_hex_set_mesh 64 66 n 63 h1 4e-05 h2 1.4e-05 r1 2 r2 2 lmax 0 geo1 unlocked
+  > ic_hex_set_mesh 50 64 n 5 h1 3.14362e-05 h2 3.14362e-05 r1 2 r2 2 lmax 0 uniform unlocked
+  > ic_hex_set_mesh 65 67 n 63 h1 4e-05 h2 1.4e-05 r1 2 r2 2 lmax 0 geo1 unlocked
+  > ic_hex_set_mesh 51 65 n 5 h1 3.16071e-05 h2 3.16071e-05 r1 2 r2 2 lmax 0 uniform unlocked
+  > ic_hex_set_mesh 64 65 n 11 h1 2.45966e-05 h2 2.45966e-05 r1 1.1 r2 1.1 lmax 0 default unlocked
+=== 10. GAPBOX blocks back into the fluid part
+  > ic_hex_mark_blocks unmark
+  > ic_hex_mark_blocks superblock 36
+  > ic_hex_mark_blocks superblock 37
+  > ic_hex_mark_blocks superblock 38
+  > ic_hex_mark_blocks superblock 39
+  > ic_hex_mark_blocks superblock 44
+  > ic_hex_mark_blocks superblock 45
+  > ic_hex_mark_blocks superblock 46
+  > ic_hex_mark_blocks superblock 47
+  > ic_hex_mark_blocks superblock 52
+  > ic_hex_mark_blocks superblock 53
+  > ic_hex_mark_blocks superblock 54
+  > ic_hex_mark_blocks superblock 55
+  > ic_hex_change_element_id {FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_1/FFF-17-OHNE-PRESSURE-OUTLET-TRIANGLE_FLUID_1}
+  > ic_hex_mark_blocks unmark
+  box vertex types as in Sim2: point 10 / 10, curve 11 / 11, surface 3 / 3
+=== done. Blocking saved as OHNE_B12.blk.
+    Next: Blocking > Pre-Mesh (Project faces on). Expected cells (half): 182160. Then MIRROR_AND_EXPORT.md.

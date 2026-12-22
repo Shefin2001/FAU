@@ -1,0 +1,21 @@
+{
+ "vertices": 128,
+ "blocks": 54,
+ "gapbox_blocks": 12,
+ "box_edges": 46,
+ "other_edges": 248,
+ "faces": 129,
+ "curve_edges": 94,
+ "box_curve_edges": 26,
+ "cells_half": 182160,
+ "nodes_half": 205352,
+ "sheet_quads": 6564,
+ "sym_quads": 1320,
+ "s2_ball_quads": 9180,
+ "s2_track_quads": 9180,
+ "plane_nodes": 1463,
+ "nodes_mirrored": 409241,
+ "cells_mirrored": 364320,
+ "nv_before_y": 98,
+ "y_split_new": 37
+}
