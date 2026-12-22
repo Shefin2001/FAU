@@ -54,6 +54,7 @@
   > ic_hex_mark_blocks unmark
   deleted 6 blocks (dead material ids: 2)
 === 5. identify the lattice vertices
+  largest distance lattice position - vertex: 0.000000 um
   live vertices 128 (expected 128), identified 128, missing 0
 === 6. move 128 vertices to their designed positions (box: Sim2's .blk coordinates)
 === 6b. box vertices -> Sim2 points / curves

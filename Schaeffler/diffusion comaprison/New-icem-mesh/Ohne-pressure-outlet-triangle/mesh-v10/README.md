@@ -23,6 +23,8 @@
 
 **The cost is the volume change.** With 5 layers below the SHEET, 8 µm over a 0.7 mm column needs it. The cells sit above the track film at x < 0.41 (y 1.90–2.51). It breaks the earlier "within 1 % of v8" rule.
 
-**Not proven:** not built in ICEM and not run in Fluent. The three open ICEM points of v9's README apply here too (restricted SHEET split, buffer faces, `project_bspline 0`). Dry run in the Tcl stand-in: same result as v9.
+**First ICEM run (23 Dec 2026):** step 4 (restricted SHEET split) worked: +37 vertices, 0 on box columns. Step 5 stopped with 17 vertices "missing", all at x = 1.6135: the script rounded positions to whole µm, and 1613.5 sits on the rounding edge. Now fixed (nearest vertex within 2 µm).
+
+**Not proven:** steps 6–10 in ICEM, and any Fluent run. The remaining ICEM points of v9's README apply here too (buffer faces, `project_bspline 0`). Dry run in the Tcl stand-in: same result as v9.
 
 Run steps: `MIRROR_AND_EXPORT.md`. Solver settings: ROOT_CAUSE.md, section 5.

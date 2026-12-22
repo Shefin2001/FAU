@@ -143,7 +143,7 @@ proc ic_hex_save_blocking {f} {
         append SB "\{ $bid [llength $ri] [llength $rj] [llength $rk] $MAT($c) 0:0:0\n1:0:0 1:1:0\n\n2:0:0\n\{ $vs \}\n $bid 0 0 \}\n"; incr bid
     }
     puts $o "NODES new_numbering\n\{"
-    foreach k [lsort [array names VID]] { set v $VID($k); if {![info exists REAL($v)]} continue; foreach {x y z} $XYZ($v) break; puts $o "$x $y $z $TYP($v) 0 $v x 0 \{ [split $k ,] \}" }
+    foreach k [lsort [array names VID]] { set v $VID($k); if {![info exists REAL($v)]} continue; foreach {x y z} $XYZ($v) break; if {[info exists ::env(MOCK_EPS)]} { set e [expr {$::env(MOCK_EPS)*(($v*7)%5-2)}]; set x [expr {$x+$e}]; set y [expr {$y+$e}]; set z [expr {$z+$e}] }; puts $o "$x $y $z $TYP($v) 0 $v x 0 \{ [split $k ,] \}" }
     puts $o "\}\nSUPERBLOCKS\n\{"
     puts -nonewline $o $SB
     puts $o "\}\nSUPERFACES\n\{"

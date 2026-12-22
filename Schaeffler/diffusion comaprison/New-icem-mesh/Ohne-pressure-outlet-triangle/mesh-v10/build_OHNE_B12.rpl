@@ -917,18 +917,23 @@ kill {$cx < -0.00046 && $cy > 0.0026}
 # ------------------------------------------------------------------- 5. lattice index -> vertex id
 log "=== 5. identify the lattice vertices"
 state
-array set KEY {}
-foreach id [array names LV] {
-    foreach {a b c} $VX($id) break
-    set KEY([expr {round($a*1e6)}],[expr {round($b*1e6)}],[expr {round($c*1e6)}]) $id
-}
-array set ID {}
-set nmiss 0
+# nearest vertex within 2 um of each lattice position (lattice lines are >= 73 um apart). No rounding: x 1613.5 um and
+# z 1926.5 um sit on a rounding edge, and ICEM stores them a hair lower (run of 23 Dec 2026: 17 vertices "missing")
+array set ID {}; array set USED {}
+set nmiss 0; set dmax 0.0
 foreach r $VERTS {
     foreach {i j k} $r break
-    set k0 [expr {round([lindex $XL $i]*1e6)}],[expr {round([lindex $YL $k]*1e6)}],[expr {round([lindex $ZL $j]*1e6)}]
-    if {[info exists KEY($k0)]} { set ID($i,$j,$k) $KEY($k0) } else { incr nmiss; log "  !! no vertex at lattice $i $j $k ($k0)" }
+    set x0 [lindex $XL $i]; set y0 [lindex $YL $k]; set z0 [lindex $ZL $j]; set best ""; set bd 1e9
+    foreach id [array names LV] {
+        foreach {a b c} $VX($id) break
+        set d [expr {sqrt(($a-$x0)*($a-$x0)+($b-$y0)*($b-$y0)+($c-$z0)*($c-$z0))}]
+        if {$d < $bd} { set bd $d; set best $id }
+    }
+    if {$bd < 2e-6 && ![info exists USED($best)]} {
+        set ID($i,$j,$k) $best; set USED($best) 1; if {$bd > $dmax} { set dmax $bd }
+    } else { incr nmiss; log "  !! no vertex at lattice $i $j $k ($x0 $y0 $z0): nearest is $best at $VX($best), [format %.3f [expr {$bd*1e6}]] um away" }
 }
+log "  largest distance lattice position - vertex: [format %.6f [expr {$dmax*1e6}]] um"
 log "  live vertices [array size LV] (expected 128), identified [array size ID], missing $nmiss"
 if {$nmiss > 0 || [array size LV] != 128} { error "lattice vertices do not match the design" }
 

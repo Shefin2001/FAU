@@ -22,6 +22,7 @@ Run the stage 1 test (`../../mesh-v9-stage1/RUN_STAGE0_1.md`) first. If it fails
    | GAPBOX blocks | 12 (expected 12) |
    | live vertices 98 -> 135 | +37 |
    | vertices at y = 2.6 | outside columns 37, on box columns 0 (if the script stops here, send me the log) |
+   | largest distance lattice position - vertex | well below 1 µm |
    | live vertices | 128 (expected 128), missing 0 |
    | edges on curves | 94 / 94 (box 26 / 26) |
    | box edge failures | 0; laws: 0 default, 1 uniform, 4 geo1 |
