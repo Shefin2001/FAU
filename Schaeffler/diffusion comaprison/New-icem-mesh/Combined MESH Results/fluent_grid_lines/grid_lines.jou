@@ -1,0 +1,53 @@
+;; [OPUS] Coordinate grid for Fluent contour pictures (top view, looking along -y).
+;; Line surfaces at y = 5 mm, above the geometry. Lengths in metres (SI units in Fluent).
+;; Vertical lines every 0.5 mm in x, horizontal lines every 0.5 mm in z, extra line gx_contact at x = 3.54 mm.
+;; Read with File > Read > Journal. Delete with Surface > Manage if needed.
+/surface/line-surface gx_m6p0 -0.006 0.005 0 -0.006 0.005 0.004
+/surface/line-surface gx_m5p5 -0.0055 0.005 0 -0.0055 0.005 0.004
+/surface/line-surface gx_m5p0 -0.005 0.005 0 -0.005 0.005 0.004
+/surface/line-surface gx_m4p5 -0.0045 0.005 0 -0.0045 0.005 0.004
+/surface/line-surface gx_m4p0 -0.004 0.005 0 -0.004 0.005 0.004
+/surface/line-surface gx_m3p5 -0.0035 0.005 0 -0.0035 0.005 0.004
+/surface/line-surface gx_m3p0 -0.003 0.005 0 -0.003 0.005 0.004
+/surface/line-surface gx_m2p5 -0.0025 0.005 0 -0.0025 0.005 0.004
+/surface/line-surface gx_m2p0 -0.002 0.005 0 -0.002 0.005 0.004
+/surface/line-surface gx_m1p5 -0.0015 0.005 0 -0.0015 0.005 0.004
+/surface/line-surface gx_m1p0 -0.001 0.005 0 -0.001 0.005 0.004
+/surface/line-surface gx_m0p5 -0.0005 0.005 0 -0.0005 0.005 0.004
+/surface/line-surface gx_0p0 0 0.005 0 0 0.005 0.004
+/surface/line-surface gx_0p5 0.0005 0.005 0 0.0005 0.005 0.004
+/surface/line-surface gx_1p0 0.001 0.005 0 0.001 0.005 0.004
+/surface/line-surface gx_1p5 0.0015 0.005 0 0.0015 0.005 0.004
+/surface/line-surface gx_2p0 0.002 0.005 0 0.002 0.005 0.004
+/surface/line-surface gx_2p5 0.0025 0.005 0 0.0025 0.005 0.004
+/surface/line-surface gx_3p0 0.003 0.005 0 0.003 0.005 0.004
+/surface/line-surface gx_3p5 0.0035 0.005 0 0.0035 0.005 0.004
+/surface/line-surface gx_4p0 0.004 0.005 0 0.004 0.005 0.004
+/surface/line-surface gx_4p5 0.0045 0.005 0 0.0045 0.005 0.004
+/surface/line-surface gx_5p0 0.005 0.005 0 0.005 0.005 0.004
+/surface/line-surface gx_5p5 0.0055 0.005 0 0.0055 0.005 0.004
+/surface/line-surface gx_6p0 0.006 0.005 0 0.006 0.005 0.004
+/surface/line-surface gx_6p5 0.0065 0.005 0 0.0065 0.005 0.004
+/surface/line-surface gx_7p0 0.007 0.005 0 0.007 0.005 0.004
+/surface/line-surface gx_7p5 0.0075 0.005 0 0.0075 0.005 0.004
+/surface/line-surface gx_8p0 0.008 0.005 0 0.008 0.005 0.004
+/surface/line-surface gx_8p5 0.0085 0.005 0 0.0085 0.005 0.004
+/surface/line-surface gx_9p0 0.009 0.005 0 0.009 0.005 0.004
+/surface/line-surface gx_9p5 0.0095 0.005 0 0.0095 0.005 0.004
+/surface/line-surface gx_10p0 0.01 0.005 0 0.01 0.005 0.004
+/surface/line-surface gx_10p5 0.0105 0.005 0 0.0105 0.005 0.004
+/surface/line-surface gx_11p0 0.011 0.005 0 0.011 0.005 0.004
+/surface/line-surface gx_11p5 0.0115 0.005 0 0.0115 0.005 0.004
+/surface/line-surface gx_12p0 0.012 0.005 0 0.012 0.005 0.004
+/surface/line-surface gx_12p5 0.0125 0.005 0 0.0125 0.005 0.004
+/surface/line-surface gx_13p0 0.013 0.005 0 0.013 0.005 0.004
+/surface/line-surface gz_0p0 -0.006 0.005 0 0.0131 0.005 0
+/surface/line-surface gz_0p5 -0.006 0.005 0.0005 0.0131 0.005 0.0005
+/surface/line-surface gz_1p0 -0.006 0.005 0.001 0.0131 0.005 0.001
+/surface/line-surface gz_1p5 -0.006 0.005 0.0015 0.0131 0.005 0.0015
+/surface/line-surface gz_2p0 -0.006 0.005 0.002 0.0131 0.005 0.002
+/surface/line-surface gz_2p5 -0.006 0.005 0.0025 0.0131 0.005 0.0025
+/surface/line-surface gz_3p0 -0.006 0.005 0.003 0.0131 0.005 0.003
+/surface/line-surface gz_3p5 -0.006 0.005 0.0035 0.0131 0.005 0.0035
+/surface/line-surface gz_4p0 -0.006 0.005 0.004 0.0131 0.005 0.004
+/surface/line-surface gx_contact 0.00354 0.005 0 0.00354 0.005 0.004
