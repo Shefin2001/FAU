@@ -20,9 +20,30 @@ import os
 import sys
 import time
 
+
+def _use_private_env():
+    """Re-run this script with the .venv Python made by install.py, if it is not already running in it."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    venv = os.path.join(here, ".venv")
+    vpy = os.path.join(venv, "Scripts", "python.exe") if os.name == "nt" else os.path.join(venv, "bin", "python")
+    if os.path.exists(vpy):
+        if os.path.normcase(os.path.realpath(sys.prefix)) != os.path.normcase(os.path.realpath(venv)):
+            import subprocess
+            sys.exit(subprocess.call([vpy, os.path.abspath(__file__)] + sys.argv[1:]))
+    else:
+        try:
+            import numpy, h5py, plotly, matplotlib  # noqa: F401
+        except ImportError as e:
+            sys.exit("Missing library (%s). Run the installer once first:  python \"%s\""
+                     % (e.name, os.path.join(here, "install.py")))
+    sys.path.insert(0, here)  # find oil_core.py next to this file
+
+
+if __name__ == "__main__":
+    _use_private_env()
+
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # find oil_core.py next to this file
 import oil_core as C
 
 MM = 1e3          # m -> mm
@@ -279,6 +300,7 @@ def main():
     if not files:
         sys.exit("no data files found")
     want = {w.strip() for w in a.only.split(",")}
+    print(f"Python: {sys.executable}  (numpy {np.__version__})")
     cache = {}
     for dat in files:
         t0 = time.time()
