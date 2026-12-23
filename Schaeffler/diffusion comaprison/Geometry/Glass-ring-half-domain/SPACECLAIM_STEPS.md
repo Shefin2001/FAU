@@ -92,6 +92,14 @@ TRACK (groove + shoulder), BALL, SYMMETRY-PLANE (z = 0), SIDE (z = 10), FRONT-TO
 - 20 mm along the groove bottom = 16.93 deg, so 8.5 deg per side (20.09 mm). 15 deg in total would be 7.5 deg per side (17.72 mm). User to decide which one counts.
 - Block under the ball stays 4.5 deg. Quarter fluid volume: 77.857 mm3 (8.5 deg) or 69.506 mm3 (7.5 deg).
 
+## Simplest fluid: one rectangle, one pull, two cuts (origin on the shoulder line)
+Picture `fluid_simple.png`, check `check_fluid_simple.py`.
+1. Sketch on x = 0: O up 0.7, right 10, down 3.7, left 10, up 3.
+2. Pull, No Merge, around the ring axis towards -x, track angle per side.
+3. Combine with Keep cutter: cut with the track, then with the ball.
+- One solid, 8 faces, no step. Quarter 82.871 mm3 / half 165.741 mm3 (8.5 deg), or 66.186 / 132.372 mm3 (7.5 deg).
+- Difference to the version below: the top is level across the track (0.7 above the shoulder, 2.4 above the groove bottom) and the ball sticks out through it (at x = 8.08, z = 0). No block, so no BALL-*-PERIODIC faces.
+
 ## Fluid from the finished track and ball (origin on the shoulder line) - current route
 Picture `fluid_from_solids.png`, check `check_fluid.py`.
 1. Hide track and ball. Sketch on x = 0, y up, z right. Lines: O up 5.3 (D), up 6.2 (C), D right 10 (E), down 4.6 (F), down 3.7 (G), left 10 (H), up 3 (O); F left 6.
