@@ -87,6 +87,11 @@ Glass track, quarter: 766.706 mm³. Ball: 8580.25 mm³. No overlap between fluid
 ## Face names
 TRACK (groove + shoulder), BALL, SYMMETRY-PLANE (z = 0), SIDE (z = 10), FRONT-TOP (2 faces), FRONT-INLET (−15°), BALL-FRONT-PERIODIC-FACE (−4.5°), SYM-PLANE-YZ (x = 0, quarter only). Half: also REAR-TOP, REAR-OUTLET (+15°), BALL-REAR-PERIODIC-FACE (+4.5°).
 
+## Shorter track, origin on the shoulder line (user, 2026-12-23) - replaces the 15 deg per side above
+- `curved_track.png`. y values = the ones above + 11.002: ring axis 66, groove centre 11.5, ball centre 11.002, shoulder 0, groove bottom -1.7.
+- 20 mm along the groove bottom = 16.93 deg, so 8.5 deg per side (20.09 mm). 15 deg in total would be 7.5 deg per side (17.72 mm). User to decide which one counts.
+- Block under the ball stays 4.5 deg. Quarter fluid volume: 77.857 mm3 (8.5 deg) or 69.506 mm3 (7.5 deg).
+
 ## The rig has only ONE ball (user, 2026-12-23)
 - Geometry unchanged: +-15 deg.
 - A periodic inlet/outlet would act like 12 balls: at 0.05 m/s the oil returns after 0.71 s, in the rig only after one revolution (425.4 mm, 8.5 s).
