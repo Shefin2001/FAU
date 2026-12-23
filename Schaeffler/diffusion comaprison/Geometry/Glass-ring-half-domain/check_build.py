@@ -17,7 +17,7 @@ def build(H=0.7,YB=7.0,Z=10.0,A=15.0,B=4.5,gap=0.002,Rg=13.2,Rb=12.7,RT=67.7,YS=
         f=f.mirror('YZ');u=u.mirror('YZ')
     s=cq.Solid.makeSphere(Rb,V(0,0,0),V(0,0,1),-90,90,360)
     q=f.fuse(u); q=q.cut(s)
-    return q,dict(ze=ze,zt=zt,yt=yt,yc=yc)
+    return q,dict(ze=ze,zt=zt,yt=yt,yc=yc,film=f,block=u)
 if __name__=='__main__':
     q,d=build(); print(d); print('solids',len(q.Solids()),'valid',q.isValid(),'vol',q.Volume())
     for fc in q.Faces():

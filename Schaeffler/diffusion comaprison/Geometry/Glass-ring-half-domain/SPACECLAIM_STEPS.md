@@ -1,6 +1,7 @@
 # Ball in the grooved glass ring: half fluid domain in SpaceClaim
 
-Pictures: `1_reading_the_drawing.png`, `2_sketch.png`, `3_domain.png`.
+Pictures: `1_reading_the_drawing.png` and one picture per step, `step1_plane.png` to `step8_mirror.png`.
+The SpaceClaim clicks come from the help pages and forum answers and have not been tried in SpaceClaim.
 Reference models to compare with: `check_quarter.step`, `check_half.step` (built by `check_build.py` with the same steps in another CAD kernel, not in SpaceClaim).
 
 ## Numbers taken from the drawing
@@ -36,25 +37,30 @@ Groove edge (calculated): z = sqrt(13.2² − 11.5²) = 6.480 mm.
 | End faces | planes through the ring axis | needed for rotational periodic boundaries |
 | Side | z = 10 | real end of the ring |
 
-## Steps
+## Steps (sketch coordinates are z, y in mm)
 0. New design, units mm, at least 4 decimals. World origin visible.
-1. **Sketch plane:** Sketch mode, Select New Sketch Plane, plane x = 0 (horizontal z, vertical y), Plan View.
-2. **Lines** (space bar to type a length, Enter):
-   - a. Origin O straight up 0.498 -> C (groove centre).
-   - b. C straight up 54.5 -> A.
-   - c. A horizontally in +z, 10 long: the ring axis.
-   - d. O straight down 12.702 -> B (groove bottom).
-   - e. B horizontally in +z, 10 long (helper). From its end straight up: 1.7, then 0.7, then 4.6.
-   - f. Back towards the groove: 5 long from (10, -11.002), 5 long from (10, -10.302), 10 long from (10, -5.702) to the vertical line.
-3. **Circles** round C (not O): diameter 26.4 and 25.0. The larger one must pass through B.
-4. **Trim Away** until only the two regions of `2_sketch.png` (right) and the ring axis are left. The short line O-C may stay as a snap point.
-5. **Revolve region 1 (film):** Pull, select region 1, Alt+click the ring axis, drag towards -x, type 15, Enter.
-6. **Revolve region 2 (block):** same axis, same direction, 4.5. It merges with the film into one solid.
-7. **Cut the ball:** Design > Body > Sphere, option **Cut**, click the origin O, size for radius 12.7 (diameter 25.4). Measure the ball face: radius 12.7.
+1. **Plane** (`step1_plane.png`): Sketch mode, Select New Sketch Plane, hover over the origin and click the red **X axis** (plane x = 0). Plan View. y must point up and z right, so you look from -x towards +x.
+2. **10 lines** (`step2_lines.png`). Click the start, move in the direction, space bar, length, Enter. Esc ends a chain.
+
+   | No. | Start | Direction | Length | End |
+   |---|---|---|---|---|
+   | 1 | O (0, 0) | up (+y) | 0.498 | C (0, 0.498) = groove centre |
+   | 2 | C | up (+y) | 54.5 | A (0, 54.998) |
+   | 3 | A | right (+z) | 10 | (10, 54.998): **ring axis** |
+   | 4 | O | down (-y) | 5.702 | D (0, -5.702) |
+   | 5 | D | right (+z) | 10 | E (10, -5.702) |
+   | 6 | E | down (-y) | 4.6 | F (10, -10.302) |
+   | 7 | F | down (-y) | 0.7 | G (10, -11.002) |
+   | 8 | D | down (-y) | 7 | B (0, -12.702) = groove bottom |
+   | 9 | F | left (-z) | 5 | (5, -10.302) |
+   | 10 | G | left (-z) | 5 | (5, -11.002) |
+3. **2 circles, 9 trims** (`step3_circles_trim.png`). Both circles round **C, not O**: the large one from C to B (diameter 26.4), the small one with diameter 25.0. Trim Away at the 9 red crosses.
+4. **Check** (`step4_regions.png`): exactly two closed regions. The guide lines O-C-A, O-D and the ring axis stay. Leave the sketch (3D Mode).
+5. **Revolve** (`step5_pull.png`): turn the view so that -x is visible. Pull, click region 1, Alt+click the ring axis, drag towards **-x**, type 15, Enter. Region 2 the same way with 4.5. Result: one solid.
+6. **Cut the ball** (`step6_ball.png`): Design > Sphere, option Cut, click the origin, radius 12.7 (diameter 25.4). Measure the ball face: radius 12.7. Check the quarter and save it for ICEM.
    - Fallback: Sphere with No Merge, then Combine (target fluid, cutter sphere) and delete the piece inside the ball.
-8. Delete leftover curves. **Check the quarter**, then save it as the ICEM quarter file.
-9. Name the faces (Ctrl+G).
-10. **Mirror** at the face x = 0, Merge mirrored objects on, Create mirror relationships off. Save as the half domain. Name the rear faces.
+7. **Names** (`step7_names.png`): select the face, Ctrl+G.
+8. **Mirror** (`step8_mirror.png`) at the face x = 0, copy goes to +x. Merge mirrored objects on, Create mirror relationships off. Name REAR-TOP, REAR-OUTLET, BALL-REAR-PERIODIC-FACE and save the half domain.
 
 ## Checks
 | | Quarter | Half |
