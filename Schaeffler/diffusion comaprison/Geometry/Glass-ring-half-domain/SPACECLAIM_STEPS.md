@@ -92,6 +92,14 @@ TRACK (groove + shoulder), BALL, SYMMETRY-PLANE (z = 0), SIDE (z = 10), FRONT-TO
 - 20 mm along the groove bottom = 16.93 deg, so 8.5 deg per side (20.09 mm). 15 deg in total would be 7.5 deg per side (17.72 mm). User to decide which one counts.
 - Block under the ball stays 4.5 deg. Quarter fluid volume: 77.857 mm3 (8.5 deg) or 69.506 mm3 (7.5 deg).
 
+## Fluid from the finished track and ball (origin on the shoulder line) - current route
+Picture `fluid_from_solids.png`, check `check_fluid.py`.
+1. Hide track and ball. Sketch on x = 0, y up, z right. Lines: O up 5.3 (D), up 6.2 (C), D right 10 (E), down 4.6 (F), down 3.7 (G), left 10 (H), up 3 (O); F left 6.
+2. Circle round C, diameter 25.0. Trim 3 pieces. Two closed regions are left.
+3. Pull, No Merge, around the ring axis (y = 66) towards -x: film region with the track angle per side, block region 4.5.
+4. Combine: merge film + block. Combine with Keep cutter: cut with the track (delete the piece in the glass), then with the ball (delete the piece in the ball).
+5. Quarter 77.857 mm3 / half 155.714 mm3 (8.5 deg), or 69.506 / 139.012 mm3 (7.5 deg).
+
 ## The rig has only ONE ball (user, 2026-12-23)
 - Geometry unchanged: +-15 deg.
 - A periodic inlet/outlet would act like 12 balls: at 0.05 m/s the oil returns after 0.71 s, in the rig only after one revolution (425.4 mm, 8.5 s).
