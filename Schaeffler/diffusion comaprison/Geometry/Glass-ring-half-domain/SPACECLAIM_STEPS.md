@@ -87,6 +87,12 @@ Glass track, quarter: 766.706 mm³. Ball: 8580.25 mm³. No overlap between fluid
 ## Face names
 TRACK (groove + shoulder), BALL, SYMMETRY-PLANE (z = 0), SIDE (z = 10), FRONT-TOP (2 faces), FRONT-INLET (−15°), BALL-FRONT-PERIODIC-FACE (−4.5°), SYM-PLANE-YZ (x = 0, quarter only). Half: also REAR-TOP, REAR-OUTLET (+15°), BALL-REAR-PERIODIC-FACE (+4.5°).
 
+## The rig has only ONE ball (user, 2026-12-23)
+- Geometry unchanged: +-15 deg.
+- A periodic inlet/outlet would act like 12 balls: at 0.05 m/s the oil returns after 0.71 s, in the rig only after one revolution (425.4 mm, 8.5 s).
+- Preferred: **no periodic pairs**. Inlet with a prescribed oil film (thickness still needed from the experiment), outlet as pressure outlet, the +-4.5 deg block faces as air pressure outlets.
+- Periodic boundaries (next section) only if a multi-ball bearing is wanted.
+
 ## What changes in Fluent
 - Periodic pairs are **rotational** about the ring axis (0, 0.054998, 0) m, direction z: 30° for inlet/outlet, 9° for the ball pair. Two pairs with different angles in one zone: not tested yet.
 - Track wall: rotating about the ring axis, 0.05 m/s = 0.7386 rad/s. Ball: about the origin (0, 0, 0), 3.937 rad/s, same sense.
