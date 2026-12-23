@@ -96,7 +96,7 @@ TRACK (groove + shoulder), BALL, SYMMETRY-PLANE (z = 0), SIDE (z = 10), FRONT-TO
 Picture `fluid_full_then_cut.png`, check `check_fluid_full.py`.
 1. Sketch on x = 0: O up 0.7 (guide), right 10, down 3.7, left 20, up 3.7, right 10. Delete the 0.7 guide line.
 2. Pull, No Merge, around the ring axis: rectangle towards -x, then the block's x = 0 face towards +x, each with the track angle per side.
-3. Combine with Keep cutter: cut with the track, then with the ball. Save the full model.
+3. Combine with Keep cutter: cut with the track, then with the ball. Save the full model. Click by click: `step3_cut_details.png` ("glass" and "track" are the same part). Block volume before / after track cut / after ball cut: 1474.36 / 567.27 / 331.481 (8.5 deg), 1300.91 / 500.53 / 264.743 (7.5 deg).
 4. Plane tool: click the X and Y axes of the origin (plane z = 0). Combine, Keep cutter off: fluid, plane, click the z < 0 piece. Save the half.
 5. Plane from the Y and Z axes (plane x = 0). Combine: fluid, plane, click the x > 0 piece. Save the quarter for ICEM.
 
