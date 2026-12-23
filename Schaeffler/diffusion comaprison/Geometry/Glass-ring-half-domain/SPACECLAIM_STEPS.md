@@ -1,5 +1,6 @@
 # Ball in the grooved glass ring: half fluid domain in SpaceClaim
 
+Start with `0_which_view.png`: the drawing is a side view of the ring cut through its axis (full section). It gives the width (z), but not the length along the track (x).
 Pictures: `1_reading_the_drawing.png` and one picture per step, `step1_plane.png` to `step8_mirror.png`.
 The SpaceClaim clicks come from the help pages and forum answers and have not been tried in SpaceClaim.
 Reference models to compare with: `check_quarter.step`, `check_half.step` (built by `check_build.py` with the same steps in another CAD kernel, not in SpaceClaim).
