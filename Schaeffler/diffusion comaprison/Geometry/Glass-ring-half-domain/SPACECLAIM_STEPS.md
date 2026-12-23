@@ -1,8 +1,9 @@
 # Ball in the grooved glass ring: half fluid domain in SpaceClaim
 
 Start with `0_which_view.png`: the drawing is a side view of the ring cut through its axis (full section). It gives the width (z), but not the length along the track (x).
-Pictures: `1_reading_the_drawing.png` and one picture per step, `step1_plane.png` to `step8_mirror.png`.
-The SpaceClaim clicks come from the help pages and forum answers and have not been tried in SpaceClaim.
+Pictures: `1_reading_the_drawing.png` and one picture per step, `step1_ball.png` to `step10_mirror.png`.
+Method: solids first (ball, glass track), then the fluid is pulled into the gap and the ball is cut out of it. `check_ball_track_fluid.step` holds the three finished solids.
+The clicks come from the Ansys help (2024 R2) and forum answers and have not been tried in SpaceClaim.
 Reference models to compare with: `check_quarter.step`, `check_half.step` (built by `check_build.py` with the same steps in another CAD kernel, not in SpaceClaim).
 
 ## Numbers taken from the drawing
@@ -39,29 +40,37 @@ Groove edge (calculated): z = sqrt(13.2² − 11.5²) = 6.480 mm.
 | Side | z = 10 | real end of the ring |
 
 ## Steps (sketch coordinates are z, y in mm)
+**Option No Merge in every Sphere and Pull step.** Film and glass touch, so they could otherwise become one solid.
+
 0. New design, units mm, at least 4 decimals. World origin visible.
-1. **Plane** (`step1_plane.png`): Sketch mode, Select New Sketch Plane, hover over the origin and click the red **X axis** (plane x = 0). Plan View. y must point up and z right, so you look from -x towards +x.
-2. **10 lines** (`step2_lines.png`). Click the start, move in the direction, space bar, length, Enter. Esc ends a chain.
+1. **Ball** (`step1_ball.png`): Design > Sphere, No Merge, centre = origin, diameter 25.4. Measure: radius 12.7. Rename it BALL and hide it.
+2. **Plane** (`step2_plane.png`): Sketch mode, Select New Sketch Plane, click the red **X axis** at the origin (plane x = 0), Plan View. y up, z right.
+3. **13 lines** (`step3_lines.png`). Click the start, move in the direction, space bar, length, Enter. Esc ends a chain.
 
    | No. | Start | Direction | Length | End |
    |---|---|---|---|---|
-   | 1 | O (0, 0) | up (+y) | 0.498 | C (0, 0.498) = groove centre |
-   | 2 | C | up (+y) | 54.5 | A (0, 54.998) |
-   | 3 | A | right (+z) | 10 | (10, 54.998): **ring axis** |
-   | 4 | O | down (-y) | 5.702 | D (0, -5.702) |
-   | 5 | D | right (+z) | 10 | E (10, -5.702) |
-   | 6 | E | down (-y) | 4.6 | F (10, -10.302) |
-   | 7 | F | down (-y) | 0.7 | G (10, -11.002) |
-   | 8 | D | down (-y) | 7 | B (0, -12.702) = groove bottom |
-   | 9 | F | left (-z) | 5 | (5, -10.302) |
-   | 10 | G | left (-z) | 5 | (5, -11.002) |
-3. **2 circles, 9 trims** (`step3_circles_trim.png`). Both circles round **C, not O**: the large one from C to B (diameter 26.4), the small one with diameter 25.0. Trim Away at the 9 red crosses.
-4. **Check** (`step4_regions.png`): exactly two closed regions. The guide lines O-C-A, O-D and the ring axis stay. Leave the sketch (3D Mode).
-5. **Revolve** (`step5_pull.png`): turn the view so that -x is visible. Pull, click region 1, Alt+click the ring axis, drag towards **-x**, type 15, Enter. Region 2 the same way with 4.5. Result: one solid.
-6. **Cut the ball** (`step6_ball.png`): Design > Sphere, option Cut, click the origin, radius 12.7 (diameter 25.4). Measure the ball face: radius 12.7. Check the quarter and save it for ICEM.
-   - Fallback: Sphere with No Merge, then Combine (target fluid, cutter sphere) and delete the piece inside the ball.
-7. **Names** (`step7_names.png`): select the face, Ctrl+G.
-8. **Mirror** (`step8_mirror.png`) at the face x = 0, copy goes to +x. Merge mirrored objects on, Create mirror relationships off. Name REAR-TOP, REAR-OUTLET, BALL-REAR-PERIODIC-FACE and save the half domain.
+   | 1 | O (0, 0) | up | 0.498 | C (0, 0.498) = groove centre |
+   | 2 | C | up | 54.5 | A (0, 54.998) |
+   | 3 | A | right | 10 | (10, 54.998): **ring axis** |
+   | 4 | O | down | 5.702 | D (0, -5.702) |
+   | 5 | D | right | 10 | E (10, -5.702) |
+   | 6 | E | down | 4.6 | F (10, -10.302) |
+   | 7 | F | down | 0.7 | G (10, -11.002) |
+   | 8 | D | down | 7 | B (0, -12.702) = groove bottom |
+   | 9 | F | left | 5 | (5, -10.302) |
+   | 10 | G | left | 5 | (5, -11.002) |
+   | 11 | B | down | 3.3 | H (0, -16.002) = outside of the glass |
+   | 12 | H | right | 10 | I (10, -16.002) |
+   | 13 | I | up | 5 | G |
+4. **2 circles, 9 trims** (`step4_circles_trim.png`): both round **C, not O**; large one from C to B (diameter 26.4), small one diameter 25.0. Trim Away at the 9 red crosses.
+5. **Check** (`step5_regions.png`): exactly three closed regions: 1 film, 2 block, 3 glass. Leave the sketch (3D Mode).
+6. **Track** (`step6_track.png`): Pull, No Merge, click region 3, Alt+click the ring axis, drag towards **-x**, type 15, Enter. Rename it TRACK_GLASS.
+7. **Gap** (`step7_gap.png`): the same with region 1 (15) and region 2 (4.5), both No Merge. Now 4 solids: ball, track, film, block.
+8. **Cut the ball out** (`step8_cut_ball.png`): Combine: click film, Ctrl+click block (merge). Esc, Combine again with Keep cutter on: click the fluid, click the ball, click the red piece inside the ball. Rename the result FLUID: 1 solid, 132.141 mm3.
+9. **Names** (`step9_names.png`): hide ball and track, select the fluid faces, Ctrl+G. Save the quarter for ICEM with the FLUID solid only.
+10. **Mirror** (`step10_mirror.png`): Mirror, click the fluid face x = 0, Mirror Body, click the fluid. Merge mirrored objects on, Create mirror relationships off. Name REAR-TOP, REAR-OUTLET, BALL-REAR-PERIODIC-FACE.
+
+Why not a straight extrude: the ring is curved and rises 2.3 mm over the 17.5 mm from the contact to the inlet, so the gap must be pulled round the ring axis.
 
 ## Checks
 | | Quarter | Half |
@@ -72,6 +81,8 @@ Groove edge (calculated): z = sqrt(13.2² − 11.5²) = 6.480 mm.
 | y (mm) | −12.702 … −6.174 | same |
 | z (mm) | 0 … 10 | same |
 | Ball to track | 0.002 | 0.002 |
+
+Glass track, quarter: 766.706 mm³. Ball: 8580.25 mm³. No overlap between fluid, ball and track.
 
 ## Face names
 TRACK (groove + shoulder), BALL, SYMMETRY-PLANE (z = 0), SIDE (z = 10), FRONT-TOP (2 faces), FRONT-INLET (−15°), BALL-FRONT-PERIODIC-FACE (−4.5°), SYM-PLANE-YZ (x = 0, quarter only). Half: also REAR-TOP, REAR-OUTLET (+15°), BALL-REAR-PERIODIC-FACE (+4.5°).
